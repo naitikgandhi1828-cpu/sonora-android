@@ -3,7 +3,12 @@
 # Output: perf/out/report.txt + screenshots.
 OUT=perf/out; mkdir -p $OUT
 R=$OUT/report.txt
-sleep 45  # let the launcher settle (it ANRs right after boot)
+sleep 30
+# The emulator's launcher ANRs under load and its dialog covers the app: switch it off.
+adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher >/dev/null 2>&1
+adb shell settings put global hide_error_dialogs 1
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1
+sleep 10
 size=$(adb shell wm size | tr -d '\r'); echo "$size" | tee -a $R
 W=$(echo "$size" | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f1); H=$(echo "$size" | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f2)
 tap() { # tap the first matching text; returns 1 if none
@@ -35,11 +40,11 @@ for apk in perf/apks/*.apk; do
   done
   # Get past the welcome screen and permission prompts.
   for k in 1 2 3 4 5 6 7 8; do
-    tap "Wait" "Continue as Guest" "Close" "Allow" "Skip" "Not now" "Continue" "Done" "Got it" "OK" "Later" "Maybe later" || break
+    tap "Close app" "Continue as Guest" "Close" "Allow" "Skip" "Not now" "Continue" "Done" "Got it" "OK" "Later" "Maybe later" || break
     sleep 4
   done
   sleep 15
-  tap "Close" "Not now" "Wait" && sleep 3
+  tap "Close" "Not now" "Close app" && sleep 3
   adb exec-out screencap -p > $OUT/$name-1home.png
   pid=$(adb shell pidof $pkg | tr -d '\r'); echo "pid $pid" | tee -a $R
   measure idle10s $pkg $pid "sleep 10"

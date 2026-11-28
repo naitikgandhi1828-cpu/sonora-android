@@ -40,6 +40,24 @@ public class ArtCheck {
         engC.getField("resetNanos").setLong(en, System.nanoTime());
         engC.getField("resetPending").setBoolean(en, true);
         System.out.println("reset fields ok");
+        // Duplicates: Sonora's key/signature/isBetter, called exactly as Sonora Wave does.
+        Class<?> fC = c("com.sonora.player.library.DuplicateFinder");
+        Class<?> rtC = c("com.sonora.player.library.DuplicateFinder$RawTags");
+        Class<?> skC = c("com.sonora.player.library.SongKey");
+        Class<?> trC = c("com.sonora.player.library.Track");
+        Constructor<?> rt = rtC.getConstructor(String.class, String.class, String.class, String.class, String.class);
+        Method key = fC.getMethod("key", rtC), sig = fC.getMethod("signature", skC, double.class), better = fC.getMethod("isBetter", trC, trC);
+        Constructor<?> tc = null;
+        for (Constructor<?> k : trC.getConstructors()) if (k.getParameterTypes().length == 36 && k.getParameterTypes()[0] == String.class) tc = k;
+        String s1 = (String) sig.invoke(null, key.invoke(null, rt.newInstance("Numb (Remastered)", "Linkin Park feat. X", "", "Meteora", "01 - Numb.flac")), 185.4);
+        String s2 = (String) sig.invoke(null, key.invoke(null, rt.newInstance("Numb", "Linkin Park", "", "Meteora", "Numb copy 2.mp3")), 185.2);
+        String s3 = (String) sig.invoke(null, key.invoke(null, rt.newInstance("Faint", "Linkin Park", "", "Meteora", "Faint.mp3")), 162.0);
+        System.out.println("duplicate signature same song: " + s1.equals(s2) + ", different song: " + !s1.equals(s3));
+        Object flac = tc.newInstance("a", null, "Numb.flac", "/m/Numb.flac", "Numb", "Linkin Park", "", "Meteora", "", "", null, null, null, null, "", null,
+            185.0, 0.0, 2, null, null, 30_000_000L, "flac", "", null, null, null, null, null, 0L, 0L, 0, null, 0, null, false);
+        Object mp3 = tc.newInstance("b", null, "Numb.mp3", "/m/Numb.mp3", "Numb", "Linkin Park", "", "Meteora", "", "", null, null, null, null, "", null,
+            185.0, 0.0, 2, null, null, 7_400_000L, "mp3", "", null, null, null, null, null, 0L, 0L, 0, null, 0, null, false);
+        System.out.println("keeps flac over mp3: " + better.invoke(null, flac, mp3) + ", mp3 not better: " + !((Boolean) better.invoke(null, mp3, flac)));
         // Effects: engines, presets, and a real reverb tail from each engine.
         Class<?> reC = c("com.sonora.player.settings.ReverbEngine");
         Object[] engines = (Object[]) reC.getMethod("values").invoke(null);

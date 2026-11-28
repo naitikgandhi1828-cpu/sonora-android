@@ -6,6 +6,8 @@
 
 # Files for the ART/Dalvik VM
 *.dex
+# Sonora 1.9's original code, shipped unchanged (see app/src/main/java/com/lastwave/app/sonora/)
+!app/src/main/assets/sonora19/sonora19.dex
 
 # Java and Python compiled files
 *.class

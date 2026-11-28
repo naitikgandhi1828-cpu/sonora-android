@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [ sonora-wave-decompile ]
+    paths: [ "tools/**", "apk/**", ".github/workflows/art-check.yml" ]
 
 jobs:
   check:

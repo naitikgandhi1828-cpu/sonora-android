@@ -1,0 +1,59 @@
+# Compares LastWave 5.3.0 with Sonora Wave builds on an emulator: cold start,
+# idle redraws/CPU, scroll jank. Results -> branch `sonora-wave-perf`.
+name: Sonora Wave perf check
+
+on:
+  workflow_dispatch:
+    inputs:
+      waves:
+        description: "Sonora Wave release tags, space separated"
+        default: "v5.3.0.4"
+  push:
+    branches: [ sonora-wave-decompile ]
+    paths: [ "perf/**", ".github/workflows/perf.yml" ]
+
+jobs:
+  perf:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Get APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -x
+          mkdir -p perf/apks dl
+          gh release download 5.3.0 -R Clash-Projects/LastWave-Native -D dl/up -p '*.apk' || true
+          ls -la dl/up || true
+          up=$(ls dl/up/*.apk 2>/dev/null | grep -iE 'universal|x86_64' | head -1); [ -z "$up" ] && up=$(ls -S dl/up/*.apk 2>/dev/null | head -1)
+          [ -n "$up" ] && cp "$up" perf/apks/a-LastWave-5.3.0.apk
+          WAVES="${{ github.event.inputs.waves }}"; [ -z "$WAVES" ] && WAVES="$(cat perf/waves.txt 2>/dev/null || echo v5.3.0.4)"
+          for t in $WAVES; do
+            gh release download $t -R ${GITHUB_REPOSITORY} -D dl/$t -p 'SonoraWave*.apk' && cp dl/$t/*.apk perf/apks/b-SonoraWave-$t.apk
+          done
+          ls -la perf/apks
+          BT="$ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)"; echo "$BT" >> $GITHUB_PATH
+      - name: Run on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash perf/run.sh
+      - name: Publish
+        if: always()
+        run: |
+          mkdir pub && cp -r perf/out/* pub/ 2>/dev/null || echo "no output" > pub/report.txt
+          cd pub && git init -q -b sonora-wave-perf
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Perf report"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:sonora-wave-perf

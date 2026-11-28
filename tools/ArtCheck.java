@@ -40,6 +40,42 @@ public class ArtCheck {
         engC.getField("resetNanos").setLong(en, System.nanoTime());
         engC.getField("resetPending").setBoolean(en, true);
         System.out.println("reset fields ok");
+        // Effects: engines, presets, and a real reverb tail from each engine.
+        Class<?> reC = c("com.sonora.player.settings.ReverbEngine");
+        Object[] engines = (Object[]) reC.getMethod("values").invoke(null);
+        for (Object e : engines) System.out.println("engine: " + reC.getField("label").get(e) + " - " + reC.getField("blurb").get(e));
+        List<?> rps = (List<?>) c("com.sonora.player.settings.ReverbPreset").getField("all").get(null);
+        List<?> sps = (List<?>) spC.getField("all").get(null);
+        Class<?> spatC = c("com.sonora.player.settings.SpatialPreset");
+        Object[] spats = (Object[]) spatC.getMethod("values").invoke(null);
+        StringBuilder names = new StringBuilder();
+        for (Object r : rps) names.append(r.getClass().getField("name").get(r)).append(", ");
+        System.out.println("classic presets (" + rps.size() + "): " + names);
+        names.setLength(0);
+        for (Object r : sps) names.append(spC.getField("name").get(r)).append(" ").append(spC.getMethod("getPresence").invoke(r)).append(", ");
+        System.out.println("studio presets (" + sps.size() + "): " + names);
+        names.setLength(0);
+        for (Object r : spats) names.append(spatC.getField("label").get(r)).append(" ").append(spatC.getField("amount").getDouble(r)).append(", ");
+        System.out.println("spatial presets: " + names);
+        for (Object eng : engines) {
+            Object p = pc.newInstance(0.0, false, flat, 0.0, true, false, 0.0, 0.0, 120.0, 6000.0,
+                true, eng, 0.45, 0.41, 0.7, 0.5, 0.12, 0.43, 0.6, 0.6, 0.6,
+                0.5, 2.5, 0.6, 15.0, 1.2, 0.55, 70.0, 9000.0, 0.8, 0.3, 0.45, 1.0, 0.75, false,
+                false, 60.0, 1.25, 45.0, 40.0, 35.0, 1.0, 0.0, false, false, -0.5, 120.0, 0.0);
+            Object chain = chainC.getConstructor(int.class).newInstance(7);
+            engC.getMethod("configure", int.class, int.class).invoke(chainC.getField("systemCallbacks").get(chain), 48000, 2);
+            chainC.getMethod("update", Object.class).invoke(chain, p);
+            Method proc = chainC.getMethod("process", float[].class, int.class);
+            float[] buf = new float[1024 * 2];
+            double tail = 0;
+            for (int b = 0; b < 94; b++) { // ~2 s
+                java.util.Arrays.fill(buf, 0f);
+                if (b == 10) { buf[0] = 0.8f; buf[1] = 0.8f; }
+                proc.invoke(chain, buf, 1024);
+                if (b >= 20 && b < 40) for (float v : buf) tail += v * v; // 0.2 to 0.4 s after the click
+            }
+            System.out.printf(Locale.ROOT, "reverb %s: tail energy 0.2-0.4 s after a click = %.3e%n", reC.getField("label").get(eng), tail);
+        }
         List<?> presets = (List<?>) preC.getField("builtIns").get(null);
         System.out.println("builtIn presets: " + presets.size());
         perf(chainC, engC, pc, (List<?>) preC.getField("bands").get(presets.get(2)), studio, rp, sp, spC);

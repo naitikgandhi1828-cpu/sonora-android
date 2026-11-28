@@ -217,6 +217,42 @@ object SonoraDsp {
             return DoubleArray(freqs.size) { i -> responseMethod.invoke(null, freqs[i], filters, sampleRate) as Double }
         }
 
+        // --- Sonora's duplicate rules (library/DuplicateFinder) ---------------
+
+        private val finderClass = cls("com.sonora.player.library.DuplicateFinder")
+        private val rawTagsClass = cls("com.sonora.player.library.DuplicateFinder\$RawTags")
+        private val songKeyClass = cls("com.sonora.player.library.SongKey")
+        private val trackClass = cls("com.sonora.player.library.Track")
+        private val rawTagsCtor: Constructor<*> = rawTagsClass.getConstructor(
+            String::class.java, String::class.java, String::class.java, String::class.java, String::class.java,
+        )
+        private val keyMethod: Method = finderClass.getMethod("key", rawTagsClass)
+        private val signatureMethod: Method = finderClass.getMethod("signature", songKeyClass, Double::class.javaPrimitiveType)
+        private val isBetterMethod: Method = finderClass.getMethod("isBetter", trackClass, trackClass)
+        private val trackCtor: Constructor<*> = trackClass.constructors.first {
+            it.parameterTypes.size == 36 && it.parameterTypes[0] == String::class.java
+        }
+
+        /**
+         * Sonora's duplicate signature: its normalized title/artist/album key
+         * (drops "feat.", "(Remastered)", "copy (2)", track numbers, …) plus the
+         * duration in whole seconds. Same signature = the same song.
+         */
+        fun duplicateSignature(title: String, artist: String, albumArtist: String, album: String, fileName: String, durationSec: Double): String =
+            signatureMethod.invoke(null, keyMethod.invoke(null, rawTagsCtor.newInstance(title, artist, albumArtist, album, fileName)), durationSec) as String
+
+        /** A Sonora Track carrying what its "which copy is better" rule looks at. */
+        fun qualityTrack(id: String, path: String, title: String, artist: String, album: String, durationSec: Double, fileSize: Long, ext: String): Any =
+            trackCtor.newInstance(
+                id, null, path.substringAfterLast('/'), path, title, artist, "", album, "", "",
+                null, null, null, null, "", null,
+                durationSec, 0.0, 2, null, null, fileSize, ext.lowercase(), "",
+                null, null, null, null, null, 0L, 0L, 0, null, 0, null, false,
+            )
+
+        /** Sonora's DuplicateFinder.isBetter: lossless first, then quality, then tags. */
+        fun isBetter(a: Any, than: Any): Boolean = isBetterMethod.invoke(null, a, than) as Boolean
+
         fun newChain(): Chain = Chain(chainCtor.newInstance(7))
 
         /** One Sonora DSPChain (= one DspEngine with its own filter and reverb state). */

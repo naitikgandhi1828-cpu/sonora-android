@@ -1,0 +1,311 @@
+/*
+ * Sonora Wave: LastWave + Sonora 1.9's sound and library tools.
+ *
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+
+package com.lastwave.app.sonora.library
+
+import android.content.ContentUris
+import android.content.ContentValues
+import android.content.Context
+import android.content.IntentSender
+import android.net.Uri
+import android.os.Build
+import android.provider.DocumentsContract
+import android.provider.MediaStore
+import android.provider.OpenableColumns
+import android.util.Log
+import com.lastwave.app.data.generate.GeneratedTrack
+import com.lastwave.app.data.generate.isLocalFile
+import com.lastwave.app.data.localmusic.LocalMusicLibrary
+import com.lastwave.app.data.playlist.PlaylistRepository
+import com.lastwave.app.sonora.SonoraDsp
+import dagger.hilt.EntryPoint
+import dagger.hilt.InstallIn
+import dagger.hilt.android.EntryPointAccessors
+import dagger.hilt.components.SingletonComponent
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import org.json.JSONObject
+import java.io.File
+import java.io.InputStream
+import java.net.URLEncoder
+import java.security.MessageDigest
+import java.util.concurrent.TimeUnit
+
+@EntryPoint
+@InstallIn(SingletonComponent::class)
+interface SonoraWaveEntryPoint {
+    fun localMusicLibrary(): LocalMusicLibrary
+    fun playlistRepository(): PlaylistRepository
+}
+
+/**
+ * Sonora 1.9's library tools for LastWave's local songs: duplicate copies,
+ * covers from the web, and the shared "save into Music/Sonora Wave" path used
+ * by video conversion and Google Drive.
+ */
+object SonoraLibrary {
+    private const val TAG = "SonoraLibrary"
+    const val MUSIC_DIR = "Music/Sonora Wave"
+
+    private fun entry(context: Context) =
+        EntryPointAccessors.fromApplication(context.applicationContext, SonoraWaveEntryPoint::class.java)
+
+    fun library(context: Context): LocalMusicLibrary = entry(context).localMusicLibrary()
+
+    suspend fun localSongs(context: Context): List<GeneratedTrack> =
+        entry(context).playlistRepository().getLocalSongs()?.tracks.orEmpty().filter { it.isLocalFile() }
+
+    val http: OkHttpClient by lazy {
+        OkHttpClient.Builder().connectTimeout(20, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS).build()
+    }
+
+    // --- Duplicate Songs ---------------------------------------------------
+
+    data class SongFile(val track: GeneratedTrack, val sizeBytes: Long, val ext: String, val mediaUri: Uri?, val label: String)
+    data class DuplicateGroup(val keep: SongFile, val copies: List<SongFile>)
+
+    /**
+     * Groups songs that Sonora 1.9 calls the same (its DuplicateFinder key +
+     * signature, run from Sonora's own code) and keeps the copy Sonora's
+     * isBetter() prefers: lossless first, then higher quality, then tags.
+     */
+    suspend fun findDuplicates(context: Context): List<DuplicateGroup> = withContext(Dispatchers.IO) {
+        val api = SonoraDsp.load(context) ?: error("Sonora's library code couldn't load on this phone.")
+        val songs = localSongs(context)
+        val bySignature = LinkedHashMap<String, MutableList<Pair<SongFile, Any>>>()
+        for (t in songs) {
+            val f = describe(context, t)
+            val dur = (t.durationMs ?: 0L) / 1000.0
+            val sig = api.duplicateSignature(t.name, t.artist, t.albumArtist.orEmpty(), t.album.orEmpty(), f.label, dur)
+            val q = api.qualityTrack(t.url, f.label, t.name, t.artist, t.album.orEmpty(), dur, f.sizeBytes, f.ext)
+            bySignature.getOrPut(sig) { mutableListOf() } += f to q
+        }
+        bySignature.values.filter { it.size > 1 }.map { group ->
+            var best = group.first()
+            for (c in group.drop(1)) if (api.isBetter(c.second, best.second)) best = c
+            DuplicateGroup(best.first, group.filter { it !== best }.map { it.first })
+        }
+    }
+
+    /** Size, extension and MediaStore row of a local song (path, SAF document or media URI). */
+    fun describe(context: Context, t: GeneratedTrack): SongFile {
+        val url = t.url
+        var size = 0L
+        var name = url.substringAfterLast('/')
+        var path: String? = null
+        when {
+            url.startsWith("/") -> { path = url; size = File(url).length() }
+            url.startsWith("file://") -> { path = Uri.parse(url).path; size = File(path.orEmpty()).length() }
+            else -> runCatching {
+                val uri = Uri.parse(url)
+                context.contentResolver.query(uri, arrayOf(OpenableColumns.SIZE, OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+                    if (c.moveToFirst()) { size = c.getLong(0); name = c.getString(1) ?: name }
+                }
+                if (DocumentsContract.isDocumentUri(context, uri) && uri.authority == "com.android.externalstorage.documents") {
+                    val id = DocumentsContract.getDocumentId(uri)
+                    if (id.startsWith("primary:")) path = "/storage/emulated/0/" + id.removePrefix("primary:")
+                }
+            }
+        }
+        val media = when {
+            url.startsWith("content://media/") -> Uri.parse(url)
+            path != null -> mediaUriForPath(context, path)
+            else -> null
+        }
+        return SongFile(t, size, name.substringAfterLast('.', ""), media, name)
+    }
+
+    private fun mediaUriForPath(context: Context, path: String): Uri? = runCatching {
+        val collection = MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL)
+        @Suppress("DEPRECATION")
+        context.contentResolver.query(collection, arrayOf(MediaStore.Audio.Media._ID), "${MediaStore.Audio.Media.DATA}=?", arrayOf(path), null)?.use { c ->
+            if (c.moveToFirst()) ContentUris.withAppendedId(collection, c.getLong(0)) else null
+        }
+    }.getOrNull()
+
+    /**
+     * Android asks the user once to confirm deleting other apps' files. Null
+     * when nothing needs asking (or on Android 10, where [deleteNow] tries).
+     */
+    fun deleteRequest(context: Context, files: List<SongFile>): IntentSender? {
+        val uris = files.mapNotNull { it.mediaUri }
+        if (uris.isEmpty() || Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
+        return MediaStore.createDeleteRequest(context.contentResolver, uris).intentSender
+    }
+
+    /** Deletes what can be deleted without asking (and everything on Android 10 we may delete). */
+    suspend fun deleteNow(context: Context, files: List<SongFile>): Int = withContext(Dispatchers.IO) {
+        var n = 0
+        for (f in files) {
+            val ok = runCatching {
+                when {
+                    f.mediaUri != null && Build.VERSION.SDK_INT < Build.VERSION_CODES.R -> context.contentResolver.delete(f.mediaUri, null, null) > 0
+                    f.mediaUri == null && f.track.url.startsWith("content://") ->
+                        DocumentsContract.deleteDocument(context.contentResolver, Uri.parse(f.track.url))
+                    f.mediaUri == null && f.track.url.startsWith("/") -> File(f.track.url).delete()
+                    else -> false
+                }
+            }.getOrDefault(false)
+            if (ok) n++
+        }
+        n
+    }
+
+    /** Takes deleted songs out of LastWave's library; returns how many are gone. */
+    suspend fun forget(context: Context, files: List<SongFile>): Int = withContext(Dispatchers.IO) {
+        val gone = files.filter { f ->
+            when {
+                f.mediaUri != null -> runCatching {
+                    context.contentResolver.query(f.mediaUri, arrayOf(MediaStore.Audio.Media._ID), null, null, null)?.use { it.count == 0 } ?: true
+                }.getOrDefault(true)
+                f.track.url.startsWith("/") -> !File(f.track.url).exists()
+                else -> runCatching { context.contentResolver.openInputStream(Uri.parse(f.track.url))?.close(); false }.getOrDefault(true)
+            }
+        }.map { it.track.url }
+        if (gone.isNotEmpty()) library(context).removeTracks(gone)
+        gone.size
+    }
+
+    // --- Find Album Art (Sonora: iTunes, Deezer, MusicBrainz / Cover Art Archive) --
+
+    data class CoverCandidate(val source: String, val title: String, val thumbUrl: String, val fullUrl: String)
+    data class Album(val title: String, val artist: String, val tracks: List<GeneratedTrack>) {
+        val hasCover: Boolean get() = tracks.any { it.artworkUrl != null }
+    }
+
+    suspend fun albums(context: Context): List<Album> = localSongs(context)
+        .groupBy { (it.album?.takeIf { a -> a.isNotBlank() } ?: it.name) to (it.albumArtist?.takeIf { a -> a.isNotBlank() } ?: it.artist) }
+        .map { (k, v) -> Album(k.first, k.second, v) }
+        .sortedWith(compareBy<Album> { it.hasCover }.thenBy { it.title.lowercase() })
+
+    /** Only the album and artist names are sent, as in Sonora. */
+    suspend fun searchCovers(album: String, artist: String): List<CoverCandidate> = withContext(Dispatchers.IO) {
+        val term = "$artist $album".trim()
+        val out = mutableListOf<CoverCandidate>()
+        runCatching {
+            val j = getJson("https://itunes.apple.com/search?entity=album&limit=8&term=${enc(term)}")
+            val r = j.getJSONArray("results")
+            for (i in 0 until r.length()) {
+                val o = r.getJSONObject(i)
+                val small = o.optString("artworkUrl100")
+                if (small.isBlank()) continue
+                out += CoverCandidate("iTunes", o.optString("collectionName"), small, small.replace("100x100bb", "1200x1200bb"))
+            }
+        }.onFailure { Log.w(TAG, "iTunes cover search failed", it) }
+        runCatching {
+            val j = getJson("https://api.deezer.com/search/album?limit=8&q=${enc(term)}")
+            val d = j.getJSONArray("data")
+            for (i in 0 until d.length()) {
+                val o = d.getJSONObject(i)
+                val big = o.optString("cover_xl")
+                if (big.isBlank()) continue
+                out += CoverCandidate("Deezer", o.optString("title"), o.optString("cover_medium", big), big)
+            }
+        }.onFailure { Log.w(TAG, "Deezer cover search failed", it) }
+        runCatching {
+            val q = "release:\"${album.replace("\"", "")}\" AND artist:\"${artist.replace("\"", "")}\""
+            val j = getJson("https://musicbrainz.org/ws/2/release?fmt=json&limit=6&query=${enc(q)}")
+            val r = j.getJSONArray("releases")
+            for (i in 0 until r.length()) {
+                val o = r.getJSONObject(i)
+                val id = o.optString("id")
+                if (id.isBlank()) continue
+                out += CoverCandidate("MusicBrainz", o.optString("title"),
+                    "https://coverartarchive.org/release/$id/front-250", "https://coverartarchive.org/release/$id/front-1200")
+            }
+        }.onFailure { Log.w(TAG, "MusicBrainz cover search failed", it) }
+        out.distinctBy { it.fullUrl }
+    }
+
+    /** Downloads [cover] and sets it on every song of the album. */
+    suspend fun applyCover(context: Context, tracks: List<GeneratedTrack>, cover: CoverCandidate) = withContext(Dispatchers.IO) {
+        val dir = File(context.filesDir, "sonora_covers").apply { mkdirs() }
+        val file = File(dir, sha1(cover.fullUrl) + ".jpg")
+        if (!file.isFile || file.length() == 0L) {
+            val ok = download(cover.fullUrl, file) || download(cover.thumbUrl, file)
+            check(ok) { "Couldn't download that cover." }
+        }
+        val art = Uri.fromFile(file).toString()
+        entry(context).playlistRepository().mergeLocalSongs(
+            updates = tracks.associate { it.url to it.copy(artworkUrl = art) },
+            additions = emptyList(),
+        )
+    }
+
+    /** Sonora's "download missing artwork": first good match for each album without a cover. */
+    suspend fun fillMissingCovers(context: Context, progress: (Int, Int) -> Unit): Int {
+        val missing = albums(context).filter { !it.hasCover && it.title.isNotBlank() }
+        var done = 0
+        missing.forEachIndexed { i, a ->
+            progress(i, missing.size)
+            val c = searchCovers(a.title, a.artist).firstOrNull() ?: return@forEachIndexed
+            if (runCatching { applyCover(context, a.tracks, c) }.isSuccess) done++
+        }
+        progress(missing.size, missing.size)
+        return done
+    }
+
+    // --- Saving into Music/Sonora Wave ---------------------------------------
+
+    /** Writes [source] as a new song in Music/Sonora Wave/[subDir]; Android indexes it at once. */
+    fun saveAudio(context: Context, source: InputStream, displayName: String, mime: String, subDir: String): Uri {
+        val values = ContentValues().apply {
+            put(MediaStore.Audio.Media.DISPLAY_NAME, displayName)
+            put(MediaStore.Audio.Media.MIME_TYPE, mime)
+            put(MediaStore.Audio.Media.RELATIVE_PATH, listOf(MUSIC_DIR, subDir).filter { it.isNotBlank() }.joinToString("/"))
+            put(MediaStore.Audio.Media.IS_PENDING, 1)
+        }
+        val resolver = context.contentResolver
+        val uri = resolver.insert(MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), values)
+            ?: error("Android refused to create $displayName")
+        try {
+            resolver.openOutputStream(uri)?.use { out -> source.copyTo(out) } ?: error("Couldn't write $displayName")
+            resolver.update(uri, ContentValues().apply { put(MediaStore.Audio.Media.IS_PENDING, 0) }, null, null)
+        } catch (t: Throwable) {
+            runCatching { resolver.delete(uri, null, null) }
+            throw t
+        }
+        return uri
+    }
+
+    /** True when LastWave only scans chosen folders, so Music/Sonora Wave must be one of them. */
+    fun needsSonoraFolder(context: Context): Boolean {
+        val folders = library(context).folders.value
+        return folders.isNotEmpty() && folders.none { l -> library(context).folderLabel(l).let { it == MUSIC_DIR || MUSIC_DIR.startsWith("$it/") || it == "Internal storage" } }
+    }
+
+    /** Initial location for the folder picker: Music/Sonora Wave. */
+    fun sonoraFolderHint(): Uri =
+        DocumentsContract.buildDocumentUri("com.android.externalstorage.documents", "primary:$MUSIC_DIR")
+
+    fun safeName(s: String) = s.replace(Regex("[\\\\/:*?\"<>|\\p{Cntrl}]"), "_").trim().ifBlank { "Untitled" }
+
+    // --- HTTP ----------------------------------------------------------------
+
+    private fun enc(s: String) = URLEncoder.encode(s, "UTF-8")
+
+    private fun getJson(url: String): JSONObject {
+        val req = Request.Builder().url(url).header("User-Agent", "SonoraWave/1.0 (github.com/naitikgandhi1828-cpu/sonora-android)").build()
+        http.newCall(req).execute().use { r ->
+            check(r.isSuccessful) { "HTTP ${r.code}" }
+            return JSONObject(r.body!!.string())
+        }
+    }
+
+    private fun download(url: String, to: File): Boolean = runCatching {
+        val req = Request.Builder().url(url).header("User-Agent", "SonoraWave/1.0").build()
+        http.newCall(req).execute().use { r ->
+            if (!r.isSuccessful) return false
+            val tmp = File(to.path + ".part")
+            r.body!!.byteStream().use { i -> tmp.outputStream().use { o -> i.copyTo(o) } }
+            tmp.length() > 0 && tmp.renameTo(to)
+        }
+    }.getOrDefault(false)
+
+    private fun sha1(s: String) = MessageDigest.getInstance("SHA-1").digest(s.toByteArray()).joinToString("") { "%02x".format(it) }
+}

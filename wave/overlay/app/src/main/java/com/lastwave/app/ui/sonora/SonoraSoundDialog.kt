@@ -72,9 +72,9 @@ import kotlin.math.exp
 import kotlin.math.pow
 
 private const val GAIN_RANGE = 12f // Sonora's band faders: -12 … +12 dB
-private val TABS = listOf("Equalizer", "Effects", "Output") // Sonora's Sound tabs
+private val TABS = listOf("Equalizer", "Effects", "Output", "Library") // Sonora's Sound tabs + its library tools
 
-/** Sonora 1.9's Sound screen: Equalizer, Effects and Output. Separate from LastWave's own EQ. */
+/** Sonora 1.9's Sound screen (Equalizer, Effects, Output) and library tools. Separate from LastWave's own EQ. */
 @Composable
 fun SonoraSoundDialog(onDismiss: () -> Unit) {
     val sound = SonoraSound.get(LocalContext.current)
@@ -87,18 +87,18 @@ fun SonoraSoundDialog(onDismiss: () -> Unit) {
             Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
                 Row(Modifier.padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = onDismiss) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
-                    Text("Sonora Sound", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                    Text("Sonora", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                     Switch(checked = s.soundOn, onCheckedChange = { on -> sound.edit { it.copy(soundOn = on) } }, modifier = Modifier.padding(end = 12.dp))
                 }
-                Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TABS.forEachIndexed { i, t -> FilterChip(selected = tab == i, onClick = { tab = i }, label = { Text(t) }) }
+                LazyRow(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(TABS.size) { i -> val t = TABS[i]; FilterChip(selected = tab == i, onClick = { tab = i }, label = { Text(t) }) }
                 }
                 if (presets.failed) {
                     Text(
                         "Sonora's audio engine couldn't load on this device, so these settings have no effect.",
                         color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(16.dp),
                     )
-                } else if (!s.soundOn) {
+                } else if (!s.soundOn && tab < 3) {
                     Text(
                         "Sonora sound is off: LastWave plays untouched. Turn on the switch above to hear these settings.",
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -112,7 +112,8 @@ fun SonoraSoundDialog(onDismiss: () -> Unit) {
                     when (tab) {
                         0 -> EqualizerTab(sound, s, presets)
                         1 -> EffectsTab(sound, s, presets)
-                        else -> OutputTab(sound, s)
+                        2 -> OutputTab(sound, s)
+                        else -> LibraryTab()
                     }
                     Spacer(Modifier.height(24.dp))
                 }

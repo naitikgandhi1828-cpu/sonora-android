@@ -63,6 +63,10 @@ def main(root, rev):
         code = int(re.search(r"\n\s*versionCode = (\d+)", t).group(1))
         t = sub1(r"(\n\s*versionCode = )\d+", rf"\g<1>{code * 100 + rev}", t, "versionCode")
         t = sub1(r'(\n\s*versionName = ")([^"]+)"', rf'\g<1>\g<2>.{rev}"', t, "versionName")
+        # Google Drive (Google's own authorization) and its background sync.
+        t = sub1(r"(\n([ \t]*)dependencies \{\n)",
+                 r'\1\2    implementation("com.google.android.gms:play-services-auth:21.3.0")\n'
+                 r'\2    implementation("androidx.work:work-runtime-ktx:2.10.1")\n', t, "dependencies block")
         return t
     edit(app / "build.gradle.kts", gradle)
     for strings in (app / "src/main/res").glob("values*/strings.xml"):
@@ -82,7 +86,8 @@ def main(root, rev):
         rf"\1\2sonoraSound = {PKG}.SonoraSoundStage({PKG}.SonoraSound.get(appContext)),\n", t, "loudness = LoudnessStage(...)"))
     edit(src / "LastWaveApplication.kt", lambda t: sub1(
         r"(override fun onCreate\(\) \{\n([ \t]*)super\.onCreate\(\)\n)",
-        rf"\1\2// Starts loading Sonora 1.9's audio code in the background.\n\2{PKG}.SonoraSound.get(this)\n", t, "Application.onCreate"))
+        rf"\1\2// Starts loading Sonora 1.9's audio code in the background, and Drive sync.\n\2{PKG}.SonoraSound.get(this)\n"
+        rf"\2{PKG}.drive.SonoraDrive.onAppStart(this)\n", t, "Application.onCreate"))
 
     # 2c. Updates come from Sonora Wave's releases, never LastWave's APK.
     def updater(t):
@@ -93,7 +98,17 @@ def main(root, rev):
                       f"{PKG}.SonoraWaveUpdates.RELEASES_PAGE", t, flags=re.I)
     edit(src / "data/update/AppUpdateManager.kt", updater)
 
-    # 2d. Entry points (best effort; one must land).
+    # 2d. Lighter player by default. LastWave's animated blurred background
+    # (its own note: it "used most of a CPU core"), Canvas videos and music
+    # videos lagged the player on mid-range phones. All stay in Settings.
+    def light(t):
+        for key, var in (("ROTATING_BACKGROUND_ENABLED", "rotatingBackgroundEnabled"),
+                         ("CANVAS_ENABLED", "canvasEnabled"), ("MUSIC_VIDEO_ENABLED", "musicVideoEnabled")):
+            t = sub1(rf"({var} = p\.readSafely\(Keys\.{key}\) \?: )true", r"\1false", t, f"{var} default")
+        return t
+    edit(src / "data/local/SettingsPreferences.kt", light, required=False)
+
+    # 2e. Entry points (best effort; one must land).
     dialog = "com.lastwave.app.ui.sonora.SonoraSoundDialog"
 
     def settings(t):
@@ -116,8 +131,8 @@ def main(root, rev):
                f"{ind}    icon = Icons.Filled.GraphicEq,\n"
                f"{ind}    iconContainer = MaterialTheme.colorScheme.primaryContainer,\n"
                f"{ind}    iconTint = MaterialTheme.colorScheme.onPrimaryContainer,\n"
-               f"{ind}    title = \"Sonora Sound\",\n"
-               f"{ind}    subtitle = if (sonoraSoundState.soundOn) \"On \\u2022 Equalizer, reverb, effects, output\" else \"Sonora 1.9's equalizer, reverb, effects and output\",\n"
+               f"{ind}    title = \"Sonora\",\n"
+               f"{ind}    subtitle = (if (sonoraSoundState.soundOn) \"Sound on \\u2022 \" else \"\") + \"Equalizer, reverb, duplicates, album art, Google Drive\",\n"
                f"{ind}    onClick = {{ showSonoraSound = true }},\n"
                f"{ind}    position = position,\n"
                f"{ind})\n")
@@ -148,7 +163,7 @@ def main(root, rev):
                     "\\2) {\n"
                     "\\2    Icon(imageVector = Icons.Filled.GraphicEq, contentDescription = null, modifier = Modifier.size(18.dp))\n"
                     "\\2    Spacer(Modifier.width(8.dp))\n"
-                    "\\2    Text(text = \"Sonora Sound\", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)\n"
+                    "\\2    Text(text = \"Sonora\", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)\n"
                     "\\2}\n"
                     f"\\2if (showSonoraSound) {{\n\\2    {dialog}(onDismiss = {{ showSonoraSound = false }})\n\\2}}\n"
                     "\\1", t, "haptics card")

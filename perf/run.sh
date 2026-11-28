@@ -3,6 +3,7 @@
 # Output: perf/out/report.txt + screenshots.
 OUT=perf/out; mkdir -p $OUT
 R=$OUT/report.txt
+sleep 45  # let the launcher settle (it ANRs right after boot)
 size=$(adb shell wm size | tr -d '\r'); echo "$size" | tee -a $R
 W=$(echo "$size" | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f1); H=$(echo "$size" | grep -o '[0-9]*x[0-9]*' | tail -1 | cut -dx -f2)
 tap() { # tap the first matching text; returns 1 if none
@@ -32,8 +33,8 @@ for apk in perf/apks/*.apk; do
     sleep 5
   done
   # Get past the welcome screen and permission prompts.
-  for k in 1 2 3 4 5 6; do
-    tap "Continue as Guest" "Allow" "Skip" "Not now" "Continue" "Done" "Got it" "OK" "Later" "Maybe later" || break
+  for k in 1 2 3 4 5 6 7 8; do
+    tap "Wait" "Continue as Guest" "Allow" "Skip" "Not now" "Continue" "Done" "Got it" "OK" "Later" "Maybe later" || break
     sleep 4
   done
   sleep 8
@@ -51,6 +52,6 @@ for apk in perf/apks/*.apk; do
     fi
   done
   adb shell dumpsys meminfo $pkg | grep -E "TOTAL PSS" | head -1 | tr -d '\r' | tee -a $R
-  adb shell top -b -n 1 -H -p $pid -o TID,%CPU,TIME+,THREAD 2>/dev/null | head -25 | tr -d '\r' >> $R
+  adb shell top -b -n 1 -H -p $pid  2>/dev/null | head -25 | tr -d '\r' >> $R
   adb shell am force-stop $pkg
 done

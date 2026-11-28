@@ -29,7 +29,14 @@ jobs:
           unzip -q -o apk/Sonora-1.9.apk classes.dex -d work && mv work/classes.dex work/sonora19.dex
           mkdir -p work/cls && javac --release 8 -d work/cls tools/ArtCheck.java
           BT="$ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)"
-          "$BT/d8" --min-api 29 --output work work/cls/*.class && mv work/classes.dex work/artcheck.dex
+          "$BT/d8" --min-api 29 --output work work/cls/ArtCheck*.class && mv work/classes.dex work/artcheck.dex
+          mkdir -p work/tc && javac --release 8 -d work/tc tools/TagCheck.java
+          "$BT/d8" --min-api 29 --output work work/tc/*.class && mv work/classes.dex work/tagcheck.dex
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+          ffmpeg -loglevel error -f lavfi -i "sine=frequency=440:duration=3" -ac 2 -b:a 128k -metadata title=Old work/t.mp3
+          ffmpeg -loglevel error -f lavfi -i "sine=frequency=440:duration=3" -ac 2 -metadata title=Old work/t.flac
+          ffmpeg -loglevel error -f lavfi -i "sine=frequency=440:duration=3" -ac 2 -c:a aac -metadata title=Old work/t.m4a
+          ffmpeg -loglevel error -f lavfi -i "color=c=red:s=600x600" -frames:v 1 work/cover.jpg
           ls -la work
       - name: Run on emulator
         uses: reactivecircus/android-emulator-runner@v2
@@ -43,6 +50,9 @@ jobs:
             adb push work/sonora19.dex /data/local/tmp/sonora19.dex
             adb push work/artcheck.dex /data/local/tmp/artcheck.dex
             adb shell "dalvikvm -cp /data/local/tmp/sonora19.dex:/data/local/tmp/artcheck.dex ArtCheck" 2>&1 | tee work/artcheck.log
+            for f in tagcheck.dex t.mp3 t.flac t.m4a cover.jpg; do adb push work/$f /data/local/tmp/$f; done
+            echo "=== Sonora tag writer ===" | tee -a work/artcheck.log
+            adb shell "cd /data/local/tmp && dalvikvm -cp sonora19.dex:tagcheck.dex TagCheck cover.jpg t.mp3 t.flac t.m4a" 2>&1 | tee -a work/artcheck.log
             echo "=== interpreter only (-Xint) ===" | tee -a work/artcheck.log
             adb shell "dalvikvm -Xint -cp /data/local/tmp/sonora19.dex:/data/local/tmp/artcheck.dex ArtCheck perf" 2>&1 | tee -a work/artcheck.log
       - name: Publish

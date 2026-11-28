@@ -241,6 +241,13 @@ object SonoraDsp {
         fun duplicateSignature(title: String, artist: String, albumArtist: String, album: String, fileName: String, durationSec: Double): String =
             signatureMethod.invoke(null, keyMethod.invoke(null, rawTagsCtor.newInstance(title, artist, albumArtist, album, fileName)), durationSec) as String
 
+        /** Sonora's loose identity for "possible duplicates": title without labels like "(Remastered)", primary artist. */
+        fun looseKey(title: String, artist: String, albumArtist: String, album: String, fileName: String): String {
+            val k = keyMethod.invoke(null, rawTagsCtor.newInstance(title, artist, albumArtist, album, fileName))!!
+            fun f(n: String) = songKeyClass.getField(n).get(k) as String
+            return f("looseTitle") + "\u001f" + f("primaryArtist")
+        }
+
         /** A Sonora Track carrying what its "which copy is better" rule looks at. */
         fun qualityTrack(id: String, path: String, title: String, artist: String, album: String, durationSec: Double, fileSize: Long, ext: String): Any =
             trackCtor.newInstance(

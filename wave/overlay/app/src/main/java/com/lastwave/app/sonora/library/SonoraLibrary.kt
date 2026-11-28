@@ -69,27 +69,46 @@ object SonoraLibrary {
     data class SongFile(val track: GeneratedTrack, val sizeBytes: Long, val ext: String, val mediaUri: Uri?, val label: String)
     data class DuplicateGroup(val keep: SongFile, val copies: List<SongFile>)
 
+    /** [sure]: Sonora's clear duplicates. [possible]: same song by its loose rules, for the user to confirm. */
+    data class Duplicates(val sure: List<DuplicateGroup>, val possible: List<DuplicateGroup>)
+
     /**
-     * Groups songs that Sonora 1.9 calls the same (its DuplicateFinder key +
-     * signature, run from Sonora's own code) and keeps the copy Sonora's
-     * isBetter() prefers: lossless first, then higher quality, then tags.
+     * Sonora 1.9's duplicate rules, run from Sonora's own code (DuplicateFinder):
+     * clear duplicates share its signature (same folded title, artist without
+     * "feat.", album, and length to the second); possible duplicates share its
+     * loose title (labels like "(Remastered)" dropped) and primary artist with
+     * lengths within 3 s. The copy kept is the one Sonora's isBetter() prefers:
+     * lossless first, then higher quality, then fuller tags.
      */
-    suspend fun findDuplicates(context: Context): List<DuplicateGroup> = withContext(Dispatchers.IO) {
+    suspend fun findDuplicates(context: Context): Duplicates = withContext(Dispatchers.IO) {
         val api = SonoraDsp.load(context) ?: error("Sonora's library code couldn't load on this phone.")
-        val songs = localSongs(context)
-        val bySignature = LinkedHashMap<String, MutableList<Pair<SongFile, Any>>>()
-        for (t in songs) {
+        data class Row(val file: SongFile, val quality: Any, val sig: String, val loose: String, val sec: Double)
+        val rows = localSongs(context).map { t ->
             val f = describe(context, t)
-            val dur = (t.durationMs ?: 0L) / 1000.0
-            val sig = api.duplicateSignature(t.name, t.artist, t.albumArtist.orEmpty(), t.album.orEmpty(), f.label, dur)
-            val q = api.qualityTrack(t.url, f.label, t.name, t.artist, t.album.orEmpty(), dur, f.sizeBytes, f.ext)
-            bySignature.getOrPut(sig) { mutableListOf() } += f to q
+            val sec = (t.durationMs ?: 0L) / 1000.0
+            Row(
+                f, api.qualityTrack(t.url, f.label, t.name, t.artist, t.album.orEmpty(), sec, f.sizeBytes, f.ext),
+                api.duplicateSignature(t.name, t.artist, t.albumArtist.orEmpty(), t.album.orEmpty(), f.label, sec),
+                api.looseKey(t.name, t.artist, t.albumArtist.orEmpty(), t.album.orEmpty(), f.label), sec,
+            )
         }
-        bySignature.values.filter { it.size > 1 }.map { group ->
-            var best = group.first()
-            for (c in group.drop(1)) if (api.isBetter(c.second, best.second)) best = c
-            DuplicateGroup(best.first, group.filter { it !== best }.map { it.first })
+        fun group(rs: List<Row>): DuplicateGroup {
+            var best = rs.first()
+            for (r in rs.drop(1)) if (api.isBetter(r.quality, best.quality)) best = r
+            return DuplicateGroup(best.file, rs.filter { it !== best }.map { it.file })
         }
+        val sure = rows.groupBy { it.sig }.values.filter { it.size > 1 }
+        val inSure = sure.flatten().map { it.file.track.url }.toHashSet()
+        val possible = rows.filter { it.sec > 0 && it.loose.substringBefore('\u001f').isNotBlank() }
+            .groupBy { it.loose }.values.flatMap { same ->
+                // Lengths within 3 s of each other belong together.
+                val sorted = same.sortedBy { it.sec }
+                val clusters = mutableListOf(mutableListOf(sorted.first()))
+                for (r in sorted.drop(1)) if (r.sec - clusters.last().last().sec <= 3.0) clusters.last() += r else clusters += mutableListOf(r)
+                clusters
+            }
+            .filter { c -> c.size > 1 && c.distinctBy { it.sig }.size > 1 && !c.all { it.file.track.url in inSure } }
+        Duplicates(sure.map(::group), possible.map(::group))
     }
 
     /** Size, extension and MediaStore row of a local song (path, SAF document or media URI). */

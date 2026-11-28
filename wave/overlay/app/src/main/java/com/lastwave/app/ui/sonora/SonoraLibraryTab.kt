@@ -98,51 +98,60 @@ private fun SonoraFolderCard() {
 private fun DuplicatesCard(bg: (suspend CoroutineScope.() -> Unit) -> Unit) {
     val context = LocalContext.current
     var busy by remember { mutableStateOf(false) }
-    var groups by remember { mutableStateOf<List<SonoraLibrary.DuplicateGroup>?>(null) }
+    var found by remember { mutableStateOf<SonoraLibrary.Duplicates?>(null) }
+    // What the next confirmation deletes: all clear copies, or one possible group.
+    var deleting by remember { mutableStateOf<List<SonoraLibrary.SongFile>?>(null) }
     var confirm by remember { mutableStateOf(false) }
-    val copies = groups.orEmpty().flatMap { it.copies }
+    val groups = found?.sure
+    val copies = deleting.orEmpty()
     fun after() = bg {
         val n = SonoraLibrary.forget(context, copies)
-        groups = runCatching { SonoraLibrary.findDuplicates(context) }.getOrNull()
+        found = runCatching { SonoraLibrary.findDuplicates(context) }.getOrNull()
         busy = false
+        deleting = null
         toast(context, if (n > 0) "Deleted $n duplicate cop${if (n == 1) "y" else "ies"}." else "Nothing was deleted.")
     }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { after() }
 
     Card("Duplicate Songs") {
-        Note("Finds the same song saved more than once (Sonora's rules: same title, artist, album and length, ignoring things like “feat.”, “(Remastered)” or “copy 2”). The best-quality copy is kept.")
+        Note("Finds the same song saved more than once, with Sonora's rules: same title, artist, album and length (case, accents and “feat.” credits don't matter). The best-quality copy is kept. Near matches, like “Song” and “Song (Remastered)”, are listed separately for you to decide.")
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Button(enabled = !busy, onClick = {
                 busy = true
                 bg {
-                    groups = runCatching { SonoraLibrary.findDuplicates(context) }.onFailure { toast(context, it.message ?: "Couldn't check.") }.getOrNull()
+                    found = runCatching { SonoraLibrary.findDuplicates(context) }.onFailure { toast(context, it.message ?: "Couldn't check.") }.getOrNull()
                     busy = false
                 }
-            }) { Text(if (groups == null) "Find Duplicates" else "Check Again") }
+            }) { Text(if (found == null) "Find Duplicates" else "Check Again") }
             if (busy) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
         }
         groups?.let { g ->
+            val sureCopies = g.flatMap { it.copies }
             if (g.isEmpty()) Note("No duplicates found.")
             else {
-                Text("${g.size} song${if (g.size == 1) "" else "s"} with ${copies.size} extra cop${if (copies.size == 1) "y" else "ies"}", fontWeight = FontWeight.SemiBold)
-                Column(Modifier.heightIn(max = 320.dp)) {
-                    LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items(g, key = { it.keep.track.url }) { d ->
-                            Column {
-                                Text("${d.keep.track.name} · ${d.keep.track.artist}", style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                Note("Keep: ${d.keep.label} (${mb(d.keep.sizeBytes)})")
-                                d.copies.forEach { Note("Delete: ${it.label} (${mb(it.sizeBytes)})") }
-                            }
+                Text("${g.size} song${if (g.size == 1) "" else "s"} with ${sureCopies.size} extra cop${if (sureCopies.size == 1) "y" else "ies"}", fontWeight = FontWeight.SemiBold)
+                GroupList(g)
+                Button(enabled = !busy, onClick = { deleting = sureCopies; confirm = true }) { Text("Delete Duplicate Copies") }
+            }
+        }
+        found?.possible?.takeIf { it.isNotEmpty() }?.let { p ->
+            Text("Possible Duplicates (${p.size})", fontWeight = FontWeight.SemiBold)
+            Note("Sonora isn't sure these are the same recording. Delete the extra copies only of the ones you know are the same.")
+            Column(Modifier.heightIn(max = 320.dp)) {
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    items(p, key = { "p:" + it.keep.track.url }) { d ->
+                        Column {
+                            GroupRow(d)
+                            TextButton(enabled = !busy, onClick = { deleting = d.copies; confirm = true }) { Text("Same song: delete extra copies") }
                         }
                     }
                 }
-                Button(enabled = !busy && copies.isNotEmpty(), onClick = { confirm = true }) { Text("Delete Duplicate Copies") }
             }
         }
     }
     if (confirm) {
         AlertDialog(
-            onDismissRequest = { confirm = false },
+            onDismissRequest = { confirm = false; deleting = null },
             title = { Text("Delete ${copies.size} duplicate cop${if (copies.size == 1) "y" else "ies"}?") },
             text = { Text("The files are deleted from your phone. The best copy of each song stays.") },
             confirmButton = {
@@ -156,8 +165,26 @@ private fun DuplicatesCard(bg: (suspend CoroutineScope.() -> Unit) -> Unit) {
                     }
                 }) { Text("Delete") }
             },
-            dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirm = false; deleting = null }) { Text("Cancel") } },
         )
+    }
+}
+
+@Composable
+private fun GroupList(g: List<SonoraLibrary.DuplicateGroup>) {
+    Column(Modifier.heightIn(max = 320.dp)) {
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(g, key = { it.keep.track.url }) { GroupRow(it) }
+        }
+    }
+}
+
+@Composable
+private fun GroupRow(d: SonoraLibrary.DuplicateGroup) {
+    Column {
+        Text("${d.keep.track.name} · ${d.keep.track.artist}", style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Note("Keep: ${d.keep.label} (${mb(d.keep.sizeBytes)})")
+        d.copies.forEach { Note("Delete: ${it.label} (${mb(it.sizeBytes)})") }
     }
 }
 

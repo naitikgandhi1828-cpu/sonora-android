@@ -24,6 +24,7 @@ swipes='for k in 1 2 3 4 5; do adb shell input swipe $((W/2)) $((H*3/4)) $((W/2)
 for apk in perf/apks/*.apk; do
   name=$(basename "$apk" .apk)
   echo "=== $name ===" | tee -a $R
+  adb uninstall com.sonora.wave >/dev/null 2>&1
   adb install -r -g "$apk" >/dev/null 2>&1 || adb install -r "$apk" | tee -a $R
   pkg=$(aapt dump badging "$apk" | sed -n "s/package: name='\([^']*\)'.*/\1/p")
   act=$(adb shell cmd package resolve-activity --brief "$pkg" | tail -1 | tr -d '\r')
@@ -34,17 +35,18 @@ for apk in perf/apks/*.apk; do
   done
   # Get past the welcome screen and permission prompts.
   for k in 1 2 3 4 5 6 7 8; do
-    tap "Wait" "Continue as Guest" "Allow" "Skip" "Not now" "Continue" "Done" "Got it" "OK" "Later" "Maybe later" || break
+    tap "Wait" "Continue as Guest" "Close" "Allow" "Skip" "Not now" "Continue" "Done" "Got it" "OK" "Later" "Maybe later" || break
     sleep 4
   done
-  sleep 8
+  sleep 15
+  tap "Close" "Not now" "Wait" && sleep 3
   adb exec-out screencap -p > $OUT/$name-1home.png
   pid=$(adb shell pidof $pkg | tr -d '\r'); echo "pid $pid" | tee -a $R
   measure idle10s $pkg $pid "sleep 10"
   measure scroll $pkg $pid "$swipes"
   adb exec-out screencap -p > $OUT/$name-2scrolled.png
   n=3
-  for tab in "Search" "Library" "Explore" "Settings" "Home"; do
+  for tab in "Stats" "Library" "Feed"; do
     if tap "$tab"; then
       sleep 3; measure "tab-$tab-idle5s" $pkg $pid "sleep 5"
       measure "tab-$tab-scroll" $pkg $pid "$swipes"

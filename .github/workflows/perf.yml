@@ -29,10 +29,6 @@ jobs:
         run: |
           set -x
           mkdir -p perf/apks dl
-          gh release download 5.3.0 -R Clash-Projects/LastWave-Native -D dl/up -p '*.apk' || true
-          ls -la dl/up || true
-          up=$(ls dl/up/*.apk 2>/dev/null | grep -iE 'universal|x86_64' | head -1); [ -z "$up" ] && up=$(ls -S dl/up/*.apk 2>/dev/null | head -1)
-          [ -n "$up" ] && cp "$up" perf/apks/a-LastWave-5.3.0.apk
           WAVES="${{ github.event.inputs.waves }}"; [ -z "$WAVES" ] && WAVES="$(cat perf/waves.txt 2>/dev/null || echo v5.3.0.4)"
           for t in $WAVES; do
             gh release download $t -R ${GITHUB_REPOSITORY} -D dl/$t -p 'SonoraWave*.apk' && cp dl/$t/*.apk perf/apks/b-SonoraWave-$t.apk
@@ -45,6 +41,7 @@ jobs:
           api-level: 34
           arch: x86_64
           target: google_apis
+          profile: pixel_6
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: bash perf/run.sh

@@ -1,0 +1,83 @@
+band types (11): Peak, Low Pass, High Pass, Low Shelf, High Shelf, Res Low Pass, Res High Pass, Band Pass, Notch, Res Low Shelf, Res High Shelf, 
+flat bands: 10, first 31.0 Hz type Low Shelf bw 1.0
+new band ok: 6.0 dB
+reset fields ok
+clear duplicate (exact tags differ, so Sonora says no): false, different song: true
+possible duplicate (same loose title + primary artist): true [numb / linkin park]
+clear duplicate (same tags, other file): true
+keeps flac over mp3: true, mp3 not better: true
+engine: Studio - Dense, smooth tail with separate bass and treble decay. Best quality.
+engine: Classic - Freeverb comb-filter reverb with Poweramp-style controls.
+engine: Lite - Simple built-in rooms. Lightest on battery.
+classic presets (8): Studio, Small Room, Light Reverb, Scene, Echo, Auditorium, Great Hall, Stadium, 
+studio presets (13): Vocal Booth 0.3, Drum Room 0.45, Small Room 0.55, Ambience 0.5, Chamber 0.75, Vocal Plate 0.5, Bright Plate 0.5, Concert Hall 0.7, Warm Hall 0.7, Arena 0.65, Cathedral 0.85, Dark Space 0.75, Infinite 0.6, 
+spatial presets: Subtle 35.0, Headphones 55.0, Wide 70.0, Concert Hall 85.0, 
+reverb Studio: tail energy 0.2-0.4 s after a click = 1.521e-01
+reverb Classic: tail energy 0.2-0.4 s after a click = 1.802e-01
+reverb Lite: tail energy 0.2-0.4 s after a click = 3.965e-01
+builtIn presets: 23
+  full chain, second 1 of audio took 89 ms
+  full chain, second 5 of audio took 40 ms
+  full chain, second 20 of audio took 35 ms
+== Flat  preamp 0.0 dB  global -0.00 dB
+      31 Hz  measured   +0.00 dB   curve+global   +0.00 dB
+      62 Hz  measured   +0.00 dB   curve+global   +0.00 dB
+     125 Hz  measured   +0.00 dB   curve+global   +0.00 dB
+     250 Hz  measured   +0.00 dB   curve+global   +0.00 dB
+     500 Hz  measured   +0.00 dB   curve+global   +0.00 dB
+    1000 Hz  measured   +0.00 dB   curve+global   +0.00 dB
+    2000 Hz  measured   +0.00 dB   curve+global   +0.00 dB
+    4000 Hz  measured   +0.00 dB   curve+global   +0.00 dB
+    8000 Hz  measured   +0.00 dB   curve+global   +0.00 dB
+   16000 Hz  measured   +0.00 dB   curve+global   +0.00 dB
+== Bass Boost  preamp -4.0 dB  global -7.48 dB
+      31 Hz  measured   -2.65 dB   curve+global   -2.64 dB
+      62 Hz  measured   -0.01 dB   curve+global   -0.01 dB
+     125 Hz  measured   -0.75 dB   curve+global   -0.75 dB
+     250 Hz  measured   -3.15 dB   curve+global   -3.14 dB
+     500 Hz  measured   -5.70 dB   curve+global   -5.70 dB
+    1000 Hz  measured   -7.14 dB   curve+global   -7.14 dB
+    2000 Hz  measured   -7.41 dB   curve+global   -7.41 dB
+    4000 Hz  measured   -7.46 dB   curve+global   -7.46 dB
+    8000 Hz  measured   -7.48 dB   curve+global   -7.48 dB
+   16000 Hz  measured   -7.48 dB   curve+global   -7.48 dB
+== V-Shape  preamp -4.0 dB  global -5.81 dB
+      31 Hz  measured   -1.92 dB   curve+global   -1.92 dB
+      62 Hz  measured   -0.64 dB   curve+global   -0.64 dB
+     125 Hz  measured   -3.27 dB   curve+global   -3.27 dB
+     250 Hz  measured   -6.94 dB   curve+global   -6.94 dB
+     500 Hz  measured   -9.44 dB   curve+global   -9.44 dB
+    1000 Hz  measured   -9.43 dB   curve+global   -9.43 dB
+    2000 Hz  measured   -6.89 dB   curve+global   -6.89 dB
+    4000 Hz  measured   -3.15 dB   curve+global   -3.15 dB
+    8000 Hz  measured   -0.96 dB   curve+global   -0.96 dB
+   16000 Hz  measured   -2.34 dB   curve+global   -2.34 dB
+=== Sonora tag writer ===
+t.mp3: 48959 -> 52710 bytes; title=Wave Title artist=Wave Artist album=Wave Album albumArtist=Album Artist composer=Composer X genre=Ambient year=2024 track=3/12 disc=1 lyrics=la la la cover=2390 bytes, same=true
+  after Remove Cover: cover=none
+t.flac: 45310 -> 40796 bytes; title=Wave Title artist=Wave Artist album=Wave Album albumArtist=Album Artist composer=Composer X genre=Ambient year=2024 track=3/12 disc=1 lyrics=la la la cover=2390 bytes, same=true
+  after Remove Cover: cover=none
+t.m4a: 49685 -> 53453 bytes; title=Wave Title artist=Wave Artist album=Wave Album albumArtist=Album Artist composer=Composer X genre=Ambient year=2024 track=3/12 disc=1 lyrics=la la la cover=2390 bytes, same=true
+  after Remove Cover: cover=none
+=== interpreter only (-Xint) ===
+band types (11): Peak, Low Pass, High Pass, Low Shelf, High Shelf, Res Low Pass, Res High Pass, Band Pass, Notch, Res Low Shelf, Res High Shelf, 
+flat bands: 10, first 31.0 Hz type Low Shelf bw 1.0
+new band ok: 6.0 dB
+reset fields ok
+clear duplicate (exact tags differ, so Sonora says no): false, different song: true
+possible duplicate (same loose title + primary artist): true [numb / linkin park]
+clear duplicate (same tags, other file): true
+keeps flac over mp3: true, mp3 not better: true
+engine: Studio - Dense, smooth tail with separate bass and treble decay. Best quality.
+engine: Classic - Freeverb comb-filter reverb with Poweramp-style controls.
+engine: Lite - Simple built-in rooms. Lightest on battery.
+classic presets (8): Studio, Small Room, Light Reverb, Scene, Echo, Auditorium, Great Hall, Stadium, 
+studio presets (13): Vocal Booth 0.3, Drum Room 0.45, Small Room 0.55, Ambience 0.5, Chamber 0.75, Vocal Plate 0.5, Bright Plate 0.5, Concert Hall 0.7, Warm Hall 0.7, Arena 0.65, Cathedral 0.85, Dark Space 0.75, Infinite 0.6, 
+spatial presets: Subtle 35.0, Headphones 55.0, Wide 70.0, Concert Hall 85.0, 
+reverb Studio: tail energy 0.2-0.4 s after a click = 1.521e-01
+reverb Classic: tail energy 0.2-0.4 s after a click = 1.802e-01
+reverb Lite: tail energy 0.2-0.4 s after a click = 3.965e-01
+builtIn presets: 23
+  full chain, second 1 of audio took 427 ms
+  full chain, second 5 of audio took 423 ms
+  full chain, second 20 of audio took 421 ms

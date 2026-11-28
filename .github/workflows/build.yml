@@ -1,45 +1,83 @@
-# Builds Sonora Wave (LastWave + Sonora 1.9's equalizer) and publishes it.
-#   success -> SonoraWave.apk on the `sonora-wave-builds` branch
-#   failure -> build-log.txt on the same branch (compiler errors first)
+# Sonora Wave = the latest official LastWave release + Sonora 1.9's sound.
+#
+# Runs on every push to this branch and once a day. When LastWave publishes a
+# new release (or wave/REVISION changes), it rebuilds Sonora Wave on top of it
+# with wave/apply.py and publishes a GitHub release `v<LastWave>.<revision>`
+# with SonoraWave-<version>.apk. The app's "Update" button installs exactly
+# that, so updates keep Sonora's sound.
+#
+#   sonora-wave-builds  latest APK, or build-log.txt when a build fails
+#   sonora-wave-src     the full merged source of the latest build, to read
+#
 # Signed with the Sonora key this repo already holds (bundle/source.zip on
-# main), so every build installs over the last. No copy of it is committed here.
+# main), so every build installs over the last. No copy of it is committed.
 
-name: Build Sonora Wave
+name: Sonora Wave
 
 on:
   workflow_dispatch:
   push:
     branches: [ sonora-wave ]
+  schedule:
+    - cron: "17 2 * * *"
 
 concurrency:
   group: sonora-wave
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
-      - name: Signing key from this repo's Sonora bundle
+      - name: Which LastWave release
+        id: v
         run: |
-          git fetch --depth=1 origin main
+          set -e
+          TAG=$(gh api repos/Clash-Projects/LastWave-Native/releases/latest --jq .tag_name 2>/dev/null || true)
+          if [ -z "$TAG" ]; then
+            TAG=$(git ls-remote --tags --refs https://github.com/Clash-Projects/LastWave-Native | sed 's|.*refs/tags/||' | sort -V | tail -1)
+          fi
+          REV=$(tr -d '[:space:]' < wave/REVISION)
+          VERSION="${TAG#v}.$REV"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"; echo "rev=$REV" >> "$GITHUB_OUTPUT"; echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "LastWave $TAG + Sonora revision $REV -> Sonora Wave $VERSION"
+          if [ "${{ github.event_name }}" = "schedule" ] && gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "skip=1" >> "$GITHUB_OUTPUT"; echo "v$VERSION is already built."
+          fi
+
+      - name: LastWave source + Sonora
+        if: steps.v.outputs.skip != '1'
+        run: |
+          set -e
+          GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 --branch "${{ steps.v.outputs.tag }}" https://github.com/Clash-Projects/LastWave-Native work
+          python3 wave/apply.py work "${{ steps.v.outputs.rev }}"
+
+      - name: Signing key from this repo's Sonora bundle
+        if: steps.v.outputs.skip != '1'
+        run: |
+          git fetch -q --depth=1 origin main
           git show origin/main:bundle/source.zip > "$RUNNER_TEMP/source.zip"
           unzip -q -o "$RUNNER_TEMP/source.zip" keystore/sonora.jks -d "$RUNNER_TEMP/key"
-          ls -la "$RUNNER_TEMP/key/keystore"
 
       - uses: actions/setup-java@v4
+        if: steps.v.outputs.skip != '1'
         with:
           distribution: temurin
           java-version: "17"
           cache: gradle
+          cache-dependency-path: work/gradle/libs.versions.toml
 
-      - name: Build release APK
-        id: build
+      - name: Build
+        if: steps.v.outputs.skip != '1'
+        working-directory: work
         env:
           RELEASE_STORE_FILE: ${{ runner.temp }}/key/keystore/sonora.jks
           RELEASE_STORE_PASSWORD: sonora-android
@@ -50,25 +88,40 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleRelease --stacktrace 2>&1 | tee "$RUNNER_TEMP/build.log"
 
-      - name: Collect the result
-        if: always()
+      - name: Collect
+        if: always() && steps.v.outputs.skip != '1'
         run: |
           mkdir -p "$RUNNER_TEMP/out"
-          APK=$(ls app/build/outputs/apk/release/*.apk 2>/dev/null | head -1)
-          if [ -n "$APK" ]; then cp "$APK" "$RUNNER_TEMP/out/SonoraWave.apk"; ls -lh "$RUNNER_TEMP/out"; fi
+          APK=$(ls work/app/build/outputs/apk/release/*.apk 2>/dev/null | head -1)
+          if [ -n "$APK" ]; then cp "$APK" "$RUNNER_TEMP/out/SonoraWave-${{ steps.v.outputs.version }}.apk"; fi
           if [ -f "$RUNNER_TEMP/build.log" ]; then
-            { echo "=== errors ==="; grep -E "^e: |error:|FAILED|What went wrong|Missing class|ERROR:" -A4 "$RUNNER_TEMP/build.log" | head -400;
+            { echo "LastWave ${{ steps.v.outputs.tag }} + Sonora revision ${{ steps.v.outputs.rev }}"; echo "=== errors ===";
+              grep -E "^e: |error:|FAILED|What went wrong|Missing class|ERROR:" -A4 "$RUNNER_TEMP/build.log" | head -400;
               echo; echo "=== last lines ==="; tail -150 "$RUNNER_TEMP/build.log"; } > "$RUNNER_TEMP/out/build-log.txt" || true
+          else
+            echo "Failed before the build: see the Actions run log." > "$RUNNER_TEMP/out/build-log.txt"
           fi
+          ls -la "$RUNNER_TEMP/out"
 
-      - name: Publish to the sonora-wave-builds branch
-        if: always()
+      - name: Publish the release (the app's updater installs this)
+        if: success() && steps.v.outputs.skip != '1'
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          gh release delete "v$V" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "v$V" "$RUNNER_TEMP/out/SonoraWave-$V.apk" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Sonora Wave $V" \
+            --notes "LastWave ${{ steps.v.outputs.tag }} with Sonora 1.9's sound (equalizer, reverb and effects, output), revision ${{ steps.v.outputs.rev }}."
+
+      - name: Publish builds and source branches
+        if: always() && steps.v.outputs.skip != '1'
         run: |
           set -e
-          cd "$RUNNER_TEMP/out"
-          git init -q -b sonora-wave-builds
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -q -m "Sonora Wave build from ${GITHUB_SHA::7} (run ${GITHUB_RUN_NUMBER})" || exit 0
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:sonora-wave-builds
+          push() { git -C "$1" init -q -b "$2"; git -C "$1" config user.name "github-actions[bot]"
+                   git -C "$1" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                   git -C "$1" add -A -f; git -C "$1" commit -q -m "$3" || return 0
+                   git -C "$1" push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:$2"; }
+          push "$RUNNER_TEMP/out" sonora-wave-builds "Sonora Wave ${{ steps.v.outputs.version }} (run ${GITHUB_RUN_NUMBER})"
+          if ls "$RUNNER_TEMP/out"/*.apk >/dev/null 2>&1; then
+            rm -rf work/.git work/app/build work/app/.cxx work/build work/.gradle work/audio/*/build work/audio/*/.cxx
+            push work sonora-wave-src "Sonora Wave ${{ steps.v.outputs.version }} source"
+          fi

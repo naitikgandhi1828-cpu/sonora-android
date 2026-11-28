@@ -21,6 +21,25 @@ public class ArtCheck {
         Object sp = spC.getField("chamber").get(null);
         Constructor<?> pc = null;
         for (Constructor<?> k : parC.getConstructors()) if (k.getParameterTypes().length == 48) pc = k;
+        // Remaining calls Sonora Wave makes: band types, flat bands, new bands, reset fields.
+        Class<?> btC = c("com.sonora.player.settings.EQBandType");
+        Object[] types = (Object[]) btC.getMethod("values").invoke(null);
+        StringBuilder lb = new StringBuilder();
+        for (Object t : types) lb.append(btC.getField("label").get(t)).append(", ");
+        System.out.println("band types (" + types.length + "): " + lb);
+        List<?> flat = (List<?>) c("com.sonora.player.settings.EQPreset$Companion").getMethod("flatBands").invoke(null);
+        Class<?> bC = c("com.sonora.player.settings.EQBand");
+        Object first = flat.get(0);
+        System.out.println("flat bands: " + flat.size() + ", first " + bC.getField("frequency").getFloat(first) + " Hz type "
+            + btC.getField("label").get(bC.getField("type").get(first)) + " bw " + bC.getField("bandwidth").getFloat(first));
+        Object nb = bC.getConstructor(String.class, float.class, float.class, float.class, btC, boolean.class)
+            .newInstance("x", 1000f, 6f, 1f, types[0], false);
+        System.out.println("new band ok: " + bC.getField("gain").getFloat(nb) + " dB");
+        Object ch = chainC.getConstructor(int.class).newInstance(7);
+        Object en = chainC.getField("systemCallbacks").get(ch);
+        engC.getField("resetNanos").setLong(en, System.nanoTime());
+        engC.getField("resetPending").setBoolean(en, true);
+        System.out.println("reset fields ok");
         List<?> presets = (List<?>) preC.getField("builtIns").get(null);
         System.out.println("builtIn presets: " + presets.size());
         double[] fs = {31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000};

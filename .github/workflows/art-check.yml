@@ -32,7 +32,7 @@ jobs:
           "$BT/d8" --min-api 29 --output work work/cls/ArtCheck*.class && mv work/classes.dex work/artcheck.dex
           mkdir -p work/tc && javac --release 8 -d work/tc tools/TagCheck.java
           "$BT/d8" --min-api 29 --output work work/tc/*.class && mv work/classes.dex work/tagcheck.dex
-          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           ffmpeg -loglevel error -f lavfi -i "sine=frequency=440:duration=3" -ac 2 -b:a 128k -metadata title=Old work/t.mp3
           ffmpeg -loglevel error -f lavfi -i "sine=frequency=440:duration=3" -ac 2 -metadata title=Old work/t.flac
           ffmpeg -loglevel error -f lavfi -i "sine=frequency=440:duration=3" -ac 2 -c:a aac -metadata title=Old work/t.m4a

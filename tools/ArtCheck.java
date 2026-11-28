@@ -1,0 +1,69 @@
+// Runs on an Android emulator with: dalvikvm -cp sonora19.dex:artcheck.dex ArtCheck
+// Drives Sonora 1.9's ORIGINAL compiled DSP (unchanged classes.dex) through the
+// same reflection calls Sonora Wave uses, and prints measured gain per frequency
+// next to Sonora's own EqResponse curve + the auto pre-amp gain.
+import java.lang.reflect.*;
+import java.util.*;
+
+public class ArtCheck {
+    static Class<?> c(String n) throws Exception { return Class.forName(n); }
+    static double d(Object o, String f) throws Exception { return o.getClass().getField(f).getDouble(o); }
+
+    public static void main(String[] a) throws Exception {
+        Class<?> chainC = c("coil.request.RequestService");
+        Class<?> engC = c("com.sonora.player.audio.dsp.DspEngine");
+        Class<?> parC = c("com.sonora.player.audio.dsp.DspParams");
+        Class<?> preC = c("com.sonora.player.settings.EQPreset");
+        Class<?> respC = c("com.sonora.player.audio.dsp.EqResponse");
+        Object studio = c("com.sonora.player.settings.ReverbEngine").getField("studio").get(null);
+        Object rp = c("com.sonora.player.settings.ReverbPreset").getField("scene").get(null);
+        Class<?> spC = c("com.sonora.player.settings.StudioReverbPreset");
+        Object sp = spC.getField("chamber").get(null);
+        Constructor<?> pc = null;
+        for (Constructor<?> k : parC.getConstructors()) if (k.getParameterTypes().length == 48) pc = k;
+        List<?> presets = (List<?>) preC.getField("builtIns").get(null);
+        System.out.println("builtIn presets: " + presets.size());
+        double[] fs = {31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000};
+        for (Object pr : presets) {
+            String name = (String) preC.getField("name").get(pr);
+            if (!name.equals("Flat") && !name.equals("Bass Boost") && !name.equals("V-Shape")) continue;
+            List<?> bands = (List<?>) preC.getField("bands").get(pr);
+            float pre = preC.getField("preampDB").getFloat(pr);
+            Object p = pc.newInstance(0.0, true, bands, (double) pre, true, false, 0.0, 0.0, 120.0, 6000.0,
+                false, studio, d(rp, "mix"), d(rp, "damp"), d(rp, "filter"), d(rp, "fade"), d(rp, "preDelay"), d(rp, "preDelayMix"), d(rp, "size"),
+                0.6, 0.6, d(sp, "mix"), d(sp, "decay"), d(sp, "size"), d(sp, "preDelayMS"), d(sp, "bassDecay"), d(sp, "trebleDecay"),
+                d(sp, "lowCut"), d(sp, "highCut"), d(sp, "diffusion"), d(sp, "modulation"), d(sp, "early"), d(sp, "width"),
+                (Double) spC.getMethod("getPresence").invoke(sp), false,
+                false, 60.0, 1.25, 45.0, 40.0, 35.0, 1.0, 0.0, false, false, -0.5, 120.0, 0.0);
+            double global = (Double) parC.getMethod("eqGlobalGainDB", double.class).invoke(p, 48000.0);
+            Object filt = respC.getMethod("filters", List.class, double.class).invoke(null, bands, 48000.0);
+            Method resp = respC.getMethod("responseDB", double.class, ArrayList.class, double.class);
+            System.out.printf(Locale.ROOT, "== %s  preamp %.1f dB  global %.2f dB%n", name, pre, global);
+            for (double f : fs) {
+                double curve = (Double) resp.invoke(null, f, filt, 48000.0);
+                System.out.printf(Locale.ROOT, "  %6.0f Hz  measured %+7.2f dB   curve+global %+7.2f dB%n", f, gain(chainC, engC, p, f), curve + global);
+            }
+        }
+    }
+
+    static double gain(Class<?> chainC, Class<?> engC, Object p, double f) throws Exception {
+        Object chain = chainC.getConstructor(int.class).newInstance(7);
+        Object eng = chainC.getField("systemCallbacks").get(chain);
+        engC.getMethod("configure", int.class, int.class).invoke(eng, 48000, 2);
+        chainC.getMethod("update", Object.class).invoke(chain, p);
+        Method proc = chainC.getMethod("process", float[].class, int.class);
+        int rate = 48000, block = 1024, total = rate * 2;
+        float[] buf = new float[block * 2];
+        double inSq = 0, outSq = 0;
+        for (int start = 0; start < total; start += block) {
+            for (int i = 0; i < block; i++) {
+                float s = (float) (0.05 * Math.sin(2 * Math.PI * f * (start + i) / rate));
+                buf[2 * i] = s; buf[2 * i + 1] = s;
+            }
+            float[] in = buf.clone();
+            proc.invoke(chain, buf, block);
+            if (start >= total / 2) for (int i = 0; i < block * 2; i++) { inSq += in[i] * in[i]; outSq += buf[i] * buf[i]; }
+        }
+        return 10 * Math.log10(outSq / inSq);
+    }
+}

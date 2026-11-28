@@ -52,7 +52,13 @@ public class ArtCheck {
         String s1 = (String) sig.invoke(null, key.invoke(null, rt.newInstance("Numb (Remastered)", "Linkin Park feat. X", "", "Meteora", "01 - Numb.flac")), 185.4);
         String s2 = (String) sig.invoke(null, key.invoke(null, rt.newInstance("Numb", "Linkin Park", "", "Meteora", "Numb copy 2.mp3")), 185.2);
         String s3 = (String) sig.invoke(null, key.invoke(null, rt.newInstance("Faint", "Linkin Park", "", "Meteora", "Faint.mp3")), 162.0);
-        System.out.println("duplicate signature same song: " + s1.equals(s2) + ", different song: " + !s1.equals(s3));
+        System.out.println("clear duplicate (exact tags differ, so Sonora says no): " + s1.equals(s2) + ", different song: " + !s1.equals(s3));
+        Object k1 = key.invoke(null, rt.newInstance("Numb (Remastered)", "Linkin Park feat. X", "", "Meteora", "01 - Numb.flac"));
+        Object k2 = key.invoke(null, rt.newInstance("Numb", "Linkin Park", "", "Meteora", "Numb.mp3"));
+        Object k4 = key.invoke(null, rt.newInstance("Numb", "Linkin Park", "", "Meteora", "Numb copy 2.mp3"));
+        java.lang.reflect.Field lt = skC.getField("looseTitle"), pa = skC.getField("primaryArtist");
+        System.out.println("possible duplicate (same loose title + primary artist): " + (lt.get(k1).equals(lt.get(k2)) && pa.get(k1).equals(pa.get(k2))) + " [" + lt.get(k1) + " / " + pa.get(k1) + "]");
+        System.out.println("clear duplicate (same tags, other file): " + sig.invoke(null, k2, 185.2).equals(sig.invoke(null, k4, 185.4)));
         Object flac = tc.newInstance("a", null, "Numb.flac", "/m/Numb.flac", "Numb", "Linkin Park", "", "Meteora", "", "", null, null, null, null, "", null,
             185.0, 0.0, 2, null, null, 30_000_000L, "flac", "", null, null, null, null, null, 0L, 0L, 0, null, 0, null, false);
         Object mp3 = tc.newInstance("b", null, "Numb.mp3", "/m/Numb.mp3", "Numb", "Linkin Park", "", "Meteora", "", "", null, null, null, null, "", null,

@@ -108,7 +108,12 @@ def main(root, rev):
         return t
     edit(src / "data/local/SettingsPreferences.kt", light, required=False)
 
-    # 2e. Entry points (best effort; one must land).
+    # 2e. Now Playing: "Find album art" above a local song's blank cover.
+    edit(src / "ui/player/FullPlayer.kt", lambda t: sub1(
+        r"(\n([ \t]*)val hasArtwork = !track\.artworkUrl\.isNullOrBlank\(\)[^\n]*\n)",
+        r"\1\2com.lastwave.app.ui.sonora.SonoraCoverPrompt(player, track, hasArtwork)\n", t, "Now Playing artwork"), required=False)
+
+    # 2f. Entry points (best effort; one must land).
     dialog = "com.lastwave.app.ui.sonora.SonoraSoundDialog"
 
     def settings(t):

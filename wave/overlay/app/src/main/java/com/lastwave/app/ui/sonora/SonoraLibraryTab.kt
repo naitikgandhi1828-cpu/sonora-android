@@ -51,7 +51,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Image
+import androidx.compose.material3.Icon
 import coil.compose.AsyncImage
+import com.lastwave.app.data.generate.isLocalAudioPath
+import com.lastwave.app.playback.MusicPlayer
+import com.lastwave.app.playback.PlayableTrack
 import com.lastwave.app.sonora.drive.SonoraDrive
 import com.lastwave.app.sonora.library.SonoraLibrary
 import com.lastwave.app.sonora.library.VideoToAudio
@@ -237,8 +243,37 @@ private fun CoversCard(bg: (suspend CoroutineScope.() -> Unit) -> Unit) {
     open?.let { a -> CoverPicker(a, onDone = { open = null; reload() }, bg) }
 }
 
+/**
+ * In Now Playing, for a local song with no cover: a "Find album art" button
+ * above the artwork. (A tap on the artwork itself is LastWave's double-tap
+ * like / seek, so it can't open anything.)
+ */
 @Composable
-private fun CoverPicker(album: SonoraLibrary.Album, onDone: () -> Unit, bg: (suspend CoroutineScope.() -> Unit) -> Unit) {
+fun SonoraCoverPrompt(player: MusicPlayer, track: PlayableTrack, hasArtwork: Boolean) {
+    val url = track.playbackUrl
+    if (hasArtwork || !isLocalAudioPath(url)) return
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var album by remember(url) { mutableStateOf<SonoraLibrary.Album?>(null) }
+    fun bg(block: suspend CoroutineScope.() -> Unit) {
+        scope.launch { withContext(NonCancellable) { block() } }
+    }
+    TextButton(onClick = { scope.launch { album = SonoraLibrary.albumFor(context, url!!, track.title, track.artist) } }) {
+        Icon(Icons.Outlined.Image, contentDescription = null, modifier = Modifier.size(18.dp))
+        Text("  Find album art")
+    }
+    album?.let { a ->
+        CoverPicker(a, onDone = { album = null }, ::bg) { art -> SonoraLibrary.showInPlayer(player, a.tracks.map { it.url }.toSet() + url!!, art) }
+    }
+}
+
+@Composable
+private fun CoverPicker(
+    album: SonoraLibrary.Album,
+    onDone: () -> Unit,
+    bg: (suspend CoroutineScope.() -> Unit) -> Unit,
+    onApplied: (String) -> Unit = {},
+) {
     val context = LocalContext.current
     var found by remember { mutableStateOf<List<SonoraLibrary.CoverCandidate>?>(null) }
     var applying by remember { mutableStateOf(false) }
@@ -258,7 +293,10 @@ private fun CoverPicker(album: SonoraLibrary.Album, onDone: () -> Unit, bg: (sus
                                 applying = true
                                 bg {
                                     runCatching { SonoraLibrary.applyCover(context, album.tracks, c) }
-                                        .onSuccess { toast(context, "Cover set for ${album.tracks.size} song${if (album.tracks.size == 1) "" else "s"}.") }
+                                        .onSuccess { art ->
+                                            onApplied(art)
+                                            toast(context, "Cover set for ${album.tracks.size} song${if (album.tracks.size == 1) "" else "s"}.")
+                                        }
                                         .onFailure { toast(context, it.message ?: "Couldn't set that cover.") }
                                     withContext(kotlinx.coroutines.Dispatchers.Main) { onDone() }
                                 }

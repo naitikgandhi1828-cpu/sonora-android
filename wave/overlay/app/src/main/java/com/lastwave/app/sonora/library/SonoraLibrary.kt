@@ -20,12 +20,14 @@ import com.lastwave.app.data.generate.GeneratedTrack
 import com.lastwave.app.data.generate.isLocalFile
 import com.lastwave.app.data.localmusic.LocalMusicLibrary
 import com.lastwave.app.data.playlist.PlaylistRepository
+import com.lastwave.app.playback.MusicPlayer
 import com.lastwave.app.sonora.SonoraDsp
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -241,8 +243,30 @@ object SonoraLibrary {
         out.distinctBy { it.fullUrl }
     }
 
-    /** Downloads [cover] and sets it on every song of the album. */
-    suspend fun applyCover(context: Context, tracks: List<GeneratedTrack>, cover: CoverCandidate) = withContext(Dispatchers.IO) {
+    /** The album (as [albums] groups it) of the local song at [url]; just that song if it isn't in the library. */
+    suspend fun albumFor(context: Context, url: String, title: String, artist: String): Album {
+        val songs = localSongs(context)
+        val t = songs.firstOrNull { it.url == url } ?: return Album(title, artist, listOf(GeneratedTrack(name = title, artist = artist, url = url)))
+        val name = t.album?.takeIf { it.isNotBlank() } ?: t.name
+        val by = t.albumArtist?.takeIf { it.isNotBlank() } ?: t.artist
+        val same = if (t.album.isNullOrBlank()) listOf(t) else songs.filter {
+            it.album == t.album && (it.albumArtist?.takeIf { a -> a.isNotBlank() } ?: it.artist) == by
+        }
+        return Album(name, by, same)
+    }
+
+    /** Shows a newly chosen cover in the player right away (queue and Now Playing). */
+    fun showInPlayer(player: MusicPlayer, urls: Set<String>, art: String) {
+        player._state.update { s ->
+            s.copy(
+                current = s.current?.let { if (it.playbackUrl in urls) it.copy(artworkUrl = art) else it },
+                queue = s.queue.map { if (it.playbackUrl in urls) it.copy(artworkUrl = art) else it },
+            )
+        }
+    }
+
+    /** Downloads [cover] and sets it on every song of the album. Returns the cover's file URI. */
+    suspend fun applyCover(context: Context, tracks: List<GeneratedTrack>, cover: CoverCandidate): String = withContext(Dispatchers.IO) {
         val dir = File(context.filesDir, "sonora_covers").apply { mkdirs() }
         val file = File(dir, sha1(cover.fullUrl) + ".jpg")
         if (!file.isFile || file.length() == 0L) {
@@ -254,6 +278,7 @@ object SonoraLibrary {
             updates = tracks.associate { it.url to it.copy(artworkUrl = art) },
             additions = emptyList(),
         )
+        art
     }
 
     /** Sonora's "download missing artwork": first good match for each album without a cover. */

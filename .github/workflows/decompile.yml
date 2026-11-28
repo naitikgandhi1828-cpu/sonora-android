@@ -27,11 +27,15 @@ jobs:
         run: |
           jadx/bin/jadx --show-bad-code -j 4 -d out apk/Sonora-1.9.apk || true
           ls out/sources/com || true
+          for c in com.sonora.player.audio.dsp.EqResponse com.sonora.player.audio.dsp.BiquadBank com.sonora.player.audio.dsp.DspEngine com.sonora.player.audio.SonoraAudioProcessor; do
+            jadx/bin/jadx --decompilation-mode fallback --single-class "$c" -d "raw/$c" apk/Sonora-1.9.apk || true
+          done
       - name: Publish
         run: |
           set -e
           mkdir pub
           cp -R out/sources pub/sources || true
+          cp -R raw pub/raw || true
           cp out/resources/AndroidManifest.xml pub/ || true
           mkdir -p pub/res && cp -R out/resources/res/values pub/res/ || true
           cp -R out/resources/assets pub/ || true

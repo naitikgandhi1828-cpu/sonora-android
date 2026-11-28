@@ -124,6 +124,22 @@ def main(root, rev):
         r"(\n([ \t]*)val hasArtwork = !track\.artworkUrl\.isNullOrBlank\(\)[^\n]*\n)",
         r"\1\2com.lastwave.app.ui.sonora.SonoraCoverPrompt(player, track, hasArtwork)\n", t, "Now Playing artwork"), required=False)
 
+    # 2e1. Sonora's EQ hears the original audio, as in Sonora: LastWave's
+    # Studio Master Clarity (on by default, shapes the sound before Sonora's
+    # stage) is paused while Sonora sound is on.
+    def clarity(t):
+        t = sub1(r"(\n([ \t]*)fun setStudioMasterClarity\(enabled: Boolean\) \{\n[ \t]*if \(systemFlattened\) return\n[ \t]*withHandle\(Unit\) \{ nativeSetStudioMasterClarity\(it, enabled\) \}\n)",
+                 "\n\\2fun setStudioMasterClarity(enabled: Boolean) {\n\\2    sonoraClarityWanted = enabled\n\\2    if (systemFlattened) return\n"
+                 "\\2    withHandle(Unit) { nativeSetStudioMasterClarity(it, enabled && !com.lastwave.app.sonora.SonoraSound.soundOn.value) }\n", t, "clarity setter")
+        t = sub1(r"(\n([ \t]*)init \{\n[ \t]*if \(isAvailable\) \{\n)",
+                 "\n\\2/** LastWave's Studio Master Clarity choice (paused while Sonora sound is on). */\n"
+                 "\\2@Volatile private var sonoraClarityWanted: Boolean? = null\n\\1"
+                 "\\2        applicationScope.launch(Dispatchers.Default) {\n"
+                 "\\2            com.lastwave.app.sonora.SonoraSound.soundOn.collect { sonoraClarityWanted?.let { w -> setStudioMasterClarity(w) } }\n"
+                 "\\2        }\n", t, "clarity follows Sonora")
+        return t
+    edit(src / "playback/NativeAudioEngine.kt", clarity)
+
     # 2e2. Sonora's Edit Tags: host at the app root, "Edit Tags" in the track menus.
     edit(src / "MainActivity.kt", lambda t: sub1(
         r"(\n([ \t]*)com\.lastwave\.app\.ui\.update\.AppUpdateDialogHost\(\)\n)",

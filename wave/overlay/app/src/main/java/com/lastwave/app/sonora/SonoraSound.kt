@@ -14,7 +14,10 @@ import android.media.AudioManager
 import android.os.Handler
 import android.os.HandlerThread
 import android.os.Looper
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import org.json.JSONArray
@@ -138,6 +141,8 @@ class SonoraSound private constructor(context: Context) {
     val dsp: SonoraDsp.Api? get() = SonoraDsp.ready()
 
     init {
+        soundOn.value = _state.value.soundOn
+        CoroutineScope(Dispatchers.Default).launch { _state.collect { soundOn.value = it.soundOn } }
         io.post {
             val api = SonoraDsp.load(app)
             _presets.value = if (api == null) Presets(failed = true) else runCatching {
@@ -323,6 +328,14 @@ class SonoraSound private constructor(context: Context) {
 
     companion object {
         @Volatile private var instance: SonoraSound? = null
+
+        /**
+         * Sonora's master switch, for LastWave's engine: while it is on,
+         * Studio Master Clarity (LastWave's always-on tone shaping: bass +3 dB,
+         * presence +4 dB, air +5 dB, wider stereo) is paused, so Sonora's EQ
+         * gets the same untouched audio it gets in Sonora.
+         */
+        val soundOn = MutableStateFlow(false)
 
         fun get(context: Context): SonoraSound =
             instance ?: synchronized(this) { instance ?: SonoraSound(context).also { instance = it } }

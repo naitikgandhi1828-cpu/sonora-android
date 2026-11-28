@@ -100,7 +100,13 @@ fun SonoraSoundDialog(onDismiss: () -> Unit) {
                     )
                 } else if (!s.soundOn && tab < 3) {
                     Text(
-                        "Sonora sound is off: LastWave plays untouched. Turn on the switch above to hear these settings.",
+                        "Sonora sound is off: you hear LastWave's own sound. Turn on the switch above to hear these settings.",
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    )
+                } else if (s.soundOn && tab < 3) {
+                    Text(
+                        "Sonora hears the original audio, as in Sonora: LastWave's Studio Master Clarity is paused while Sonora sound is on. Keep LastWave's own Equalizer and AutoEQ off for Sonora's exact sound.",
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                     )

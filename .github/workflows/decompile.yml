@@ -27,7 +27,7 @@ jobs:
         run: |
           jadx/bin/jadx --show-bad-code -j 4 -d out apk/Sonora-1.9.apk || true
           ls out/sources/com || true
-          for c in com.sonora.player.audio.dsp.EqResponse com.sonora.player.audio.dsp.BiquadBank com.sonora.player.audio.dsp.DspEngine com.sonora.player.audio.SonoraAudioProcessor; do
+          for c in com.sonora.player.audio.dsp.EqResponse com.sonora.player.audio.dsp.BiquadBank com.sonora.player.audio.dsp.DspEngine com.sonora.player.audio.SonoraAudioProcessor coil.request.RequestService com.sonora.player.audio.dsp.SonoraDspUnit com.sonora.player.audio.dsp.DspParams; do
             jadx/bin/jadx --decompilation-mode fallback --single-class "$c" -d "raw/$c" apk/Sonora-1.9.apk || true
           done
       - name: Publish

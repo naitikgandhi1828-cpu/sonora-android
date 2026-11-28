@@ -1,7 +1,8 @@
 # Builds Sonora Wave (LastWave + Sonora 1.9's equalizer) and publishes it.
 #   success -> SonoraWave.apk on the `sonora-wave-builds` branch
 #   failure -> build-log.txt on the same branch (compiler errors first)
-# Signed with the Sonora key in keystore/ so every build installs over the last.
+# Signed with the Sonora key this repo already holds (bundle/source.zip on
+# main), so every build installs over the last. No copy of it is committed here.
 
 name: Build Sonora Wave
 
@@ -21,6 +22,15 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Signing key from this repo's Sonora bundle
+        run: |
+          git fetch --depth=1 origin main
+          git show origin/main:bundle/source.zip > "$RUNNER_TEMP/source.zip"
+          unzip -q -o "$RUNNER_TEMP/source.zip" keystore/sonora.jks -d "$RUNNER_TEMP/key"
+          ls -la "$RUNNER_TEMP/key/keystore"
 
       - uses: actions/setup-java@v4
         with:
@@ -31,7 +41,7 @@ jobs:
       - name: Build release APK
         id: build
         env:
-          RELEASE_STORE_FILE: ${{ github.workspace }}/keystore/sonora.jks
+          RELEASE_STORE_FILE: ${{ runner.temp }}/key/keystore/sonora.jks
           RELEASE_STORE_PASSWORD: sonora-android
           RELEASE_KEY_ALIAS: sonora
           RELEASE_KEY_PASSWORD: sonora-android

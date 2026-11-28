@@ -25,6 +25,7 @@ class SonoraSoundStage(private val sound: SonoraSound) {
     private var appliedState: SonoraSoundState? = null
     // Like Sonora's chainFailed: a throwing chain stays off until restart.
     private var failed = false
+    private var offFrames = 0L
 
     /** Processes [output] (interleaved native-order Float32) in place. */
     fun process(output: ByteBuffer, channelCount: Int, sampleRate: Int) {
@@ -32,6 +33,19 @@ class SonoraSoundStage(private val sound: SonoraSound) {
         val state = sound.state.value
         // Never touched the sound and the switch is off: nothing to do, no copies.
         if (chain == null && !state.soundOn) return
+        // Switched off: let Sonora glide out and its reverb tail ring for
+        // 8 s, then drop the chain so playback costs nothing extra.
+        if (!state.soundOn && sampleRate > 0) {
+            offFrames += output.remaining() / 4 / channelCount
+            if (offFrames > sampleRate * 8L) {
+                chain = null
+                appliedState = null
+                rate = 0
+                return
+            }
+        } else {
+            offFrames = 0
+        }
         val api = sound.dsp ?: return // Sonora's code still loading: pass through
         val samples = output.duplicate().order(ByteOrder.nativeOrder()).asFloatBuffer()
         val total = samples.remaining()

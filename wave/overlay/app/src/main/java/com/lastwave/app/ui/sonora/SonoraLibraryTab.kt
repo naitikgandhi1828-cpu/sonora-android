@@ -245,25 +245,18 @@ private fun CoversCard(bg: (suspend CoroutineScope.() -> Unit) -> Unit) {
 
 /**
  * In Now Playing, for a local song with no cover: a "Find album art" button
- * above the artwork. (A tap on the artwork itself is LastWave's double-tap
- * like / seek, so it can't open anything.)
+ * above the artwork that opens Sonora's Edit Tags (Choose from Photos, Find
+ * Cover Online, Auto-fill from Internet…). A tap on the artwork itself is
+ * LastWave's double-tap like / seek, so it can't open anything. Songs with a
+ * cover reach Edit Tags from the ⋮ menu.
  */
 @Composable
 fun SonoraCoverPrompt(player: MusicPlayer, track: PlayableTrack, hasArtwork: Boolean) {
     val url = track.playbackUrl
     if (hasArtwork || !isLocalAudioPath(url)) return
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var album by remember(url) { mutableStateOf<SonoraLibrary.Album?>(null) }
-    fun bg(block: suspend CoroutineScope.() -> Unit) {
-        scope.launch { withContext(NonCancellable) { block() } }
-    }
-    TextButton(onClick = { scope.launch { album = SonoraLibrary.albumFor(context, url!!, track.title, track.artist) } }) {
+    TextButton(onClick = { SonoraTagEditing.open(url!!) }) {
         Icon(Icons.Outlined.Image, contentDescription = null, modifier = Modifier.size(18.dp))
         Text("  Find album art")
-    }
-    album?.let { a ->
-        CoverPicker(a, onDone = { album = null }, ::bg) { art -> SonoraLibrary.showInPlayer(player, a.tracks.map { it.url }.toSet() + url!!, art) }
     }
 }
 

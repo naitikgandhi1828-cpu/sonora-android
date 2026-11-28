@@ -84,6 +84,8 @@ object SonoraDsp {
     /** Reflection handles into Sonora's classes. */
     class Api(private val loader: ClassLoader) {
         private fun cls(name: String): Class<*> = Class.forName(name, true, loader)
+        /** Any other Sonora class (tag reader / writer, see library/SonoraTags.kt). */
+        fun sonoraClass(name: String): Class<*> = cls(name)
         private fun Any.d(field: String): Double = javaClass.getField(field).getDouble(this)
         private fun Any.s(field: String): String = javaClass.getField(field).get(this) as String
 

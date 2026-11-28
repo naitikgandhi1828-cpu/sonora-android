@@ -103,15 +103,54 @@ def main(root, rev):
     # videos lagged the player on mid-range phones. All stay in Settings.
     def light(t):
         for key, var in (("ROTATING_BACKGROUND_ENABLED", "rotatingBackgroundEnabled"),
-                         ("CANVAS_ENABLED", "canvasEnabled"), ("MUSIC_VIDEO_ENABLED", "musicVideoEnabled")):
+                         ("CANVAS_ENABLED", "canvasEnabled"), ("MUSIC_VIDEO_ENABLED", "musicVideoEnabled"),
+                         ("USE_MENU_BLUR", "useMenuBlur")):
             t = sub1(rf"({var} = p\.readSafely\(Keys\.{key}\) \?: )true", r"\1false", t, f"{var} default")
         return t
     edit(src / "data/local/SettingsPreferences.kt", light, required=False)
+    # Liquid Glass (live refraction shaders behind bars and buttons) off by default.
+    edit(src / "data/local/ThemePreferences.kt", lambda t: sub1(
+        r"(liquidGlass = p\.readSafely\(Keys\.LIQUID_GLASS\) \?: )true", r"\1false", t, "liquidGlass default"), required=False)
+    # Every sheet and dialog blurred the whole app behind it (a 120 px window
+    # blur plus a RenderEffect blur of the screen): smooth on flagships, a
+    # stutter on every menu open elsewhere. Sonora Wave dims instead.
+    edit(src / "ui/common/EdgeToEdge.kt", lambda t: sub1(
+        r"(fun EdgeToEdgeDialogWindow\(blurBehind: Boolean = true\) \{\n)",
+        "\\1    @Suppress(\"NAME_SHADOWING\") val blurBehind = blurBehind && com.lastwave.app.sonora.SonoraWavePerf.DIALOG_BLUR\n",
+        t, "dialog blur"), required=False)
 
     # 2e. Now Playing: "Find album art" above a local song's blank cover.
     edit(src / "ui/player/FullPlayer.kt", lambda t: sub1(
         r"(\n([ \t]*)val hasArtwork = !track\.artworkUrl\.isNullOrBlank\(\)[^\n]*\n)",
         r"\1\2com.lastwave.app.ui.sonora.SonoraCoverPrompt(player, track, hasArtwork)\n", t, "Now Playing artwork"), required=False)
+
+    # 2e2. Sonora's Edit Tags: host at the app root, "Edit Tags" in the track menus.
+    edit(src / "MainActivity.kt", lambda t: sub1(
+        r"(\n([ \t]*)com\.lastwave\.app\.ui\.update\.AppUpdateDialogHost\(\)\n)",
+        r"\1\2com.lastwave.app.ui.sonora.SonoraTagEditing.Host()\n", t, "app root"))
+    E = "com.lastwave.app.ui.sonora.SonoraTagEditing"
+    def menus(t):
+        n = 0
+        try:
+            t = sub1(r"(\n([ \t]*)if \(onRefreshArtwork != null\) add \{\n[ \t]*MenuActionRow\(Icons\.Outlined\.Refresh)",
+                     "\n\\2" + E + ".editUrl(target, playableTrack)?.let { sonoraUrl -> add {\n\\2    MenuActionRow(" + E +
+                     ".EditIcon, \"Edit Tags\", quiet = true, enabled = !dismissing) { " + E + ".open(sonoraUrl); dismissMenu() }\n\\2} }\\1",
+                     t, "menu (new)")
+            n += 1
+        except LookupError as e:
+            warnings.append(str(e))
+        try:
+            t = sub1(r"(\n([ \t]*)if \(onRefreshArtwork != null\) \{\n[ \t]*add \{ pos -> ClassicMenuActionRow\(Icons\.Outlined\.Refresh)",
+                     "\n\\2" + E + ".editUrl(target, playableTrack)?.let { sonoraUrl ->\n\\2    add { pos -> ClassicMenuActionRow(" + E +
+                     ".EditIcon, \"Edit Tags\", position = pos, enabled = !dismissing) { " + E + ".open(sonoraUrl); dismissMenu() } }\n\\2}\\1",
+                     t, "menu (classic)")
+            n += 1
+        except LookupError as e:
+            warnings.append(str(e))
+        if n == 0:
+            raise LookupError("no track menu for Edit Tags")
+        return t
+    edit(src / "ui/common/TrackContextMenuSheet.kt", menus)
 
     # 2f. Entry points (best effort; one must land).
     dialog = "com.lastwave.app.ui.sonora.SonoraSoundDialog"

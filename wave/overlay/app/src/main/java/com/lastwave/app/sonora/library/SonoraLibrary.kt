@@ -43,6 +43,7 @@ import java.util.concurrent.TimeUnit
 interface SonoraWaveEntryPoint {
     fun localMusicLibrary(): LocalMusicLibrary
     fun playlistRepository(): PlaylistRepository
+    fun musicPlayer(): MusicPlayer
 }
 
 /**
@@ -279,6 +280,11 @@ object SonoraLibrary {
             additions = emptyList(),
         )
         art
+    }
+
+    /** Saves changed songs in LastWave's library (Local songs). */
+    suspend fun updateSongs(context: Context, updates: Map<String, GeneratedTrack>) {
+        entry(context).playlistRepository().mergeLocalSongs(updates = updates, additions = emptyList())
     }
 
     /** Sonora's "download missing artwork": first good match for each album without a cover. */

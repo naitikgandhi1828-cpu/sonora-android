@@ -42,6 +42,8 @@ jobs:
             adb push work/sonora19.dex /data/local/tmp/sonora19.dex
             adb push work/artcheck.dex /data/local/tmp/artcheck.dex
             adb shell "dalvikvm -cp /data/local/tmp/sonora19.dex:/data/local/tmp/artcheck.dex ArtCheck" 2>&1 | tee work/artcheck.log
+            echo "=== interpreter only (-Xint) ===" | tee -a work/artcheck.log
+            adb shell "dalvikvm -Xint -cp /data/local/tmp/sonora19.dex:/data/local/tmp/artcheck.dex ArtCheck perf" 2>&1 | tee -a work/artcheck.log
       - name: Publish
         if: always()
         run: |

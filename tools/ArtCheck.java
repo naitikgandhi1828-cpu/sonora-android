@@ -42,6 +42,8 @@ public class ArtCheck {
         System.out.println("reset fields ok");
         List<?> presets = (List<?>) preC.getField("builtIns").get(null);
         System.out.println("builtIn presets: " + presets.size());
+        perf(chainC, engC, pc, (List<?>) preC.getField("bands").get(presets.get(2)), studio, rp, sp, spC);
+        if (a.length > 0 && a[0].equals("perf")) return;
         double[] fs = {31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000};
         for (Object pr : presets) {
             String name = (String) preC.getField("name").get(pr);
@@ -62,6 +64,31 @@ public class ArtCheck {
                 double curve = (Double) resp.invoke(null, f, filt, 48000.0);
                 System.out.printf(Locale.ROOT, "  %6.0f Hz  measured %+7.2f dB   curve+global %+7.2f dB%n", f, gain(chainC, engC, p, f), curve + global);
             }
+        }
+    }
+
+    // Real-time cost of the full chain: EQ + Studio reverb + spatial + limiter.
+    static void perf(Class<?> chainC, Class<?> engC, Constructor<?> pc, List<?> bands, Object studio, Object rp, Object sp, Class<?> spC) throws Exception {
+        Object p = pc.newInstance(0.0, true, bands, -4.0, true, true, 3.0, 2.0, 120.0, 6000.0,
+            true, studio, d(rp, "mix"), d(rp, "damp"), d(rp, "filter"), d(rp, "fade"), d(rp, "preDelay"), d(rp, "preDelayMix"), d(rp, "size"),
+            0.6, 0.6, d(sp, "mix"), d(sp, "decay"), d(sp, "size"), d(sp, "preDelayMS"), d(sp, "bassDecay"), d(sp, "trebleDecay"),
+            d(sp, "lowCut"), d(sp, "highCut"), d(sp, "diffusion"), d(sp, "modulation"), d(sp, "early"), d(sp, "width"),
+            (Double) spC.getMethod("getPresence").invoke(sp), false,
+            true, 60.0, 1.25, 45.0, 40.0, 35.0, 1.0, 0.0, false, true, -0.5, 120.0, 0.0);
+        Object chain = chainC.getConstructor(int.class).newInstance(7);
+        engC.getMethod("configure", int.class, int.class).invoke(chainC.getField("systemCallbacks").get(chain), 48000, 2);
+        chainC.getMethod("update", Object.class).invoke(chain, p);
+        Method proc = chainC.getMethod("process", float[].class, int.class);
+        float[] buf = new float[1024 * 2];
+        java.util.Random rnd = new java.util.Random(1);
+        for (int sec = 1; sec <= 20; sec++) {
+            long t0 = System.nanoTime();
+            for (int b = 0; b < 48000 / 1024; b++) {
+                for (int i = 0; i < buf.length; i++) buf[i] = (float) (rnd.nextGaussian() * 0.05);
+                proc.invoke(chain, buf, 1024);
+            }
+            long ms = (System.nanoTime() - t0) / 1000000;
+            if (sec == 1 || sec == 5 || sec == 20) System.out.println("  full chain, second " + sec + " of audio took " + ms + " ms");
         }
     }
 

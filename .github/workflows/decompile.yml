@@ -31,7 +31,7 @@ jobs:
         run: |
           set -e
           mkdir pub
-          cp -R out/sources/com/sonora pub/sources || true
+          cp -R out/sources pub/sources || true
           cp out/resources/AndroidManifest.xml pub/ || true
           mkdir -p pub/res && cp -R out/resources/res/values pub/res/ || true
           cp -R out/resources/assets pub/ || true

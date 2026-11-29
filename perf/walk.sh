@@ -15,7 +15,7 @@ shot() { n=$((n+1)); f=$(printf "%s/walk-%02d-%s" $OUT $n "$1"); adb exec-out sc
 tap() { for try in 1 2 3; do
     rm -f $OUT/ui.xml; adb shell rm -f /sdcard/ui.xml
     adb shell uiautomator dump /sdcard/ui.xml 2>&1 | tr -d '\r' >> $OUT/dump.log; adb pull /sdcard/ui.xml $OUT/ui.xml >/dev/null 2>&1
-    xy=$(python3 perf/ui.py $OUT/ui.xml "$@" 2>>$OUT/py.log) && { echo "tap $1 at $xy" | tee -a $R; adb shell input tap $xy; return 0; }
+    xy=$(python3 perf/ui.py $OUT/ui.xml "$@" 2>>$OUT/py.log) && { echo "tap $1 at $xy" | tee -a $R; grep -q 'isn.t responding' $OUT/ui.xml && cp $OUT/ui.xml $OUT/anr-$(date +%s).xml; adb shell input tap $xy; return 0; }
     sleep 2; done
   echo "no $*" | tee -a $R; cp $OUT/ui.xml $OUT/miss-$(date +%s).xml 2>/dev/null; return 1; }
 up() { adb shell input swipe 540 1900 540 700 300; sleep 1.5; }

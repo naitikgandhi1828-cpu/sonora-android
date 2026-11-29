@@ -7,7 +7,10 @@ on:
     inputs:
       waves:
         description: "Sonora Wave release tags, space separated"
-        default: "v5.3.0.4"
+        default: "v5.3.0.6"
+      script:
+        description: "run (perf) or walk (screens)"
+        default: "walk"
   push:
     branches: [ sonora-wave-decompile ]
     paths: [ "perf/**", ".github/workflows/perf.yml" ]
@@ -44,7 +47,7 @@ jobs:
           profile: pixel_6
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: bash perf/run.sh
+          script: bash perf/${{ github.event.inputs.script || 'walk' }}.sh
       - name: Publish
         if: always()
         run: |

@@ -1,0 +1,30 @@
+#!/bin/bash
+# Walks Sonora Wave's Sonora screens and saves screenshots + UI dumps (perf/out/walk-*).
+OUT=perf/out; mkdir -p $OUT; R=$OUT/walk.txt
+sleep 30
+adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher >/dev/null 2>&1
+adb shell settings put global hide_error_dialogs 1
+sleep 5
+apk=$(ls perf/apks/*.apk | tail -1); echo "apk $apk" | tee -a $R
+adb install -r -g "$apk" | tee -a $R
+pkg=com.sonora.wave
+n=0
+shot() { n=$((n+1)); f=$(printf "%s/walk-%02d-%s" $OUT $n "$1"); adb exec-out screencap -p > $f.png
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml $f.xml >/dev/null 2>&1; echo "shot $f" | tee -a $R; }
+tap() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml $OUT/ui.xml >/dev/null 2>&1
+  xy=$(python3 perf/ui.py $OUT/ui.xml "$@") || { echo "no $*" | tee -a $R; return 1; }; echo "tap $1 at $xy" | tee -a $R; adb shell input tap $xy; return 0; }
+up() { adb shell input swipe 540 1900 540 700 300; sleep 1.5; }
+adb shell monkey -p $pkg -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 12
+for k in 1 2 3 4 5 6; do tap "Close app" "Continue as Guest" "Close" "Allow" "Not now" "Skip" || break; sleep 4; done
+sleep 8; tap "Close" "Not now" && sleep 2
+shot home
+# Settings: try common entry points.
+tap "Settings" || tap "Profile" "Account" "Menu" "More"; sleep 3; shot after-settings-tap
+tap "Settings" && sleep 3
+for k in 1 2 3 4 5 6 7 8; do tap "Sonora" && break; tap "Audio" "Playback" "Sound" && sleep 3; up; done
+sleep 3; shot sonora-eq
+tap "Effects" && sleep 2 && shot sonora-effects
+tap "Output" && sleep 2 && shot sonora-output
+adb shell input swipe 900 450 200 450 300; sleep 1
+tap "Library" && sleep 3 && shot sonora-library-1
+up; shot sonora-library-2; up; shot sonora-library-3; up; shot sonora-library-4; up; shot sonora-library-5

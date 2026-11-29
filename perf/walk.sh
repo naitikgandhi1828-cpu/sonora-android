@@ -1,6 +1,7 @@
 #!/bin/bash
 # Walks Sonora Wave's Sonora screens and saves screenshots + UI dumps (perf/out/walk-*).
 OUT=perf/out; mkdir -p $OUT; R=$OUT/walk.txt
+python3 --version >> $R 2>&1; which python3 >> $R
 sleep 30
 adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher >/dev/null 2>&1
 adb shell settings put global hide_error_dialogs 1
@@ -11,11 +12,17 @@ pkg=com.sonora.wave
 n=0
 shot() { n=$((n+1)); f=$(printf "%s/walk-%02d-%s" $OUT $n "$1"); adb exec-out screencap -p > $f.png
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml $f.xml >/dev/null 2>&1; echo "shot $f" | tee -a $R; }
-tap() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml $OUT/ui.xml >/dev/null 2>&1
-  xy=$(python3 perf/ui.py $OUT/ui.xml "$@") || { echo "no $*" | tee -a $R; return 1; }; echo "tap $1 at $xy" | tee -a $R; adb shell input tap $xy; return 0; }
+tap() { for try in 1 2 3; do
+    rm -f $OUT/ui.xml; adb shell rm -f /sdcard/ui.xml
+    adb shell uiautomator dump /sdcard/ui.xml 2>&1 | tr -d '\r' >> $OUT/dump.log; adb pull /sdcard/ui.xml $OUT/ui.xml >/dev/null 2>&1
+    xy=$(python3 perf/ui.py $OUT/ui.xml "$@" 2>>$OUT/py.log) && { echo "tap $1 at $xy" | tee -a $R; adb shell input tap $xy; return 0; }
+    sleep 2; done
+  echo "no $*" | tee -a $R; cp $OUT/ui.xml $OUT/miss-$(date +%s).xml 2>/dev/null; return 1; }
 up() { adb shell input swipe 540 1900 540 700 300; sleep 1.5; }
 adb shell monkey -p $pkg -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 12
-for k in 1 2 3 4 5 6; do tap "Close app" "Continue as Guest" "Close" "Allow" "Not now" "Skip" || break; sleep 4; done
+tap "Continue as Guest" || { echo "fallback guest tap" | tee -a $R; adb shell input tap 582 1348; }
+sleep 6
+for k in 1 2 3 4; do tap "Close app" "Close" "Allow" "Not now" "Skip" || break; sleep 4; done
 sleep 8; tap "Close" "Not now" && sleep 2
 shot home
 # Settings: try common entry points.

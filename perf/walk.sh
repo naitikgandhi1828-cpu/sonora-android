@@ -22,13 +22,14 @@ up() { adb shell input swipe 540 1900 540 700 300; sleep 1.5; }
 adb shell monkey -p $pkg -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 12
 tap "Continue as Guest" || { echo "fallback guest tap" | tee -a $R; adb shell input tap 582 1348; }
 sleep 6
-for k in 1 2 3 4; do tap "Close app" "Close" "Allow" "Not now" "Skip" || break; sleep 4; done
-sleep 8; tap "Close" "Not now" && sleep 2
+for k in 1 2 3 4; do tap "Close app" "OK, thanks" "Close" "Allow" "Not now" "Skip" || break; sleep 4; done
+sleep 8; tap "OK, thanks" "Close" "Not now" "Close app" && sleep 2
 shot home
 # Settings: try common entry points.
-tap "Settings" || tap "Profile" "Account" "Menu" "More"; sleep 3; shot after-settings-tap
+adb shell input tap 965 197; sleep 3; shot profile
 tap "Settings" && sleep 3
-for k in 1 2 3 4 5 6 7 8; do tap "Sonora" && break; tap "Audio" "Playback" "Sound" && sleep 3; up; done
+sleep 1; shot settings
+for k in 1 2 3 4 5 6 7 8; do tap "Sonora" && break; tap "Audio" "Audio & playback" "Playback" "Sound" && sleep 3 && shot audio; up; done
 sleep 3; shot sonora-eq
 tap "Effects" && sleep 2 && shot sonora-effects
 tap "Output" && sleep 2 && shot sonora-output

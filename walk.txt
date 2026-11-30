@@ -1,0 +1,62 @@
+Python 3.14.4
+/usr/bin/python3
+apk perf/apks/b-SonoraPlus-5.3.0.8.apk com.sonora.plus
+Performing Streamed Install
+Success
+tap Continue as Guest at 582 1348
+tap Close app at 860 761
+tap Close app at 760 1615
+no Close app OK, thanks Close Allow Not now Skip
+no OK, thanks Close Not now Close app
+shot perf/out/walk-SonoraPlus-5.3.0.8-01-home
+shot perf/out/walk-SonoraPlus-5.3.0.8-02-profile
+tap Settings at 317 1540
+shot perf/out/walk-SonoraPlus-5.3.0.8-03-settings
+no Sonora
+tap Audio at 406 1850
+shot perf/out/walk-SonoraPlus-5.3.0.8-04-audio
+no Sonora
+tap Audio at 556 196
+shot perf/out/walk-SonoraPlus-5.3.0.8-05-audio
+tap Sonora at 308 2350
+shot perf/out/walk-SonoraPlus-5.3.0.8-06-sonora-eq
+tap Effects at 434 317
+shot perf/out/walk-SonoraPlus-5.3.0.8-07-sonora-effects
+tap Output at 677 317
+shot perf/out/walk-SonoraPlus-5.3.0.8-08-sonora-output
+tap Library at 921 317
+shot perf/out/walk-SonoraPlus-5.3.0.8-09-sonora-library-1
+shot perf/out/walk-SonoraPlus-5.3.0.8-10-sonora-library-2
+shot perf/out/walk-SonoraPlus-5.3.0.8-11-sonora-library-3
+shot perf/out/walk-SonoraPlus-5.3.0.8-12-sonora-library-4
+shot perf/out/walk-SonoraPlus-5.3.0.8-13-sonora-library-5
+apk perf/apks/b-SonoraWave-5.3.0.8.apk com.sonora.wave
+Performing Streamed Install
+Success
+tap Continue as Guest at 582 1348
+tap Close app at 860 761
+tap Close app at 760 1615
+no Close app OK, thanks Close Allow Not now Skip
+no OK, thanks Close Not now Close app
+shot perf/out/walk-SonoraWave-5.3.0.8-01-home
+shot perf/out/walk-SonoraWave-5.3.0.8-02-profile
+tap Settings at 317 1540
+shot perf/out/walk-SonoraWave-5.3.0.8-03-settings
+no Sonora
+tap Audio at 406 1850
+shot perf/out/walk-SonoraWave-5.3.0.8-04-audio
+no Sonora
+tap Audio at 556 196
+shot perf/out/walk-SonoraWave-5.3.0.8-05-audio
+tap Sonora at 308 2290
+shot perf/out/walk-SonoraWave-5.3.0.8-06-sonora-eq
+tap Effects at 434 317
+shot perf/out/walk-SonoraWave-5.3.0.8-07-sonora-effects
+tap Output at 677 317
+shot perf/out/walk-SonoraWave-5.3.0.8-08-sonora-output
+tap Library at 921 317
+shot perf/out/walk-SonoraWave-5.3.0.8-09-sonora-library-1
+shot perf/out/walk-SonoraWave-5.3.0.8-10-sonora-library-2
+shot perf/out/walk-SonoraWave-5.3.0.8-11-sonora-library-3
+shot perf/out/walk-SonoraWave-5.3.0.8-12-sonora-library-4
+shot perf/out/walk-SonoraWave-5.3.0.8-13-sonora-library-5

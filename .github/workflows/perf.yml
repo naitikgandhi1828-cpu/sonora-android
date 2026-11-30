@@ -34,7 +34,7 @@ jobs:
           mkdir -p perf/apks dl
           WAVES="${{ github.event.inputs.waves }}"; [ -z "$WAVES" ] && WAVES="$(cat perf/waves.txt 2>/dev/null || echo v5.3.0.4)"
           for t in $WAVES; do
-            gh release download $t -R ${GITHUB_REPOSITORY} -D dl/$t -p 'SonoraWave*.apk' && cp dl/$t/*.apk perf/apks/b-SonoraWave-$t.apk
+            gh release download $t -R ${GITHUB_REPOSITORY} -D dl/$t -p 'Sonora*.apk' && for a in dl/$t/*.apk; do cp $a perf/apks/b-$(basename $a .apk).apk; done
           done
           ls -la perf/apks
           BT="$ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)"; echo "$BT" >> $GITHUB_PATH

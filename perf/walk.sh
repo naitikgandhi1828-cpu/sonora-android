@@ -6,11 +6,8 @@ sleep 30
 adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher >/dev/null 2>&1
 adb shell settings put global hide_error_dialogs 1
 sleep 5
-apk=$(ls perf/apks/*.apk | tail -1); echo "apk $apk" | tee -a $R
-adb install -r -g "$apk" | tee -a $R
-pkg=com.sonora.wave
 n=0
-shot() { n=$((n+1)); f=$(printf "%s/walk-%02d-%s" $OUT $n "$1"); adb exec-out screencap -p > $f.png
+shot() { n=$((n+1)); f=$(printf "%s/walk-%s-%02d-%s" $OUT $tag $n "$1"); adb exec-out screencap -p > $f.png
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml $f.xml >/dev/null 2>&1; echo "shot $f" | tee -a $R; }
 tap() { for try in 1 2 3; do
     rm -f $OUT/ui.xml; adb shell rm -f /sdcard/ui.xml
@@ -19,6 +16,11 @@ tap() { for try in 1 2 3; do
     sleep 2; done
   echo "no $*" | tee -a $R; cp $OUT/ui.xml $OUT/miss-$(date +%s).xml 2>/dev/null; return 1; }
 up() { adb shell input swipe 540 1900 540 700 300; sleep 1.5; }
+for apk in perf/apks/*.apk; do
+tag=$(basename $apk .apk | sed 's/^b-//'); n=0
+pkg=$(aapt dump badging "$apk" | sed -n "s/package: name='\([^']*\)'.*/\1/p"); echo "apk $apk $pkg" | tee -a $R
+adb install -r -g "$apk" | tee -a $R
+adb shell input keyevent KEYCODE_HOME; sleep 2; adb exec-out screencap -p > $OUT/walk-$tag-00-launcher.png
 adb shell monkey -p $pkg -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 12
 tap "Continue as Guest" || { echo "fallback guest tap" | tee -a $R; adb shell input tap 582 1348; }
 sleep 6
@@ -36,3 +38,5 @@ tap "Output" && sleep 2 && shot sonora-output
 adb shell input swipe 900 450 200 450 300; sleep 1
 tap "Library" && sleep 3 && shot sonora-library-1
 up; shot sonora-library-2; up; shot sonora-library-3; up; shot sonora-library-4; up; shot sonora-library-5
+adb shell am force-stop $pkg
+done

@@ -269,7 +269,7 @@ class SonoraSound private constructor(context: Context) {
         val eqOn = b("eqOn", d.eqEnabled)
         return SonoraSoundState(
             // Sonora Wave 1.0 had no master switch: its EQ switch was the master.
-            soundOn = b("wave.on", eqOn),
+            soundOn = b("wave.on", eqOn || SonoraFlavor.SOUND_ON_DEFAULT),
             eqEnabled = eqOn, eqPreampDB = n("eqPreamp", d.eqPreampDB), eqBands = bands,
             presetName = str("eqPresetName", d.presetName), eqAutoPreamp = b("eqAutoPre", d.eqAutoPreamp),
             eqPerDevice = b("eqPerDev", d.eqPerDevice), userPresets = users,

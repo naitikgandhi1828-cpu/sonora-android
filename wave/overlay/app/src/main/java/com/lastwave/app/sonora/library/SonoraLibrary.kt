@@ -53,7 +53,7 @@ interface SonoraWaveEntryPoint {
  */
 object SonoraLibrary {
     private const val TAG = "SonoraLibrary"
-    const val MUSIC_DIR = "Music/Sonora Wave"
+    const val MUSIC_DIR = "Music/" + com.lastwave.app.sonora.SonoraFlavor.NAME
 
     private fun entry(context: Context) =
         EntryPointAccessors.fromApplication(context.applicationContext, SonoraWaveEntryPoint::class.java)

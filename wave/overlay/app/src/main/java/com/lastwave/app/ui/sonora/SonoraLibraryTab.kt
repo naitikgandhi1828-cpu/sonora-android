@@ -6,6 +6,7 @@
 
 package com.lastwave.app.ui.sonora
 
+import com.lastwave.app.sonora.SonoraFlavor
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -92,9 +93,9 @@ private fun SonoraFolderCard() {
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         if (uri != null) SonoraLibrary.library(context).addFolderAndImport(uri)
     }
-    Card("Add the Sonora Wave folder") {
-        Note("Your library only reads the folders you chose. Songs from Google Drive and converted videos are saved in Music/Sonora Wave, so add that folder (or Music) once.")
-        Button(onClick = { pick.launch(SonoraLibrary.sonoraFolderHint()) }) { Text("Add Music/Sonora Wave") }
+    Card("Add the ${SonoraFlavor.NAME} folder") {
+        Note("Your library only reads the folders you chose. Songs from Google Drive and converted videos are saved in Music/${SonoraFlavor.NAME}, so add that folder (or Music) once.")
+        Button(onClick = { pick.launch(SonoraLibrary.sonoraFolderHint()) }) { Text("Add Music/${SonoraFlavor.NAME}") }
     }
 }
 
@@ -326,7 +327,7 @@ private fun VideoCard(bg: (suspend CoroutineScope.() -> Unit) -> Unit) {
             }
             progress = null
             if (ok > 0) SonoraLibrary.library(context).rescanAll()
-            toast(context, "Saved $ok song${if (ok == 1) "" else "s"} in Music/Sonora Wave/Converted" +
+            toast(context, "Saved $ok song${if (ok == 1) "" else "s"} in Music/${SonoraFlavor.NAME}/Converted" +
                 (if (deleted < ok) ". ${ok - deleted} video${if (ok - deleted == 1) "" else "s"} couldn't be deleted." else ", videos deleted."))
         }
     }
@@ -365,7 +366,7 @@ private fun DriveCard(bg: (suspend CoroutineScope.() -> Unit) -> Unit) {
 
     Card("Google Drive") {
         if (!s.connected || s.needsReconnect) {
-            Note("Connect Google Drive to download songs from it. They are saved on your phone, show up in your library and play without internet. Sonora Wave only reads your Drive.")
+            Note("Connect Google Drive to download songs from it. They are saved on your phone, show up in your library and play without internet. ${SonoraFlavor.NAME} only reads your Drive.")
             Button(onClick = { connect() }) { Text(if (s.needsReconnect) "Reconnect Google Drive" else "Connect Google Drive") }
         } else {
             Note(
@@ -409,7 +410,7 @@ private fun DriveCard(bg: (suspend CoroutineScope.() -> Unit) -> Unit) {
         AlertDialog(
             onDismissRequest = { confirmRemove = false },
             title = { Text("Remove downloaded Drive music?") },
-            text = { Text("This deletes the songs Sonora Wave downloaded from Google Drive and frees the space. Nothing in your Drive is touched.") },
+            text = { Text("This deletes the songs ${SonoraFlavor.NAME} downloaded from Google Drive and frees the space. Nothing in your Drive is touched.") },
             confirmButton = { TextButton(onClick = { confirmRemove = false; bg { SonoraDrive.removeDownloads(context); toast(context, "Removed the music downloaded from Google Drive.") } }) { Text("Remove") } },
             dismissButton = { TextButton(onClick = { confirmRemove = false }) { Text("Cancel") } },
         )
@@ -429,7 +430,7 @@ private fun DriveSetup() {
         Text("SHA-1: $sha1", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
         Note("3. If the consent screen is in Testing, add your Google account as a test user. Wait a few minutes, then tap Connect Google Drive.")
         TextButton(onClick = {
-            context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Sonora Wave OAuth", "Package: $pkg\nSHA-1: $sha1"))
+            context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("${SonoraFlavor.NAME} OAuth", "Package: $pkg\nSHA-1: $sha1"))
             toast(context, "Copied")
         }) { Text("Copy package and SHA-1") }
     }

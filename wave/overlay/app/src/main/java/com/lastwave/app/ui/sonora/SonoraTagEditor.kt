@@ -6,6 +6,7 @@
 
 package com.lastwave.app.ui.sonora
 
+import com.lastwave.app.sonora.SonoraFlavor
 import android.app.Activity
 import android.graphics.Bitmap
 import android.widget.Toast
@@ -177,7 +178,7 @@ private fun TagEditorScreen(url: String, onClose: () -> Unit) {
         val s = song ?: return
         val player = EntryPointAccessors.fromApplication(context.applicationContext, SonoraWaveEntryPoint::class.java).musicPlayer()
         SonoraTags.showInPlayer(player, s.track.url, tags, art)
-        toast(context, if (s.writable) "Saved into the file." else "Saved in Sonora Wave's library.")
+        toast(context, if (s.writable) "Saved into the file." else "Saved in ${SonoraFlavor.NAME}'s library.")
         close()
     }
 
@@ -249,7 +250,7 @@ private fun TagEditorScreen(url: String, onClose: () -> Unit) {
                             Text(s.formatLabel, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         if (!s.writable) {
-                            Note("Sonora saves tags into MP3, FLAC and M4A files. For this ${s.ext.uppercase().ifBlank { "file" }}, your changes are kept in Sonora Wave's library and the file stays as it is.")
+                            Note("Sonora saves tags into MP3, FLAC and M4A files. For this ${s.ext.uppercase().ifBlank { "file" }}, your changes are kept in ${SonoraFlavor.NAME}'s library and the file stays as it is.")
                         }
                         Button(onClick = { showAutoFill = true }, modifier = Modifier.fillMaxWidth()) {
                             Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(18.dp))

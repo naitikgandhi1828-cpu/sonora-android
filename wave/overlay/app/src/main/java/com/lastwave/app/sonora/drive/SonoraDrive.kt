@@ -6,6 +6,7 @@
 
 package com.lastwave.app.sonora.drive
 
+import com.lastwave.app.sonora.SonoraFlavor
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -151,7 +152,7 @@ object SonoraDrive {
         val setup = code == 10 || cause.message.orEmpty().contains("10:")
         _state.update { it.copy(setupProblem = setup) }
         return Connect.Failed(
-            if (setup) "Google Drive isn't set up for Sonora Wave yet. See the steps below." else "Couldn't connect: ${cause.message ?: cause.javaClass.simpleName}",
+            if (setup) "Google Drive isn't set up for ${SonoraFlavor.NAME} yet. See the steps below." else "Couldn't connect: ${cause.message ?: cause.javaClass.simpleName}",
             setup,
         )
     }

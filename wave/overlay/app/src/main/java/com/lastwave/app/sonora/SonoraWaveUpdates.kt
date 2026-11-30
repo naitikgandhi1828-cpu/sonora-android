@@ -32,7 +32,7 @@ object SonoraWaveUpdates {
             if (!r.optString("tag_name").matches(Regex("v\\d+(\\.\\d+)+"))) continue
             val assets = r.optJSONArray("assets") ?: continue
             val hasApk = (0 until assets.length()).any {
-                assets.optJSONObject(it)?.optString("name").orEmpty().startsWith("SonoraWave", ignoreCase = true)
+                assets.optJSONObject(it)?.optString("name").orEmpty().startsWith(SonoraFlavor.UPDATE_ASSET_PREFIX, ignoreCase = true)
             }
             if (hasApk) return r
         }

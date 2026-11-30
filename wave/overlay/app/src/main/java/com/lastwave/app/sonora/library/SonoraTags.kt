@@ -6,6 +6,7 @@
 
 package com.lastwave.app.sonora.library
 
+import com.lastwave.app.sonora.SonoraFlavor
 import android.app.RecoverableSecurityException
 import android.content.Context
 import android.content.IntentSender
@@ -229,14 +230,14 @@ object SonoraTags {
                     throw NeedsPermission(MediaStore.createWriteRequest(resolver, listOf(media)).intentSender)
                 }
                 if (e is RecoverableSecurityException) throw NeedsPermission(e.userAction.actionIntent.intentSender)
-                throw SaveError("Android doesn't let Sonora Wave change this song.")
+                throw SaveError("Android doesn't let ${SonoraFlavor.NAME} change this song.")
             }
             url.startsWith("content://") -> try {
                 copyTo { resolver.openOutputStream(Uri.parse(url), "wt") }
             } catch (e: SecurityException) {
-                throw SaveError("Android doesn't let Sonora Wave change this song. Add its folder again in Local music to allow saving.")
+                throw SaveError("Android doesn't let ${SonoraFlavor.NAME} change this song. Add its folder again in Local music to allow saving.")
             }
-            else -> throw SaveError("Android doesn't let Sonora Wave change this song.")
+            else -> throw SaveError("Android doesn't let ${SonoraFlavor.NAME} change this song.")
         }
         path?.let { MediaScannerConnection.scanFile(context, arrayOf(it), null, null) }
         // The saved song is now the original for any further edit.

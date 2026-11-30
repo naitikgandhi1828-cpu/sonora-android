@@ -58,7 +58,9 @@ jobs:
         run: |
           set -e
           GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 --branch "${{ steps.v.outputs.tag }}" https://github.com/Clash-Projects/LastWave-Native work
-          python3 wave/apply.py work "${{ steps.v.outputs.rev }}"
+          python3 wave/apply.py work "${{ steps.v.outputs.rev }}" wave
+          GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 --branch "${{ steps.v.outputs.tag }}" https://github.com/Clash-Projects/LastWave-Native work-plus
+          python3 wave/apply.py work-plus "${{ steps.v.outputs.rev }}" plus
 
       - name: Signing key from this repo's Sonora bundle
         if: steps.v.outputs.skip != '1'
@@ -88,12 +90,27 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleRelease --stacktrace 2>&1 | tee "$RUNNER_TEMP/build.log"
 
+      - name: Build Sonora+
+        if: steps.v.outputs.skip != '1'
+        working-directory: work-plus
+        env:
+          RELEASE_STORE_FILE: ${{ runner.temp }}/key/keystore/sonora.jks
+          RELEASE_STORE_PASSWORD: sonora-android
+          RELEASE_KEY_ALIAS: sonora
+          RELEASE_KEY_PASSWORD: sonora-android
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew assembleRelease --stacktrace 2>&1 | tee -a "$RUNNER_TEMP/build.log"
+
       - name: Collect
         if: always() && steps.v.outputs.skip != '1'
         run: |
           mkdir -p "$RUNNER_TEMP/out"
           APK=$(ls work/app/build/outputs/apk/release/*.apk 2>/dev/null | head -1)
           if [ -n "$APK" ]; then cp "$APK" "$RUNNER_TEMP/out/SonoraWave-${{ steps.v.outputs.version }}.apk"; fi
+          APK=$(ls work-plus/app/build/outputs/apk/release/*.apk 2>/dev/null | head -1)
+          if [ -n "$APK" ]; then cp "$APK" "$RUNNER_TEMP/out/SonoraPlus-${{ steps.v.outputs.version }}.apk"; fi
           if [ -f "$RUNNER_TEMP/build.log" ]; then
             { echo "LastWave ${{ steps.v.outputs.tag }} + Sonora revision ${{ steps.v.outputs.rev }}"; echo "=== errors ===";
               grep -E "^e: |error:|FAILED|What went wrong|Missing class|ERROR:" -A4 "$RUNNER_TEMP/build.log" | head -400;
@@ -108,9 +125,9 @@ jobs:
         run: |
           V="${{ steps.v.outputs.version }}"
           gh release delete "v$V" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
-          gh release create "v$V" "$RUNNER_TEMP/out/SonoraWave-$V.apk" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "Sonora Wave $V" \
-            --notes "LastWave ${{ steps.v.outputs.tag }} with Sonora 1.9's sound (equalizer, reverb and effects, output), revision ${{ steps.v.outputs.rev }}."
+          gh release create "v$V" "$RUNNER_TEMP/out/SonoraWave-$V.apk" "$RUNNER_TEMP/out/SonoraPlus-$V.apk" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Sonora Wave & Sonora+ $V" \
+            --notes "LastWave ${{ steps.v.outputs.tag }} with Sonora 1.9's sound (equalizer, reverb and effects, output) and library tools, revision ${{ steps.v.outputs.rev }}. SonoraWave: com.sonora.wave. SonoraPlus (Sonora's name, icon and colours, Sonora sound on): com.sonora.plus."
 
       - name: Publish builds and source branches
         if: always() && steps.v.outputs.skip != '1'

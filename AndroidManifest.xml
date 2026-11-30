@@ -1,0 +1,750 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="10"
+    android:versionName="1.9"
+    android:compileSdkVersion="35"
+    android:compileSdkVersionCodename="15"
+    package="com.sonora.player"
+    platformBuildVersionCode="35"
+    platformBuildVersionName="15">
+    <uses-sdk
+        android:minSdkVersion="29"
+        android:targetSdkVersion="34"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <queries>
+        <provider android:authorities="androidx.car.app.connection"/>
+    </queries>
+    <permission
+        android:name="com.sonora.player.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:protectionLevel="signature"/>
+    <uses-permission android:name="com.sonora.player.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+    <application
+        android:theme="@style/Theme.Sonora"
+        android:label="Sonora"
+        android:icon="@mipmap/appicon_03_light"
+        android:name="com.sonora.player.SonoraApp"
+        android:allowBackup="true"
+        android:supportsRtl="true"
+        android:extractNativeLibs="false"
+        android:roundIcon="@mipmap/appicon_03_light"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory">
+        <activity
+            android:name="com.sonora.player.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="content"/>
+                <data android:scheme="file"/>
+                <data android:mimeType="audio/*"/>
+                <data android:mimeType="application/ogg"/>
+            </intent-filter>
+        </activity>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_18_dark"
+            android:name="com.sonora.player.Launcher_18_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_18_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_18_light"
+            android:name="com.sonora.player.Launcher_18_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_18_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_17_dark"
+            android:name="com.sonora.player.Launcher_17_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_17_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_17_light"
+            android:name="com.sonora.player.Launcher_17_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_17_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_16_dark"
+            android:name="com.sonora.player.Launcher_16_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_16_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_16_light"
+            android:name="com.sonora.player.Launcher_16_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_16_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_15_dark"
+            android:name="com.sonora.player.Launcher_15_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_15_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_15_light"
+            android:name="com.sonora.player.Launcher_15_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_15_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_14_dark"
+            android:name="com.sonora.player.Launcher_14_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_14_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_14_light"
+            android:name="com.sonora.player.Launcher_14_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_14_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_13_dark"
+            android:name="com.sonora.player.Launcher_13_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_13_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_13_light"
+            android:name="com.sonora.player.Launcher_13_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_13_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_c6_dark"
+            android:name="com.sonora.player.Launcher_C6_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_c6_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_c6_light"
+            android:name="com.sonora.player.Launcher_C6_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_c6_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_c5_dark"
+            android:name="com.sonora.player.Launcher_C5_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_c5_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_c5_light"
+            android:name="com.sonora.player.Launcher_C5_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_c5_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_c4_dark"
+            android:name="com.sonora.player.Launcher_C4_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_c4_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_c4_light"
+            android:name="com.sonora.player.Launcher_C4_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_c4_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_c3_dark"
+            android:name="com.sonora.player.Launcher_C3_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_c3_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_c3_light"
+            android:name="com.sonora.player.Launcher_C3_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_c3_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_c2_dark"
+            android:name="com.sonora.player.Launcher_C2_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_c2_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_c2_light"
+            android:name="com.sonora.player.Launcher_C2_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_c2_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_c1_dark"
+            android:name="com.sonora.player.Launcher_C1_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_c1_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_c1_light"
+            android:name="com.sonora.player.Launcher_C1_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_c1_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_12_dark"
+            android:name="com.sonora.player.Launcher_12_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_12_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_12_light"
+            android:name="com.sonora.player.Launcher_12_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_12_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_11_dark"
+            android:name="com.sonora.player.Launcher_11_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_11_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_11_light"
+            android:name="com.sonora.player.Launcher_11_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_11_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_10_dark"
+            android:name="com.sonora.player.Launcher_10_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_10_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_10_light"
+            android:name="com.sonora.player.Launcher_10_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_10_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_09_dark"
+            android:name="com.sonora.player.Launcher_09_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_09_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_09_light"
+            android:name="com.sonora.player.Launcher_09_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_09_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_08_dark"
+            android:name="com.sonora.player.Launcher_08_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_08_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_08_light"
+            android:name="com.sonora.player.Launcher_08_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_08_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_07_dark"
+            android:name="com.sonora.player.Launcher_07_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_07_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_07_light"
+            android:name="com.sonora.player.Launcher_07_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_07_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_06_dark"
+            android:name="com.sonora.player.Launcher_06_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_06_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_06_light"
+            android:name="com.sonora.player.Launcher_06_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_06_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_05_dark"
+            android:name="com.sonora.player.Launcher_05_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_05_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_05_light"
+            android:name="com.sonora.player.Launcher_05_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_05_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_04_dark"
+            android:name="com.sonora.player.Launcher_04_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_04_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_04_light"
+            android:name="com.sonora.player.Launcher_04_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_04_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_03_dark"
+            android:name="com.sonora.player.Launcher_03_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_03_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_03_light"
+            android:name="com.sonora.player.Launcher_03_light"
+            android:enabled="true"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_03_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_02_dark"
+            android:name="com.sonora.player.Launcher_02_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_02_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_02_light"
+            android:name="com.sonora.player.Launcher_02_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_02_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_01_dark"
+            android:name="com.sonora.player.Launcher_01_dark"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_01_dark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:label="Sonora"
+            android:icon="@mipmap/appicon_01_light"
+            android:name="com.sonora.player.Launcher_01_light"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.sonora.player.MainActivity"
+            android:roundIcon="@mipmap/appicon_01_light">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <service
+            android:name="com.sonora.player.audio.PlaybackService"
+            android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaLibraryService"/>
+                <action android:name="android.media.browse.MediaBrowserService"/>
+            </intent-filter>
+        </service>
+        <receiver
+            android:name="com.sonora.player.audio.PlaybackMediaButtonReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON"/>
+            </intent-filter>
+        </receiver>
+        <provider
+            android:name="com.sonora.player.auto.ArtworkProvider"
+            android:exported="true"
+            android:authorities="com.sonora.player.artwork"/>
+        <meta-data
+            android:name="com.google.android.gms.car.application"
+            android:resource="@xml/playback_automotive_app_desc"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"/>
+        <service
+            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
+            android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
+            android:exported="true"
+            android:visibleToInstantApps="true"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+            android:exported="false"/>
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:exported="false"
+            android:authorities="com.sonora.player.androidx-startup">
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                android:value="androidx.startup"/>
+            <meta-data
+                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+                android:value="androidx.startup"/>
+            <meta-data
+                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+                android:value="androidx.startup"/>
+        </provider>
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version"/>
+        <receiver
+            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+            android:permission="android.permission.DUMP"
+            android:enabled="true"
+            android:exported="true"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SKIP_FILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION"/>
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

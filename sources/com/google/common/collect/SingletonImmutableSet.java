@@ -1,0 +1,76 @@
+package com.google.common.collect;
+
+import java.util.NoSuchElementException;
+
+/* loaded from: classes.dex */
+public final class SingletonImmutableSet extends ImmutableSet {
+    public final transient Object element;
+
+    public SingletonImmutableSet(Object obj) {
+        obj.getClass();
+        this.element = obj;
+    }
+
+    @Override // com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection
+    public final ImmutableList asList() {
+        return ImmutableList.of(this.element);
+    }
+
+    @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection
+    public final boolean contains(Object obj) {
+        return this.element.equals(obj);
+    }
+
+    @Override // com.google.common.collect.ImmutableCollection
+    public final int copyIntoArray(int i, Object[] objArr) {
+        objArr[i] = this.element;
+        return i + 1;
+    }
+
+    @Override // com.google.common.collect.ImmutableSet, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.element.hashCode();
+    }
+
+    @Override // com.google.common.collect.ImmutableCollection
+    public final boolean isPartialView() {
+        return false;
+    }
+
+    @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+    public final UnmodifiableIterator iterator() {
+        final Object obj = this.element;
+        return new UnmodifiableIterator(obj) { // from class: com.google.common.collect.Iterators$SingletonIterator
+            public boolean done;
+            public final Object value;
+
+            {
+                this.value = obj;
+            }
+
+            @Override // java.util.Iterator
+            public final boolean hasNext() {
+                return !this.done;
+            }
+
+            @Override // java.util.Iterator
+            public final Object next() {
+                if (this.done) {
+                    throw new NoSuchElementException();
+                }
+                this.done = true;
+                return this.value;
+            }
+        };
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return "[" + this.element.toString() + ']';
+    }
+}

@@ -184,6 +184,17 @@ def main(root, rev, flavor="wave"):
         return t
     edit(src / "playback/NativeAudioEngine.kt", clarity)
 
+    # 2e1b. Hidden files never belong in the library: ".trashed-…" copies that
+    # Android keeps for 30 days after a file is moved to the bin, ".Trash"
+    # and similar folders made old deleted songs show up as duplicates.
+    def hidden(t):
+        t = sub1(r"(val files = children\.filter \{ it\.mime != DocumentsContract\.Document\.MIME_TYPE_DIR)( \})",
+                 r'\1 && !it.name.startsWith(".")\2', t, "hidden files")
+        t = sub1(r"(children\.filter \{ it\.mime == DocumentsContract\.Document\.MIME_TYPE_DIR)( \})",
+                 r'\1 && !it.name.startsWith(".")\2', t, "hidden folders")
+        return t
+    edit(src / "data/localmusic/LocalMusicLibrary.kt", hidden, required=False)
+
     # 2e2. Sonora's Edit Tags: host at the app root, "Edit Tags" in the track menus.
     edit(src / "MainActivity.kt", lambda t: sub1(
         r"(\n([ \t]*)com\.lastwave\.app\.ui\.update\.AppUpdateDialogHost\(\)\n)",

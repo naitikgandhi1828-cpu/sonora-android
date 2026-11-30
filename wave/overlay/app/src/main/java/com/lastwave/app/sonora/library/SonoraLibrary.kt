@@ -69,25 +69,47 @@ object SonoraLibrary {
 
     // --- Duplicate Songs ---------------------------------------------------
 
-    data class SongFile(val track: GeneratedTrack, val sizeBytes: Long, val ext: String, val mediaUri: Uri?, val label: String)
+    /**
+     * A local song's file. [key] names the file itself: two library entries
+     * with the same key are one file listed twice, never two copies.
+     * [urls] are every library entry that points at this file.
+     */
+    data class SongFile(
+        val track: GeneratedTrack,
+        val sizeBytes: Long,
+        val ext: String,
+        val mediaUri: Uri?,
+        val label: String,
+        val key: String = track.url,
+        val urls: List<String> = listOf(track.url),
+    )
     data class DuplicateGroup(val keep: SongFile, val copies: List<SongFile>)
 
-    /** [sure]: Sonora's clear duplicates. [possible]: same song by its loose rules, for the user to confirm. */
-    data class Duplicates(val sure: List<DuplicateGroup>, val possible: List<DuplicateGroup>)
+    /**
+     * [sure]: Sonora's clear duplicates. [possible]: same song by its loose
+     * rules, for the user to confirm. [listedTwice]: one file that appears more
+     * than once in the library (only the extra entries go, the file stays).
+     */
+    data class Duplicates(val sure: List<DuplicateGroup>, val possible: List<DuplicateGroup>, val listedTwice: List<DuplicateGroup> = emptyList())
 
     /**
      * Sonora 1.9's duplicate rules, run from Sonora's own code (DuplicateFinder):
      * clear duplicates share its signature (same folded title, artist without
      * "feat.", album, and length to the second); possible duplicates share its
      * loose title (labels like "(Remastered)" dropped) and primary artist with
-     * lengths within 3 s. The copy kept is the one Sonora's isBetter() prefers:
-     * lossless first, then higher quality, then fuller tags.
+     * lengths within 3 s. The better copy is Sonora's isBetter (lossless, higher
+     * bitrate, larger…). Entries for the same file are merged first, so a
+     * song is never "deleted" as a copy of itself.
      */
     suspend fun findDuplicates(context: Context): Duplicates = withContext(Dispatchers.IO) {
         val api = SonoraDsp.load(context) ?: error("Sonora's library code couldn't load on this phone.")
         data class Row(val file: SongFile, val quality: Any, val sig: String, val loose: String, val sec: Double)
-        val rows = localSongs(context).map { t ->
-            val f = describe(context, t)
+        val described = localSongs(context).map { describe(context, it) }
+        val byFile = described.groupBy { it.key }
+        val listedTwice = byFile.values.filter { it.size > 1 }.map { DuplicateGroup(it.first(), it.drop(1)) }
+        val rows = byFile.values.map { same ->
+            val f = same.first().copy(urls = same.map { it.track.url })
+            val t = f.track
             val sec = (t.durationMs ?: 0L) / 1000.0
             Row(
                 f, api.qualityTrack(t.url, f.label, t.name, t.artist, t.album.orEmpty(), sec, f.sizeBytes, f.ext),
@@ -101,7 +123,7 @@ object SonoraLibrary {
             return DuplicateGroup(best.file, rs.filter { it !== best }.map { it.file })
         }
         val sure = rows.groupBy { it.sig }.values.filter { it.size > 1 }
-        val inSure = sure.flatten().map { it.file.track.url }.toHashSet()
+        val inSure = sure.flatten().map { it.file.key }.toHashSet()
         val possible = rows.filter { it.sec > 0 && it.loose.substringBefore('\u001f').isNotBlank() }
             .groupBy { it.loose }.values.flatMap { same ->
                 // Lengths within 3 s of each other belong together.
@@ -110,16 +132,17 @@ object SonoraLibrary {
                 for (r in sorted.drop(1)) if (r.sec - clusters.last().last().sec <= 3.0) clusters.last() += r else clusters += mutableListOf(r)
                 clusters
             }
-            .filter { c -> c.size > 1 && c.distinctBy { it.sig }.size > 1 && !c.all { it.file.track.url in inSure } }
-        Duplicates(sure.map(::group), possible.map(::group))
+            .filter { c -> c.size > 1 && c.distinctBy { it.sig }.size > 1 && !c.all { it.file.key in inSure } }
+        Duplicates(sure.map(::group), possible.map(::group), listedTwice)
     }
 
-    /** Size, extension and MediaStore row of a local song (path, SAF document or media URI). */
+    /** Size, extension, MediaStore row and file identity of a local song (path, SAF document or media URI). */
     fun describe(context: Context, t: GeneratedTrack): SongFile {
         val url = t.url
         var size = 0L
-        var name = url.substringAfterLast('/')
+        var name = Uri.decode(url.substringAfterLast('/')).substringAfterLast('/').substringAfterLast(':')
         var path: String? = null
+        var docId: String? = null
         when {
             url.startsWith("/") -> { path = url; size = File(url).length() }
             url.startsWith("file://") -> { path = Uri.parse(url).path; size = File(path.orEmpty()).length() }
@@ -130,16 +153,25 @@ object SonoraLibrary {
                 }
                 if (DocumentsContract.isDocumentUri(context, uri) && uri.authority == "com.android.externalstorage.documents") {
                     val id = DocumentsContract.getDocumentId(uri)
-                    if (id.startsWith("primary:")) path = "/storage/emulated/0/" + id.removePrefix("primary:")
+                    docId = id
+                    val volume = id.substringBefore(':')
+                    val rel = id.substringAfter(':')
+                    path = if (volume == "primary") "/storage/emulated/0/$rel" else "/storage/$volume/$rel"
                 }
             }
         }
         val media = when {
             url.startsWith("content://media/") -> Uri.parse(url)
-            path != null -> mediaUriForPath(context, path)
-            else -> null
+            else -> path?.let { mediaUriForPath(context, it) }
+                ?: docId?.let { mediaUriForDocument(context, it) }
+                ?: mediaUriByNameAndSize(context, name, size)
         }
-        return SongFile(t, size, name.substringAfterLast('.', ""), media, name)
+        val key = when {
+            path != null -> "p:" + path!!.replace("/sdcard/", "/storage/emulated/0/")
+            media != null -> "m:" + ContentUris.parseId(media)
+            else -> "u:$url"
+        }
+        return SongFile(t, size, name.substringAfterLast('.', ""), media, name, key)
     }
 
     private fun mediaUriForPath(context: Context, path: String): Uri? = runCatching {
@@ -150,12 +182,35 @@ object SonoraLibrary {
         }
     }.getOrNull()
 
+    /** SAF document "primary:Music/a.mp3" or "1A2B-3C4D:Music/a.mp3" (SD card) → its MediaStore row. */
+    private fun mediaUriForDocument(context: Context, docId: String): Uri? = runCatching {
+        val volume = docId.substringBefore(':').let { if (it == "primary") MediaStore.VOLUME_EXTERNAL_PRIMARY else it.lowercase() }
+        val rel = docId.substringAfter(':')
+        val dir = rel.substringBeforeLast('/', "").let { if (it.isEmpty()) "" else "$it/" }
+        val collection = MediaStore.Audio.Media.getContentUri(volume)
+        context.contentResolver.query(
+            collection, arrayOf(MediaStore.Audio.Media._ID),
+            "${MediaStore.Audio.Media.RELATIVE_PATH}=? AND ${MediaStore.Audio.Media.DISPLAY_NAME}=?",
+            arrayOf(dir, rel.substringAfterLast('/')), null,
+        )?.use { c -> if (c.moveToFirst()) ContentUris.withAppendedId(collection, c.getLong(0)) else null }
+    }.getOrNull()
+
+    /** Last try: exactly one song on the phone with this file name and size. */
+    private fun mediaUriByNameAndSize(context: Context, name: String, size: Long): Uri? = runCatching {
+        if (name.isBlank() || size <= 0) return@runCatching null
+        val collection = MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL)
+        context.contentResolver.query(
+            collection, arrayOf(MediaStore.Audio.Media._ID),
+            "${MediaStore.Audio.Media.DISPLAY_NAME}=? AND ${MediaStore.Audio.Media.SIZE}=?", arrayOf(name, size.toString()), null,
+        )?.use { c -> if (c.count == 1 && c.moveToFirst()) ContentUris.withAppendedId(collection, c.getLong(0)) else null }
+    }.getOrNull()
+
     /**
      * Android asks the user once to confirm deleting other apps' files. Null
      * when nothing needs asking (or on Android 10, where [deleteNow] tries).
      */
     fun deleteRequest(context: Context, files: List<SongFile>): IntentSender? {
-        val uris = files.mapNotNull { it.mediaUri }
+        val uris = files.mapNotNull { it.mediaUri }.distinct()
         if (uris.isEmpty() || Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
         return MediaStore.createDeleteRequest(context.contentResolver, uris).intentSender
     }
@@ -178,7 +233,7 @@ object SonoraLibrary {
         n
     }
 
-    /** Takes deleted songs out of LastWave's library; returns how many are gone. */
+    /** Takes deleted songs (every entry of each) out of LastWave's library; returns how many files are gone. */
     suspend fun forget(context: Context, files: List<SongFile>): Int = withContext(Dispatchers.IO) {
         val gone = files.filter { f ->
             when {
@@ -188,9 +243,17 @@ object SonoraLibrary {
                 f.track.url.startsWith("/") -> !File(f.track.url).exists()
                 else -> runCatching { context.contentResolver.openInputStream(Uri.parse(f.track.url))?.close(); false }.getOrDefault(true)
             }
-        }.map { it.track.url }
-        if (gone.isNotEmpty()) library(context).removeTracks(gone)
+        }
+        if (gone.isNotEmpty()) library(context).removeTracks(gone.flatMap { it.urls }.distinct())
         gone.size
+    }
+
+    /** One file listed more than once: drop the extra library entries, keep the file. */
+    suspend fun removeExtraEntries(context: Context, groups: List<DuplicateGroup>): Int {
+        val keep = groups.map { it.keep.track.url }.toSet()
+        val extra = groups.flatMap { g -> g.copies.map { it.track.url } }.filter { it !in keep }.distinct()
+        if (extra.isNotEmpty()) library(context).removeTracks(extra)
+        return extra.size
     }
 
     // --- Find Album Art (Sonora: iTunes, Deezer, MusicBrainz / Cover Art Archive) --

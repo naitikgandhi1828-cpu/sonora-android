@@ -113,10 +113,15 @@ private fun DuplicatesCard(bg: (suspend CoroutineScope.() -> Unit) -> Unit) {
     val copies = deleting.orEmpty()
     fun after() = bg {
         val n = SonoraLibrary.forget(context, copies)
+        val failed = copies.size - n
         found = runCatching { SonoraLibrary.findDuplicates(context) }.getOrNull()
         busy = false
         deleting = null
-        toast(context, if (n > 0) "Deleted $n duplicate cop${if (n == 1) "y" else "ies"}." else "Nothing was deleted.")
+        toast(context, when {
+            failed == 0 -> "Deleted $n duplicate cop${if (n == 1) "y" else "ies"}."
+            n == 0 -> "Nothing was deleted. Android didn't allow it, or you tapped Cancel. Copies on an SD card can only be deleted in your file manager."
+            else -> "Deleted $n. $failed couldn't be deleted (Android didn't allow it), so they're still listed."
+        })
     }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { after() }
 
@@ -132,9 +137,22 @@ private fun DuplicatesCard(bg: (suspend CoroutineScope.() -> Unit) -> Unit) {
             }) { Text(if (found == null) "Find Duplicates" else "Check Again") }
             if (busy) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
         }
+        found?.listedTwice?.takeIf { it.isNotEmpty() }?.let { twice ->
+            Text("${twice.size} song${if (twice.size == 1) " is" else "s are"} listed twice", fontWeight = FontWeight.SemiBold)
+            Note("Same file, shown more than once in your library (for example from two overlapping folders). Only the extra entries are removed; the file stays.")
+            Button(enabled = !busy, onClick = {
+                busy = true
+                bg {
+                    val n = SonoraLibrary.removeExtraEntries(context, twice)
+                    found = runCatching { SonoraLibrary.findDuplicates(context) }.getOrNull()
+                    busy = false
+                    toast(context, "Removed $n extra entr${if (n == 1) "y" else "ies"}.")
+                }
+            }) { Text("Remove Extra Entries") }
+        }
         groups?.let { g ->
             val sureCopies = g.flatMap { it.copies }
-            if (g.isEmpty()) Note("No duplicates found.")
+            if (g.isEmpty()) Note(if (found?.possible.isNullOrEmpty()) "No duplicates found." else "No clear duplicates. See Possible Duplicates below.")
             else {
                 Text("${g.size} song${if (g.size == 1) "" else "s"} with ${sureCopies.size} extra cop${if (sureCopies.size == 1) "y" else "ies"}", fontWeight = FontWeight.SemiBold)
                 GroupList(g)
@@ -143,7 +161,8 @@ private fun DuplicatesCard(bg: (suspend CoroutineScope.() -> Unit) -> Unit) {
         }
         found?.possible?.takeIf { it.isNotEmpty() }?.let { p ->
             Text("Possible Duplicates (${p.size})", fontWeight = FontWeight.SemiBold)
-            Note("Sonora isn't sure these are the same recording. Delete the extra copies only of the ones you know are the same.")
+            Note("Sonora isn't sure these are the same recording (different album tag or a slightly different length). Delete the extra copies of the ones you know are the same, or all of them at once.")
+            TextButton(enabled = !busy, onClick = { deleting = p.flatMap { it.copies }; confirm = true }) { Text("Delete All Possible Copies (${p.sumOf { it.copies.size }})") }
             Column(Modifier.heightIn(max = 320.dp)) {
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     items(p, key = { "p:" + it.keep.track.url }) { d ->

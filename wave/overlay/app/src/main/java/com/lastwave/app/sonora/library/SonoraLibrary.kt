@@ -90,7 +90,32 @@ object SonoraLibrary {
      * rules, for the user to confirm. [listedTwice]: one file that appears more
      * than once in the library (only the extra entries go, the file stays).
      */
-    data class Duplicates(val sure: List<DuplicateGroup>, val possible: List<DuplicateGroup>, val listedTwice: List<DuplicateGroup> = emptyList())
+    data class Duplicates(
+        val sure: List<DuplicateGroup>,
+        val possible: List<DuplicateGroup>,
+        val listedTwice: List<DuplicateGroup> = emptyList(),
+        /** Video files (MP4…) of songs that are also in the library as audio: keep = the audio. */
+        val videoCopies: List<DuplicateGroup> = emptyList(),
+        /** Songs that are only in the library as video files, grouped by song. */
+        val videoOnly: List<List<SongFile>> = emptyList(),
+    )
+
+    /** An MP4/MKV/WebM… file that really has a picture (an .mp4 with only sound is a song). */
+    fun isVideoFile(context: Context, f: SongFile): Boolean {
+        if (f.ext.lowercase() !in VideoToAudio.VIDEO_EXTENSIONS) return false
+        val r = android.media.MediaMetadataRetriever()
+        return try {
+            val url = f.track.url
+            if (url.startsWith("/")) r.setDataSource(url) else r.setDataSource(context, Uri.parse(url))
+            r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_HAS_VIDEO) == "yes"
+        } catch (_: Throwable) {
+            false
+        } finally {
+            runCatching { r.release() }
+        }
+    }
+
+    fun uriOf(f: SongFile): Uri = f.track.url.let { if (it.startsWith("/")) Uri.fromFile(File(it)) else Uri.parse(it) }
 
     /**
      * Sonora 1.9's duplicate rules, run from Sonora's own code (DuplicateFinder):
@@ -122,9 +147,21 @@ object SonoraLibrary {
             for (r in rs.drop(1)) if (api.isBetter(r.quality, best.quality)) best = r
             return DuplicateGroup(best.file, rs.filter { it !== best }.map { it.file })
         }
-        val sure = rows.groupBy { it.sig }.values.filter { it.size > 1 }
+        // Videos are never "the better copy" of a song: they are handled on their own.
+        val videoKeys = rows.filter { isVideoFile(context, it.file) }.map { it.file.key }.toHashSet()
+        val videoRows = rows.filter { it.file.key in videoKeys }
+        val audioRows = rows.filter { it.file.key !in videoKeys }
+        val audioByLoose = audioRows.filter { it.loose.substringBefore('\u001f').isNotBlank() }.groupBy { it.loose }
+        val videoCopies = mutableListOf<DuplicateGroup>()
+        val videoOnly = mutableListOf<List<SongFile>>()
+        videoRows.groupBy { it.loose }.forEach { (loose, vids) ->
+            val audio = audioByLoose[loose]
+            if (audio != null && loose.substringBefore('\u001f').isNotBlank()) videoCopies += DuplicateGroup(group(audio).keep, vids.map { it.file })
+            else videoOnly += vids.map { it.file }
+        }
+        val sure = audioRows.groupBy { it.sig }.values.filter { it.size > 1 }
         val inSure = sure.flatten().map { it.file.key }.toHashSet()
-        val possible = rows.filter { it.sec > 0 && it.loose.substringBefore('\u001f').isNotBlank() }
+        val possible = audioRows.filter { it.sec > 0 && it.loose.substringBefore('\u001f').isNotBlank() }
             .groupBy { it.loose }.values.flatMap { same ->
                 // Lengths within 3 s of each other belong together.
                 val sorted = same.sortedBy { it.sec }
@@ -133,7 +170,7 @@ object SonoraLibrary {
                 clusters
             }
             .filter { c -> c.size > 1 && c.distinctBy { it.sig }.size > 1 && !c.all { it.file.key in inSure } }
-        Duplicates(sure.map(::group), possible.map(::group), listedTwice)
+        Duplicates(sure.map(::group), possible.map(::group), listedTwice, videoCopies, videoOnly)
     }
 
     /** Size, extension, MediaStore row and file identity of a local song (path, SAF document or media URI). */

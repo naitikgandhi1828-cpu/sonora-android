@@ -111,7 +111,9 @@ private fun DuplicatesCard(bg: (suspend CoroutineScope.() -> Unit) -> Unit) {
     var confirm by remember { mutableStateOf(false) }
     val groups = found?.sure
     val copies = deleting.orEmpty()
+    var converting by remember { mutableStateOf<String?>(null) }
     fun after() = bg {
+        val copies = deleting.orEmpty()
         val n = SonoraLibrary.forget(context, copies)
         val failed = copies.size - n
         found = runCatching { SonoraLibrary.findDuplicates(context) }.getOrNull()
@@ -126,7 +128,7 @@ private fun DuplicatesCard(bg: (suspend CoroutineScope.() -> Unit) -> Unit) {
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { after() }
 
     Card("Duplicate Songs") {
-        Note("Finds the same song saved more than once, with Sonora's rules: same title, artist, album and length (case, accents and “feat.” credits don't matter). The best-quality copy is kept. Near matches, like “Song” and “Song (Remastered)”, are listed separately for you to decide.")
+        Note("Finds the same song saved more than once (including MP4 videos of songs you have), with Sonora's rules: same title, artist, album and length (case, accents and “feat.” credits don't matter). The best-quality copy is kept. Near matches, like “Song” and “Song (Remastered)”, are listed separately for you to decide.")
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Button(enabled = !busy, onClick = {
                 busy = true
@@ -149,6 +151,44 @@ private fun DuplicatesCard(bg: (suspend CoroutineScope.() -> Unit) -> Unit) {
                     toast(context, "Removed $n extra entr${if (n == 1) "y" else "ies"}.")
                 }
             }) { Text("Remove Extra Entries") }
+        }
+        found?.videoCopies?.takeIf { it.isNotEmpty() }?.let { v ->
+            val vids = v.flatMap { it.copies }
+            Text("Videos of songs you already have (${vids.size})", fontWeight = FontWeight.SemiBold)
+            Note("These are video files (MP4, MKV…) of songs you also have as audio. Deleting the videos keeps the audio.")
+            GroupList(v)
+            Button(enabled = !busy, onClick = { deleting = vids; confirm = true }) { Text("Delete These Videos") }
+        }
+        found?.videoOnly?.takeIf { it.isNotEmpty() }?.let { v ->
+            Text("Songs you only have as video (${v.size})", fontWeight = FontWeight.SemiBold)
+            Note("Their sound is saved as a song in Music/${SonoraFlavor.NAME}/Converted (no quality loss when possible), then the videos are deleted.")
+            v.take(30).forEach { g -> Note("${g.first().track.name} · ${g.first().track.artist}" + if (g.size > 1) " (${g.size} videos)" else "") }
+            if (v.size > 30) Note("…and ${v.size - 30} more")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Button(enabled = !busy, onClick = {
+                    busy = true
+                    bg {
+                        val done = mutableListOf<SonoraLibrary.SongFile>()
+                        v.forEachIndexed { i, g ->
+                            converting = "Converting ${i + 1} of ${v.size}…"
+                            val t = g.first().track
+                            val base = listOf(t.artist, t.name).filter { it.isNotBlank() }.joinToString(" - ")
+                            runCatching { VideoToAudio.convert(context, SonoraLibrary.uriOf(g.first()), "Converted", base) }
+                                .onSuccess { done += g }
+                                .onFailure { toast(context, "${t.name}: ${it.message}") }
+                        }
+                        converting = null
+                        if (done.isNotEmpty()) SonoraLibrary.library(context).rescanAll()
+                        if (done.isEmpty()) { busy = false; return@bg }
+                        toast(context, "Saved ${done.size} song${if (done.size == 1) "" else "s"}. Now deleting the videos…")
+                        deleting = done
+                        SonoraLibrary.deleteNow(context, done)
+                        val request = SonoraLibrary.deleteRequest(context, done)
+                        if (request != null) ask.launch(IntentSenderRequest.Builder(request).build()) else after()
+                    }
+                }) { Text("Convert to Audio & Delete Videos") }
+                converting?.let { Note(it) }
+            }
         }
         groups?.let { g ->
             val sureCopies = g.flatMap { it.copies }

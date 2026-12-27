@@ -115,6 +115,9 @@ object SonoraTagEditing {
         return listOf(fromTarget, playable?.playbackUrl).firstOrNull { isLocalAudioPath(it) }
     }
 
+    fun titleOf(target: TrackMenuTarget, playable: PlayableTrack?): String =
+        playable?.title?.takeIf { it.isNotBlank() } ?: (target as? TrackMenuTarget.Track)?.name.orEmpty().ifBlank { "This song" }
+
     /** Placed once at the app's root. */
     @Composable
     fun Host() {

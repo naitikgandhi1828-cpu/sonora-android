@@ -195,17 +195,25 @@ def main(root, rev, flavor="wave"):
         return t
     edit(src / "data/localmusic/LocalMusicLibrary.kt", hidden, required=False)
 
+    # 2e1c. Downloads go to Music/<app name> on the phone (old Music/LastWave
+    # downloads are still found there).
+    edit(src / "data/local/SettingsPreferences.kt", lambda t: sub1(
+        r'(const val DEFAULT_DOWNLOAD_FOLDER = )"LastWave"', '\\1"' + F["name"] + '"', t, "download folder"), required=False)
+
     # 2e2. Sonora's Edit Tags: host at the app root, "Edit Tags" in the track menus.
     edit(src / "MainActivity.kt", lambda t: sub1(
         r"(\n([ \t]*)com\.lastwave\.app\.ui\.update\.AppUpdateDialogHost\(\)\n)",
-        r"\1\2com.lastwave.app.ui.sonora.SonoraTagEditing.Host()\n", t, "app root"))
+        r"\1\2com.lastwave.app.ui.sonora.SonoraTagEditing.Host()\n\2com.lastwave.app.ui.sonora.SonoraDeleteSong.Host()\n", t, "app root"))
     E = "com.lastwave.app.ui.sonora.SonoraTagEditing"
+    D = "com.lastwave.app.ui.sonora.SonoraDeleteSong"
     def menus(t):
         n = 0
         try:
             t = sub1(r"(\n([ \t]*)if \(onRefreshArtwork != null\) add \{\n[ \t]*MenuActionRow\(Icons\.Outlined\.Refresh)",
                      "\n\\2" + E + ".editUrl(target, playableTrack)?.let { sonoraUrl -> add {\n\\2    MenuActionRow(" + E +
-                     ".EditIcon, \"Edit Tags\", quiet = true, enabled = !dismissing) { " + E + ".open(sonoraUrl); dismissMenu() }\n\\2} }\\1",
+                     ".EditIcon, \"Edit Tags\", quiet = true, enabled = !dismissing) { " + E + ".open(sonoraUrl); dismissMenu() }\n\\2} }\n"
+                     "\\2" + E + ".editUrl(target, playableTrack)?.let { sonoraUrl -> add {\n\\2    MenuActionRow(" + D +
+                     ".Icon, \"Delete from Phone\", danger = true, enabled = !dismissing) { " + D + ".open(sonoraUrl, " + E + ".titleOf(target, playableTrack)); dismissMenu() }\n\\2} }\\1",
                      t, "menu (new)")
             n += 1
         except LookupError as e:
@@ -213,7 +221,9 @@ def main(root, rev, flavor="wave"):
         try:
             t = sub1(r"(\n([ \t]*)if \(onRefreshArtwork != null\) \{\n[ \t]*add \{ pos -> ClassicMenuActionRow\(Icons\.Outlined\.Refresh)",
                      "\n\\2" + E + ".editUrl(target, playableTrack)?.let { sonoraUrl ->\n\\2    add { pos -> ClassicMenuActionRow(" + E +
-                     ".EditIcon, \"Edit Tags\", position = pos, enabled = !dismissing) { " + E + ".open(sonoraUrl); dismissMenu() } }\n\\2}\\1",
+                     ".EditIcon, \"Edit Tags\", position = pos, enabled = !dismissing) { " + E + ".open(sonoraUrl); dismissMenu() } }\n"
+                     "\\2    add { pos -> ClassicMenuActionRow(" + D + ".Icon, \"Delete from Phone\", danger = true, position = pos, enabled = !dismissing) { " + D +
+                     ".open(sonoraUrl, " + E + ".titleOf(target, playableTrack)); dismissMenu() } }\n\\2}\\1",
                      t, "menu (classic)")
             n += 1
         except LookupError as e:

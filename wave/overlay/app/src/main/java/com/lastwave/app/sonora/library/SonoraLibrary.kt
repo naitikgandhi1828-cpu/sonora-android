@@ -128,7 +128,7 @@ object SonoraLibrary {
      */
     suspend fun findDuplicates(context: Context): Duplicates = withContext(Dispatchers.IO) {
         val api = SonoraDsp.load(context) ?: error("Sonora's library code couldn't load on this phone.")
-        data class Row(val file: SongFile, val quality: Any, val sig: String, val loose: String, val sec: Double)
+        data class Row(val file: SongFile, val quality: Any, val sig: String, val loose: String, val sec: Double, val tags: String)
         val described = localSongs(context).map { describe(context, it) }
         val byFile = described.groupBy { it.key }
         val listedTwice = byFile.values.filter { it.size > 1 }.map { DuplicateGroup(it.first(), it.drop(1)) }
@@ -140,6 +140,8 @@ object SonoraLibrary {
                 f, api.qualityTrack(t.url, f.label, t.name, t.artist, t.album.orEmpty(), sec, f.sizeBytes, f.ext),
                 api.duplicateSignature(t.name, t.artist, t.albumArtist.orEmpty(), t.album.orEmpty(), f.label, sec),
                 api.looseKey(t.name, t.artist, t.albumArtist.orEmpty(), t.album.orEmpty(), f.label), sec,
+                // Sonora's signature without the length: same title, artist and album.
+                api.duplicateSignature(t.name, t.artist, t.albumArtist.orEmpty(), t.album.orEmpty(), f.label, 0.0),
             )
         }
         fun group(rs: List<Row>): DuplicateGroup {
@@ -159,17 +161,32 @@ object SonoraLibrary {
             if (audio != null && loose.substringBefore('\u001f').isNotBlank()) videoCopies += DuplicateGroup(group(audio).keep, vids.map { it.file })
             else videoOnly += vids.map { it.file }
         }
-        val sure = audioRows.groupBy { it.sig }.values.filter { it.size > 1 }
+        /** Splits rows into runs whose lengths are within [gap] s of each other (unknown lengths join the first run). */
+        fun clusters(rs: List<Row>, gap: Double): List<List<Row>> {
+            val unknown = rs.filter { it.sec <= 0 }
+            val known = rs.filter { it.sec > 0 }.sortedBy { it.sec }
+            if (known.isEmpty()) return listOf(unknown)
+            val out = mutableListOf(mutableListOf(known.first()))
+            for (r in known.drop(1)) if (r.sec - out.last().last().sec <= gap) out.last() += r else out += mutableListOf(r)
+            out.first().addAll(0, unknown)
+            return out
+        }
+        // Clear duplicates: same title, artist and album, lengths within 3 s
+        // (a re-encode or another download of the same song is often a second
+        // or two longer, which Sonora's to-the-second rule missed).
+        val sure = audioRows.groupBy { it.tags }.values.flatMap { clusters(it, 3.0) }.filter { it.size > 1 }
         val inSure = sure.flatten().map { it.file.key }.toHashSet()
-        val possible = audioRows.filter { it.sec > 0 && it.loose.substringBefore('\u001f').isNotBlank() }
-            .groupBy { it.loose }.values.flatMap { same ->
-                // Lengths within 3 s of each other belong together.
-                val sorted = same.sortedBy { it.sec }
-                val clusters = mutableListOf(mutableListOf(sorted.first()))
-                for (r in sorted.drop(1)) if (r.sec - clusters.last().last().sec <= 3.0) clusters.last() += r else clusters += mutableListOf(r)
-                clusters
+        // Possible: same song by Sonora's loose title (labels like "(Remastered)"
+        // dropped, album ignored), lengths within 10 s.
+        val possible = audioRows.filter { it.loose.substringBefore('\u001f').isNotBlank() }
+            .groupBy { it.loose }.values.flatMap { clusters(it, 10.0) }
+            .filter { c -> c.size > 1 && !c.all { it.file.key in inSure } }
+            .map { c ->
+                // Keep one representative of each clear group, so a song isn't offered twice.
+                val seen = HashSet<String>()
+                c.filter { r -> r.file.key !in inSure || seen.add(sure.first { g -> g.any { it.file.key == r.file.key } }.first().file.key) }
             }
-            .filter { c -> c.size > 1 && c.distinctBy { it.sig }.size > 1 && !c.all { it.file.key in inSure } }
+            .filter { it.size > 1 }
         Duplicates(sure.map(::group), possible.map(::group), listedTwice, videoCopies, videoOnly)
     }
 
@@ -270,17 +287,18 @@ object SonoraLibrary {
         n
     }
 
+    /** True when the song's file no longer exists. */
+    fun isGone(context: Context, f: SongFile): Boolean = when {
+        f.mediaUri != null -> runCatching {
+            context.contentResolver.query(f.mediaUri, arrayOf(MediaStore.Audio.Media._ID), null, null, null)?.use { it.count == 0 } ?: true
+        }.getOrDefault(true)
+        f.track.url.startsWith("/") -> !File(f.track.url).exists()
+        else -> runCatching { context.contentResolver.openInputStream(Uri.parse(f.track.url))?.close(); false }.getOrDefault(true)
+    }
+
     /** Takes deleted songs (every entry of each) out of LastWave's library; returns how many files are gone. */
     suspend fun forget(context: Context, files: List<SongFile>): Int = withContext(Dispatchers.IO) {
-        val gone = files.filter { f ->
-            when {
-                f.mediaUri != null -> runCatching {
-                    context.contentResolver.query(f.mediaUri, arrayOf(MediaStore.Audio.Media._ID), null, null, null)?.use { it.count == 0 } ?: true
-                }.getOrDefault(true)
-                f.track.url.startsWith("/") -> !File(f.track.url).exists()
-                else -> runCatching { context.contentResolver.openInputStream(Uri.parse(f.track.url))?.close(); false }.getOrDefault(true)
-            }
-        }
+        val gone = files.filter { isGone(context, it) }
         if (gone.isNotEmpty()) library(context).removeTracks(gone.flatMap { it.urls }.distinct())
         gone.size
     }

@@ -22,8 +22,8 @@ pkg=$(aapt dump badging "$apk" | sed -n "s/package: name='\([^']*\)'.*/\1/p"); e
 adb install -r -g "$apk" | tee -a $R
 adb shell input keyevent KEYCODE_HOME; sleep 2; adb exec-out screencap -p > $OUT/walk-$tag-00-launcher.png
 adb shell monkey -p $pkg -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 12
-for k in 1 2 3; do tap "Close app" "Wait"; tap "Continue as Guest" || { echo "fallback guest tap" | tee -a $R; adb shell input tap 540 1329; }; sleep 8; tap "Continue as Guest" >/dev/null || break; done
-for k in 1 2 3 4; do tap "Close app" "OK, thanks" "Close" "Allow" "Not now" "Skip" || break; sleep 4; done
+for k in 1 2 3; do tap "Allow" "Close app" "Wait"; tap "Continue as Guest" || { echo "fallback guest tap" | tee -a $R; adb shell input tap 540 1329; }; sleep 8; tap "Continue as Guest" >/dev/null || break; done
+for k in 1 2 3 4; do tap "Allow" "Close app" "OK, thanks" "Close" "Allow" "Not now" "Skip" || break; sleep 4; done
 sleep 8; tap "OK, thanks" "Close" "Not now" "Close app" && sleep 2
 shot home
 # Settings: try common entry points.

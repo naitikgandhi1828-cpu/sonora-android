@@ -112,8 +112,8 @@ def main(root, rev, flavor="wave"):
         edit(res / "values/colors.xml", lambda t: sub1(r'(<color name="ic_launcher_background">)[^<]*(</color>)',
                                                       r"\1#FFF3EEE5\2", t, "icon background"))
         edit(src / "data/local/ThemePreferences.kt", lambda t: sub1(
-            r'(accentLight = p\.readSafely\(Keys\.ACCENT_LIGHT\) \?: )"#FF6060"', r'\1"#E07A5F"', sub1(
-            r'(accentColor = p\.readSafely\(Keys\.ACCENT_COLOR\) \?: )"#E03030"', r'\1"#C7523A"', t, "accent"), "accent light"),
+            r'(accentLight = p\.readSafely\(Keys\.ACCENT_LIGHT\) \?: )"#[0-9A-Fa-f]+"', r'\1"#E07A5F"', sub1(
+            r'(accentColor = p\.readSafely\(Keys\.ACCENT_COLOR\) \?: )"#[0-9A-Fa-f]+"', r'\1"#C7523A"', t, "accent"), "accent light"),
             required=False)
 
     # 2b. Audio: Sonora's chain after LastWave's DSP + loudness, reset on flush.
@@ -149,7 +149,15 @@ def main(root, rev, flavor="wave"):
         for key, var in (("ROTATING_BACKGROUND_ENABLED", "rotatingBackgroundEnabled"),
                          ("CANVAS_ENABLED", "canvasEnabled"), ("MUSIC_VIDEO_ENABLED", "musicVideoEnabled"),
                          ("USE_MENU_BLUR", "useMenuBlur")):
-            t = sub1(rf"({var} = p\.readSafely\(Keys\.{key}\) \?: )true", r"\1false", t, f"{var} default")
+            try:
+                t = sub1(rf"({var} = p\.readSafely\(Keys\.{key}\) \?: )true", r"\1false", t, f"{var} default")
+            except LookupError as e:
+                warnings.append(str(e))
+        # LastWave 5.5: the Now Playing background is a style; default to the
+        # static blur instead of the fluid (animated shader) one.
+        if "NowPlayingBackgroundStyle" in t:
+            t = sub1(r"(\n[ \t]*return )if \(legacyRotatingEnabled == false\) STATIC_BLUR else FLUID(\n)",
+                     r"\1if (legacyRotatingEnabled == true) FLUID else STATIC_BLUR\2", t, "background style default")
         return t
     edit(src / "data/local/SettingsPreferences.kt", light, required=False)
     # Liquid Glass (live refraction shaders behind bars and buttons) off by default.
@@ -206,10 +214,12 @@ def main(root, rev, flavor="wave"):
         r"\1\2com.lastwave.app.ui.sonora.SonoraTagEditing.Host()\n\2com.lastwave.app.ui.sonora.SonoraDeleteSong.Host()\n", t, "app root"))
     E = "com.lastwave.app.ui.sonora.SonoraTagEditing"
     D = "com.lastwave.app.ui.sonora.SonoraDeleteSong"
+    landed = [0]
+
     def menus(t):
         n = 0
         try:
-            t = sub1(r"(\n([ \t]*)if \(onRefreshArtwork != null\) add \{\n[ \t]*MenuActionRow\(Icons\.Outlined\.Refresh)",
+            t = sub1(r"(\n([ \t]*)if \(onRefreshArtwork != null\) add \{\n[ \t]*MenuActionRow\(Icons\.\w+\.Refresh)",
                      "\n\\2" + E + ".editUrl(target, playableTrack)?.let { sonoraUrl -> add {\n\\2    MenuActionRow(" + E +
                      ".EditIcon, \"Edit Tags\", quiet = true, enabled = !dismissing) { " + E + ".open(sonoraUrl); dismissMenu() }\n\\2} }\n"
                      "\\2" + E + ".editUrl(target, playableTrack)?.let { sonoraUrl -> add {\n\\2    MenuActionRow(" + D +
@@ -219,7 +229,7 @@ def main(root, rev, flavor="wave"):
         except LookupError as e:
             warnings.append(str(e))
         try:
-            t = sub1(r"(\n([ \t]*)if \(onRefreshArtwork != null\) \{\n[ \t]*add \{ pos -> ClassicMenuActionRow\(Icons\.Outlined\.Refresh)",
+            t = sub1(r"(\n([ \t]*)if \(onRefreshArtwork != null\) \{\n[ \t]*add \{ pos -> ClassicMenuActionRow\(Icons\.\w+\.Refresh)",
                      "\n\\2" + E + ".editUrl(target, playableTrack)?.let { sonoraUrl ->\n\\2    add { pos -> ClassicMenuActionRow(" + E +
                      ".EditIcon, \"Edit Tags\", position = pos, enabled = !dismissing) { " + E + ".open(sonoraUrl); dismissMenu() } }\n"
                      "\\2    add { pos -> ClassicMenuActionRow(" + D + ".Icon, \"Delete from Phone\", danger = true, position = pos, enabled = !dismissing) { " + D +
@@ -229,9 +239,15 @@ def main(root, rev, flavor="wave"):
         except LookupError as e:
             warnings.append(str(e))
         if n == 0:
-            raise LookupError("no track menu for Edit Tags")
+            raise LookupError("no track menu here")
+        landed[0] += n
         return t
-    edit(src / "ui/common/TrackContextMenuSheet.kt", menus)
+    # LastWave 5.5 moved the two menu layouts into their own files.
+    for name in ("TrackContextMenuSheet.kt", "TrackMenuRedesignedContent.kt", "TrackMenuClassicContent.kt"):
+        if (src / "ui/common" / name).is_file():
+            edit(src / "ui/common" / name, menus, required=False)
+    if landed[0] == 0:
+        sys.exit("apply.py: no track menu for Edit Tags")
 
     # 2f. Entry points (best effort; one must land).
     dialog = "com.lastwave.app.ui.sonora.SonoraSoundDialog"
@@ -270,7 +286,34 @@ def main(root, rev, flavor="wave"):
         if "import androidx.compose.runtime.collectAsState\n" not in t:
             t = sub1(r"(\nimport androidx\.compose\.runtime\.getValue\n)", r"\1import androidx.compose.runtime.collectAsState\n", t, "imports")
         return t
-    a = edit(src / "ui/settings/SettingsScreen.kt", settings, required=False)
+    def settings55(t):
+        # LastWave 5.5: Settings has no Equalizer row any more (the EQ is in
+        # Now Playing); the Sonora row goes first in the Audio rows.
+        try:
+            return settings(t)
+        except LookupError:
+            pass
+        t = sub1(r"(\n([ \t]*)val audioRows = buildList<@Composable \(GroupPosition\) -> Unit> \{\n)",
+                 "\n\\2var showSonoraSound by remember { mutableStateOf(false) }\n"
+                 "\\2val sonoraSoundState by " + PKG + ".SonoraSound.get(LocalContext.current).state.collectAsState()\n"
+                 "\\2if (showSonoraSound) " + dialog + "(onDismiss = { showSonoraSound = false })\\1"
+                 "\\2    add { position ->\n"
+                 "\\2        SettingsActionCard(\n"
+                 "\\2            icon = Icons.Rounded.GraphicEq,\n"
+                 "\\2            iconContainer = MaterialTheme.colorScheme.primaryContainer,\n"
+                 "\\2            iconTint = MaterialTheme.colorScheme.onPrimaryContainer,\n"
+                 "\\2            title = \"Sonora\",\n"
+                 "\\2            subtitle = (if (sonoraSoundState.soundOn) \"Sound on • \" else \"\") + \"Equalizer, reverb, duplicates, album art, Google Drive\",\n"
+                 "\\2            onClick = { showSonoraSound = true },\n"
+                 "\\2            position = position,\n"
+                 "\\2        )\n"
+                 "\\2    }\n", t, "Audio rows")
+        if "import androidx.compose.runtime.collectAsState\n" not in t:
+            t = sub1(r"(\nimport androidx\.compose\.runtime\.getValue\n)", r"\1import androidx.compose.runtime.collectAsState\n", t, "imports")
+        if "import androidx.compose.material.icons.rounded.GraphicEq\n" not in t:
+            t = sub1(r"(\nimport androidx\.compose\.runtime\.getValue\n)", r"\1import androidx.compose.material.icons.rounded.GraphicEq\n", t, "icon import")
+        return t
+    a = edit(src / "ui/settings/SettingsScreen.kt", settings55, required=False)
 
     def sheet(t):
         t = sub1(r"(\n([ \t]*)var isLocked by remember \{ mutableStateOf\(true\) \}\n)",

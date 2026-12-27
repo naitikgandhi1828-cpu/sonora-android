@@ -101,7 +101,7 @@ def main(root, rev, flavor="wave"):
         return t
     edit(app / "build.gradle.kts", gradle)
     for strings in (app / "src/main/res").glob("values*/strings.xml"):
-        edit(strings, lambda t: re.sub(r'(<string name="(?:app_name|set_about_title)">)[^<]*(</string>)',
+        edit(strings, lambda t: re.sub(r'(<string name="(?:app_name|set_about_title)"[^>]*>)[^<]*(</string>)',
                                        lambda m: m.group(1) + F["name"] + m.group(2), t), required=False)
     if flavor == "plus":
         # Sonora's icon (adaptive + themed) and Sonora's colours.

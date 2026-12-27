@@ -269,7 +269,7 @@ def main(root, rev, flavor="wave"):
         for k in range(n - 1, k0, -1):  # renumber the rows under it
             body = body.replace(f"\n{ind}{k} -> ", f"\n{ind}{k + 1} -> ", 1)
         row = (f"{ind}{k0 + 1} -> SettingsActionCard(\n"
-               f"{ind}    icon = Icons.Filled.GraphicEq,\n"
+               f"{ind}    icon = com.lastwave.app.ui.sonora.SonoraIcons.Eq,\n"
                f"{ind}    iconContainer = MaterialTheme.colorScheme.primaryContainer,\n"
                f"{ind}    iconTint = MaterialTheme.colorScheme.onPrimaryContainer,\n"
                f"{ind}    title = \"Sonora\",\n"
@@ -299,7 +299,7 @@ def main(root, rev, flavor="wave"):
                  "\\2if (showSonoraSound) " + dialog + "(onDismiss = { showSonoraSound = false })\\1"
                  "\\2    add { position ->\n"
                  "\\2        SettingsActionCard(\n"
-                 "\\2            icon = Icons.Rounded.GraphicEq,\n"
+                 "\\2            icon = com.lastwave.app.ui.sonora.SonoraIcons.Eq,\n"
                  "\\2            iconContainer = MaterialTheme.colorScheme.primaryContainer,\n"
                  "\\2            iconTint = MaterialTheme.colorScheme.onPrimaryContainer,\n"
                  "\\2            title = \"Sonora\",\n"
@@ -310,8 +310,6 @@ def main(root, rev, flavor="wave"):
                  "\\2    }\n", t, "Audio rows")
         if "import androidx.compose.runtime.collectAsState\n" not in t:
             t = sub1(r"(\nimport androidx\.compose\.runtime\.getValue\n)", r"\1import androidx.compose.runtime.collectAsState\n", t, "imports")
-        if "import androidx.compose.material.icons.rounded.GraphicEq\n" not in t:
-            t = sub1(r"(\nimport androidx\.compose\.runtime\.getValue\n)", r"\1import androidx.compose.material.icons.rounded.GraphicEq\n", t, "icon import")
         return t
     a = edit(src / "ui/settings/SettingsScreen.kt", settings55, required=False)
 
@@ -329,7 +327,7 @@ def main(root, rev, flavor="wave"):
                     "\\2        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,\n"
                     "\\2    ),\n"
                     "\\2) {\n"
-                    "\\2    Icon(imageVector = Icons.Filled.GraphicEq, contentDescription = null, modifier = Modifier.size(18.dp))\n"
+                    "\\2    Icon(imageVector = com.lastwave.app.ui.sonora.SonoraIcons.Eq, contentDescription = null, modifier = Modifier.size(18.dp))\n"
                     "\\2    Spacer(Modifier.width(8.dp))\n"
                     "\\2    Text(text = \"Sonora\", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)\n"
                     "\\2}\n"

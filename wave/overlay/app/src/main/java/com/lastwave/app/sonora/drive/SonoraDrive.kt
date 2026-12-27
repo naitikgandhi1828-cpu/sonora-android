@@ -292,7 +292,12 @@ object SonoraDrive {
         var n = 0
         for (k in done.keys()) {
             val uri = done.optJSONObject(k)?.optString("uri")?.takeIf { it.isNotBlank() } ?: continue
-            if (runCatching { context.contentResolver.delete(Uri.parse(uri), null, null) > 0 }.getOrDefault(false)) n++
+            val u = Uri.parse(uri)
+            val ok = runCatching {
+                if (android.provider.DocumentsContract.isDocumentUri(context, u)) android.provider.DocumentsContract.deleteDocument(context.contentResolver, u)
+                else context.contentResolver.delete(u, null, null) > 0
+            }.getOrDefault(false)
+            if (ok) n++
         }
         prefs(context).edit().putString("done", "{}").apply()
         _state.update { it.copy(downloaded = 0) }

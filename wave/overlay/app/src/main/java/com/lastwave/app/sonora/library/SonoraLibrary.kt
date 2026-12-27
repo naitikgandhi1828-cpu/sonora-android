@@ -27,6 +27,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
@@ -44,6 +45,7 @@ interface SonoraWaveEntryPoint {
     fun localMusicLibrary(): LocalMusicLibrary
     fun playlistRepository(): PlaylistRepository
     fun musicPlayer(): MusicPlayer
+    fun settingsPreferences(): com.lastwave.app.data.local.SettingsPreferences
 }
 
 /**
@@ -421,7 +423,50 @@ object SonoraLibrary {
     // --- Saving into Music/Sonora Wave ---------------------------------------
 
     /** Writes [source] as a new song in Music/Sonora Wave/[subDir]; Android indexes it at once. */
+    /** The Download location chosen in Sonora (also LastWave's), when it is still usable. */
+    fun downloadTree(context: Context): Uri? = runCatching {
+        val s = kotlinx.coroutines.runBlocking(Dispatchers.IO) {
+            kotlinx.coroutines.withTimeoutOrNull(3000) { entry(context).settingsPreferences().settings.first().downloadTreeUri }
+        }.orEmpty()
+        if (com.lastwave.app.data.download.SafTreeFiles.hasPersistedAccess(context, s)) com.lastwave.app.data.download.SafTreeFiles.parseTreeUri(s) else null
+    }.getOrNull()
+
+    /** Where Sonora's tools save songs, for showing the user. */
+    fun downloadLocationLabel(context: Context): String {
+        val s = runCatching {
+            kotlinx.coroutines.runBlocking(Dispatchers.IO) { entry(context).settingsPreferences().settings.first().downloadTreeUri }
+        }.getOrDefault("")
+        return com.lastwave.app.data.download.SafTreeFiles.describeLocation(context, s) ?: "Internal storage › $MUSIC_DIR"
+    }
+
+    suspend fun setDownloadTree(context: Context, uri: Uri?) {
+        val prefs = entry(context).settingsPreferences()
+        val old = prefs.settings.first().downloadTreeUri
+        if (uri == null) {
+            com.lastwave.app.data.download.SafTreeFiles.releasePersistedAccess(context, old)
+            prefs.setDownloadTreeUri("")
+        } else {
+            prefs.setDownloadTreeUri(uri.toString())
+        }
+    }
+
+    /**
+     * Saves a song: into the Download location the user chose (any folder, SD
+     * card too), else Music/<app>/[subDir] on internal storage.
+     */
     fun saveAudio(context: Context, source: InputStream, displayName: String, mime: String, subDir: String): Uri {
+        downloadTree(context)?.let { tree ->
+            val doc = com.lastwave.app.data.download.SafTreeFiles.createFile(context, tree, subDir.split('/'), displayName, mime)
+                ?: error("Couldn't create $displayName in your Download location. Choose it again in Sonora → Library.")
+            try {
+                com.lastwave.app.data.download.SafTreeFiles.openWriteStream(context, doc)?.use { out -> source.copyTo(out) }
+                    ?: error("Couldn't write $displayName")
+            } catch (t: Throwable) {
+                runCatching { DocumentsContract.deleteDocument(context.contentResolver, doc) }
+                throw t
+            }
+            return doc
+        }
         val values = ContentValues().apply {
             put(MediaStore.Audio.Media.DISPLAY_NAME, displayName)
             put(MediaStore.Audio.Media.MIME_TYPE, mime)

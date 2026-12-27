@@ -6,6 +6,9 @@
 
 package com.lastwave.app.ui.sonora
 
+import kotlinx.coroutines.Dispatchers
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.produceState
 import com.lastwave.app.sonora.SonoraFlavor
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -77,6 +80,7 @@ internal fun LibraryTab() {
         scope.launch { withContext(NonCancellable) { block() } }
     }
 
+    DownloadLocationCard(::bg)
     if (SonoraLibrary.needsSonoraFolder(context)) SonoraFolderCard()
     DuplicatesCard(::bg)
     CoversCard(::bg)
@@ -85,6 +89,63 @@ internal fun LibraryTab() {
 }
 
 private fun toast(context: Context, s: String) = Toast.makeText(context, s, Toast.LENGTH_LONG).show()
+
+/** A folder picker whose grant survives restarts (read + write). */
+private class PersistentFolderPicker : ActivityResultContracts.OpenDocumentTree() {
+    override fun createIntent(context: Context, input: android.net.Uri?) = super.createIntent(context, input).apply {
+        addFlags(
+            android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION or android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION or
+                android.content.Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION or android.content.Intent.FLAG_GRANT_PREFIX_URI_PERMISSION,
+        )
+    }
+}
+
+/**
+ * Download location: where songs are saved, for everything in the app:
+ * song downloads, Google Drive sync and videos converted to audio.
+ */
+@Composable
+private fun DownloadLocationCard(bg: (suspend CoroutineScope.() -> Unit) -> Unit) {
+    val context = LocalContext.current
+    var refresh by remember { mutableStateOf(0) }
+    val label by produceState("…", refresh) { value = withContext(Dispatchers.IO) { SonoraLibrary.downloadLocationLabel(context) } }
+    var custom by remember { mutableStateOf(false) }
+    LaunchedEffect(refresh) { custom = withContext(Dispatchers.IO) { SonoraLibrary.downloadTree(context) != null } }
+    var picked by remember { mutableStateOf<android.net.Uri?>(null) }
+    val pick = rememberLauncherForActivityResult(PersistentFolderPicker()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        if (!com.lastwave.app.data.download.SafTreeFiles.takePersistedAccess(context, uri)) {
+            toast(context, "Android didn't allow saving in that folder. Choose another one.")
+            return@rememberLauncherForActivityResult
+        }
+        bg {
+            SonoraLibrary.setDownloadTree(context, uri)
+            withContext(Dispatchers.Main) { picked = uri; refresh++ ; toast(context, "Songs will be saved there from now on.") }
+        }
+    }
+    Card("Download Location") {
+        Note("Where downloaded songs are saved: song downloads, Google Drive sync and videos converted to audio. Any folder works, an SD card too.")
+        Text(label, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = { pick.launch(null) }) { Text("Change") }
+            if (custom) TextButton(onClick = {
+                bg {
+                    SonoraLibrary.setDownloadTree(context, null)
+                    withContext(Dispatchers.Main) { picked = null; refresh++; toast(context, "Back to Music/${SonoraFlavor.NAME}.") }
+                }
+            }) { Text("Reset") }
+        }
+        picked?.let { uri ->
+            Note("To see these songs in Local songs too, add the folder to your library.")
+            TextButton(onClick = {
+                SonoraLibrary.library(context).addFolderAndImport(uri)
+                picked = null
+                toast(context, "Added to Local songs.")
+            }) { Text("Add to Local songs") }
+        }
+        Note("Songs saved before stay where they are.")
+    }
+}
 
 /** LastWave only scans the folders you picked: Sonora Wave's own folder has to be one of them. */
 @Composable

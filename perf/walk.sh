@@ -42,12 +42,13 @@ shot home
 adb shell input tap 965 197; sleep 3; shot profile
 tap "Settings" && sleep 3
 sleep 1; shot settings
-for k in 1 2 3 4 5 6 7 8; do tap "Sonora" && break; tap "Audio" "Audio & playback" "Playback" "Sound" && sleep 3 && shot audio; up; done
+for k in 1 2 3 4 5 6 7 8; do tap "Sonora" && break; tap "Audio & Playback" "Audio" "Playback" "Sound" && sleep 3 && shot audio; tap "Sonora" && break; up; done
 sleep 3; shot sonora-eq
 adb shell input swipe 540 1700 540 900 400; sleep 2; shot sonora-eq-faders
 adb shell input swipe 540 900 540 1700 400; sleep 1
 tap "Effects" && sleep 2 && shot sonora-effects
 tap "Output" && sleep 2 && shot sonora-output
+tap "Equalizer" && sleep 2 && tap "Bass Boost" && sleep 2 && shot sonora-preset
 adb shell input swipe 900 450 200 450 300; sleep 1
 tap "Library" && sleep 3 && shot sonora-library-1
 up; shot sonora-library-2; up; shot sonora-library-3; up; shot sonora-library-4; up; shot sonora-library-5

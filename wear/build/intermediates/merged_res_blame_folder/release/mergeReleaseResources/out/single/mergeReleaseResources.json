@@ -1,0 +1,34 @@
+[
+    {
+        "merged": "com.lastwave.wear-release-78:/drawable_ic_pause.xml.flat",
+        "source": "com.lastwave.wear-main-79:/drawable/ic_pause.xml"
+    },
+    {
+        "merged": "com.lastwave.wear-release-78:/drawable_ic_skip_previous.xml.flat",
+        "source": "com.lastwave.wear-main-79:/drawable/ic_skip_previous.xml"
+    },
+    {
+        "merged": "com.lastwave.wear-release-78:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.lastwave.wear-main-79:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.lastwave.wear-release-78:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.lastwave.wear-main-79:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.lastwave.wear-release-78:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.lastwave.wear-main-79:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.lastwave.wear-release-78:/drawable_ic_tile_music.xml.flat",
+        "source": "com.lastwave.wear-main-79:/drawable/ic_tile_music.xml"
+    },
+    {
+        "merged": "com.lastwave.wear-release-78:/drawable_ic_skip_next.xml.flat",
+        "source": "com.lastwave.wear-main-79:/drawable/ic_skip_next.xml"
+    },
+    {
+        "merged": "com.lastwave.wear-release-78:/drawable_ic_play.xml.flat",
+        "source": "com.lastwave.wear-main-79:/drawable/ic_play.xml"
+    }
+]

@@ -1,0 +1,1 @@
+{"io.sentry.auto-init":"false","io.sentry.gradle-plugin-integrations":"AppStartInstrumentation,DatabaseInstrumentation,LogcatInstrumentation"}

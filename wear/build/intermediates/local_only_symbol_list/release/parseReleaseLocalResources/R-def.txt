@@ -1,0 +1,18 @@
+R_DEF: Internal format may change without notice
+local
+array android_wear_capabilities
+color ic_launcher_background
+color splash_background
+drawable ic_launcher_foreground
+drawable ic_pause
+drawable ic_play
+drawable ic_skip_next
+drawable ic_skip_previous
+drawable ic_tile_music
+mipmap ic_launcher
+mipmap ic_launcher_round
+string app_name
+string complication_now_playing
+string tile_now_playing
+string tile_now_playing_desc
+string watch_only

@@ -1,0 +1,18 @@
+[
+    {
+        "merged": "com.lastwave.core-release-8:/layout/notification_template_part_chronometer.xml",
+        "source": "com.lastwave.core-core-1.3.2-0:/layout/notification_template_part_chronometer.xml"
+    },
+    {
+        "merged": "com.lastwave.core-release-8:/layout/notification_template_part_time.xml",
+        "source": "com.lastwave.core-core-1.3.2-0:/layout/notification_template_part_time.xml"
+    },
+    {
+        "merged": "com.lastwave.core-release-8:/layout/custom_dialog.xml",
+        "source": "com.lastwave.core-core-1.3.2-0:/layout/custom_dialog.xml"
+    },
+    {
+        "merged": "com.lastwave.core-release-8:/layout/sentry_dialog_user_feedback.xml",
+        "source": "com.lastwave.core-sentry-android-core-8.67.0-2:/layout/sentry_dialog_user_feedback.xml"
+    }
+]

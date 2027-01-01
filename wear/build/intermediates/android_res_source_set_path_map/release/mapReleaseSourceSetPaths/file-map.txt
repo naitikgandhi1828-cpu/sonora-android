@@ -1,0 +1,8 @@
+com.lastwave.wear-pngs-0 /home/runner/work/sonora-android/sonora-android/work/wear/build/generated/res/pngs/release
+com.lastwave.wear-updated_navigation_xml-1 /home/runner/work/sonora-android/sonora-android/work/wear/build/generated/updated_navigation_xml/release
+com.lastwave.wear-packageReleaseResources-2 /home/runner/work/sonora-android/sonora-android/work/wear/build/intermediates/incremental/release/packageReleaseResources/merged.dir
+com.lastwave.wear-packageReleaseResources-3 /home/runner/work/sonora-android/sonora-android/work/wear/build/intermediates/incremental/release/packageReleaseResources/stripped.dir
+com.lastwave.wear-merged-not-compiled-resources-4 /home/runner/work/sonora-android/sonora-android/work/wear/build/intermediates/merged-not-compiled-resources/release
+com.lastwave.wear-release-5 /home/runner/work/sonora-android/sonora-android/work/wear/build/intermediates/merged_res/release/mergeReleaseResources
+com.lastwave.wear-main-6 /home/runner/work/sonora-android/sonora-android/work/wear/src/main/res
+com.lastwave.wear-release-7 /home/runner/work/sonora-android/sonora-android/work/wear/src/release/res

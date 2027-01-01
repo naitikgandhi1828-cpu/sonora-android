@@ -1,0 +1,34 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.lastwave.core-mergeReleaseResources-6:/values-af/values-af.xml",
+            "map": [
+                {
+                    "source": "/home/runner/.gradle/caches/9.3.1/transforms/2a652fd2013cefe9ec923bb3aa2ffc41/transformed/core-1.3.2/res/values-af/values-af.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "100",
+                        "endOffsets": "151"
+                    }
+                }
+            ]
+        },
+        {
+            "outputFile": "com.lastwave.core-release-8:/values-af/values-af.xml",
+            "map": [
+                {
+                    "source": "/home/runner/.gradle/caches/9.3.1/transforms/2a652fd2013cefe9ec923bb3aa2ffc41/transformed/core-1.3.2/res/values-af/values-af.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "100",
+                        "endOffsets": "151"
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -31,12 +31,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -x
-          mkdir -p perf/apks dl
+          mkdir -p perf/apks dl e2e/work; python3 -m pip install -q numpy || python3 -m pip install -q --break-system-packages numpy
           WAVES="${{ github.event.inputs.waves }}"; [ -z "$WAVES" ] && WAVES="$(cat perf/waves.txt 2>/dev/null || echo v5.3.0.4)"
           for t in $WAVES; do
+            case $t in branch:*) # an unreleased build, e.g. branch:sonora-wave-next-builds (Sonora+ only)
+              git fetch -q --depth=1 origin "${t#branch:}"; F=$(git ls-tree --name-only FETCH_HEAD | grep '^SonoraPlus.*apk$')
+              git show "FETCH_HEAD:$F" > "perf/apks/b-${F%.apk}.apk"; continue;; esac
             gh release download $t -R ${GITHUB_REPOSITORY} -D dl/$t -p 'Sonora*.apk' && for a in dl/$t/*.apk; do cp $a perf/apks/b-$(basename $a .apk).apk; done
           done
-          ls -la perf/apks
+          UP="$(cat perf/upgrade-from.txt 2>/dev/null || true)"   # optional: install this release first, then update it
+          if [ -n "$UP" ]; then mkdir -p perf/from && gh release download $UP -R ${GITHUB_REPOSITORY} -D perf/from -p 'SonoraPlus*.apk'; fi
+          ls -la perf/apks perf/from || true
           BT="$ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)"; echo "$BT" >> $GITHUB_PATH
       - name: Run on emulator
         uses: reactivecircus/android-emulator-runner@v2

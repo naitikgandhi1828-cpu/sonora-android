@@ -19,6 +19,18 @@ up() { adb shell input swipe 540 1900 540 700 300; sleep 1.5; }
 for apk in perf/apks/*.apk; do
 tag=$(basename $apk .apk | sed 's/^b-//'); n=0
 pkg=$(aapt dump badging "$apk" | sed -n "s/package: name='\([^']*\)'.*/\1/p"); echo "apk $apk $pkg" | tee -a $R
+from=$(ls perf/from/*.apk 2>/dev/null | head -1)
+if [ -n "$from" ]; then # the shipped version first, used once, then updated in place
+  adb root; sleep 3; adb install -r -g "$from" | tee -a $R
+  adb shell monkey -p $pkg -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 15
+  for k in 1 2 3; do tap "Allow" "Close app" "Wait"; tap "Continue as Guest" || break; sleep 8; done
+  for k in 1 2 3; do tap "Allow" "OK, thanks" "Close" "Not now" "Skip" || break; sleep 4; done
+  shot before-update
+  adb shell am force-stop $pkg; sleep 2
+  uid=$(adb shell stat -c %u /data/data/$pkg | tr -d '\r'); python3 e2e/make.py e2e/work
+  adb push e2e/work/custom.plus.xml /data/data/$pkg/shared_prefs/sonora_eq.xml
+  adb shell "chown $uid:$uid /data/data/$pkg/shared_prefs/sonora_eq.xml; chmod 660 /data/data/$pkg/shared_prefs/sonora_eq.xml; restorecon /data/data/$pkg/shared_prefs/sonora_eq.xml"
+fi
 adb install -r -g "$apk" | tee -a $R
 adb shell input keyevent KEYCODE_HOME; sleep 2; adb exec-out screencap -p > $OUT/walk-$tag-00-launcher.png
 adb shell monkey -p $pkg -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 12
@@ -32,10 +44,14 @@ tap "Settings" && sleep 3
 sleep 1; shot settings
 for k in 1 2 3 4 5 6 7 8; do tap "Sonora" && break; tap "Audio" "Audio & playback" "Playback" "Sound" && sleep 3 && shot audio; up; done
 sleep 3; shot sonora-eq
+adb shell input swipe 540 1700 540 900 400; sleep 2; shot sonora-eq-faders
+adb shell input swipe 540 900 540 1700 400; sleep 1
 tap "Effects" && sleep 2 && shot sonora-effects
 tap "Output" && sleep 2 && shot sonora-output
 adb shell input swipe 900 450 200 450 300; sleep 1
 tap "Library" && sleep 3 && shot sonora-library-1
 up; shot sonora-library-2; up; shot sonora-library-3; up; shot sonora-library-4; up; shot sonora-library-5
+adb shell cat /data/data/$pkg/shared_prefs/sonora_eq.xml > $OUT/$tag-sonora_eq.xml
+adb logcat -d -b crash > $OUT/$tag-crash.txt
 adb shell am force-stop $pkg
 done

@@ -67,6 +67,7 @@ import com.lastwave.app.sonora.SonoraBand
 import com.lastwave.app.sonora.SonoraSound
 import com.lastwave.app.sonora.SonoraSoundState
 import java.util.Locale
+import kotlin.math.abs
 import kotlin.math.ln
 import kotlin.math.exp
 import kotlin.math.pow
@@ -80,6 +81,7 @@ fun SonoraSoundDialog(onDismiss: () -> Unit) {
     val sound = SonoraSound.get(LocalContext.current)
     val s by sound.state.collectAsState()
     val presets by sound.presets.collectAsState()
+    val bitPerfect by SonoraSound.bitPerfect.collectAsState()
     var tab by rememberSaveable { mutableIntStateOf(0) }
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
@@ -104,10 +106,10 @@ fun SonoraSoundDialog(onDismiss: () -> Unit) {
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                     )
-                } else if (s.soundOn && tab < 3) {
+                } else if (bitPerfect && tab < 3) {
                     Text(
-                        "Sonora hears the original audio, as in Sonora: LastWave's Studio Master Clarity is paused while Sonora sound is on. Keep LastWave's own Equalizer and AutoEQ off for Sonora's exact sound.",
-                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        "Bit-Perfect is on, and it skips every equalizer, Sonora's too. Turn it off in Settings → Audio & Playback to hear these settings.",
+                        color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                     )
                 }
@@ -226,7 +228,8 @@ private fun VerticalFader(value: Float, enabled: Boolean, onChange: (Float) -> U
     val track = MaterialTheme.colorScheme.surfaceContainerHighest
     val fill = MaterialTheme.colorScheme.primary.copy(alpha = if (enabled) 1f else 0.35f)
     val latest by rememberUpdatedState(onChange)
-    fun toGain(y: Float, h: Float) = ((0.5f - y / h) * 2 * GAIN_RANGE).coerceIn(-GAIN_RANGE, GAIN_RANGE).let { (it * 2).toInt() / 2f }
+    // Sonora's fader: no steps, and a small catch at 0 dB.
+    fun toGain(y: Float, h: Float) = ((0.5f - y / h) * 2 * GAIN_RANGE).coerceIn(-GAIN_RANGE, GAIN_RANGE).let { if (abs(it) < 0.6f) 0f else it }
     Box(
         Modifier.width(36.dp).height(170.dp)
             .pointerInput(Unit) { detectTapGestures { latest(toGain(it.y, size.height.toFloat())) } }
@@ -250,7 +253,7 @@ private fun BandDetail(index: Int, b: SonoraBand, types: List<String>, onChange:
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(types.size) { t -> FilterChip(selected = b.type == t, onClick = { onChange(b.copy(type = t)) }, label = { Text(types[t]) }) }
         }
-        LogSlider("Frequency", b.frequency.toDouble(), 20.0, 20000.0, ::hz) { onChange(b.copy(frequency = ((it * 10).toInt() / 10.0).toFloat())) }
+        LogSlider("Frequency", b.frequency.toDouble(), 20.0, 20000.0, ::hz) { onChange(b.copy(frequency = it.toFloat())) }
         LinSlider("Bandwidth (Q)", b.bandwidth.toDouble(), 0.05..5.0, { "%.2f oct".format(Locale.ROOT, it) }) { onChange(b.copy(bandwidth = it.toFloat())) }
         SwitchRow("Bypass this band", null, b.bypass) { onChange(b.copy(bypass = it)) }
     }
@@ -361,6 +364,13 @@ private fun ClassicReverb(sound: SonoraSound, s: SonoraSoundState, presets: Sono
 @Composable
 private fun OutputTab(sound: SonoraSound, s: SonoraSoundState) {
     val route by sound.route.collectAsState()
+    Card("Exact Sonora sound") {
+        SwitchRow(
+            "Only Sonora's sound",
+            "Same sound as the Sonora app. Pauses LastWave's equalizer, AutoEQ, reverb, sound modules and spatial effect, and keeps the phone's own equalizer out.",
+            s.onlySonora,
+        ) { v -> sound.edit { it.copy(onlySonora = v) } }
+    }
     Card("Device") {
         Text(route.label, style = MaterialTheme.typography.bodyLarge)
         Text(

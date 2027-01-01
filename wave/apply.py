@@ -50,10 +50,10 @@ def sub1(pattern, repl, text, what, flags=0):
 
 FLAVORS = {
     # Sonora Wave: LastWave's app with Sonora's sound and tools.
-    "wave": dict(app_id="com.sonora.wave", name="Sonora Wave", asset="SonoraWave", sound_on=False),
+    "wave": dict(app_id="com.sonora.wave", name="Sonora Wave", asset="SonoraWave", sound_on=False, only=False),
     # Sonora+: the same app as Sonora, with Sonora's name, icon and colours,
     # Sonora sound on from the start; installs beside Sonora and Sonora Wave.
-    "plus": dict(app_id="com.sonora.plus", name="Sonora+", asset="SonoraPlus", sound_on=True),
+    "plus": dict(app_id="com.sonora.plus", name="Sonora+", asset="SonoraPlus", sound_on=True, only=True),
 }
 
 SONORA_ICON = """<?xml version="1.0" encoding="utf-8"?>
@@ -85,11 +85,14 @@ def main(root, rev, flavor="wave"):
         f'    const val NAME = "{F["name"]}"\n'
         f'    const val UPDATE_ASSET_PREFIX = "{F["asset"]}"\n'
         f'    const val SOUND_ON_DEFAULT = {str(F["sound_on"]).lower()}\n'
+        "    /** Sonora+ is meant to sound exactly like Sonora: nothing of LastWave's touches the sound. */\n"
+        f'    const val ONLY_SONORA_DEFAULT = {str(F["only"]).lower()}\n'
         "}\n")
 
     # 2a. Identity: own package, own name, versions that track LastWave's.
     def gradle(t):
-        t = sub1(r'(applicationId\s*=\s*if \(vivoOrigin\) "com\.tencent\.qqmusic" else )"com\.lastwave\.app"',
+        # LastWave 6.0 wraps it in a `when`; earlier versions had an `if`.
+        t = sub1(r'(applicationId\s*=\s*(?:if \(vivoOrigin\) "com\.tencent\.qqmusic" else |when \{[^}]*?\n\s*else -> ))"com\.lastwave\.app"',
                  r'\1"' + F["app_id"] + '"', t, "applicationId")
         code = int(re.search(r"\n\s*versionCode = (\d+)", t).group(1))
         t = sub1(r"(\n\s*versionCode = )\d+", rf"\g<1>{code * 100 + rev}", t, "versionCode")
@@ -123,13 +126,36 @@ def main(root, rev, flavor="wave"):
                  rf"\2private val sonoraSound: {PKG}.SonoraSoundStage? = null,\n", t, "sink constructor (loudness param)")
         t = sub1(r"(\n([ \t]*)loudness\?\.process\(([^\n]*)\)\n)", r"\1\2sonoraSound?.process(\3)\n", t, "loudness?.process(...)")
         t = sub1(r"(override fun flush\(\) \{\n)", r"\1        sonoraSound?.reset()\n", t, "flush()")
+        # Only Sonora's sound: hand Android the same 16-bit PCM Sonora does, so
+        # the phone routes and treats it the same way. Takes effect on the next
+        # song (configure), hence the check that blocks gapless reuse.
+        t = sub1(r"(\n([ \t]*)private fun tryConfigureNativePath\([^\n]*\): Boolean \{\n)",
+                 rf"\n\2private var sonoraOnlyConfigured = false\n\1\2    sonoraOnlyConfigured = {PKG}.SonoraSound.only.value\n", t, "tryConfigureNativePath")
+        t = sub1(r"(\n[ \t]*if \(!floatOutputDisabled &&)(\n[ \t]*enhancedDelegate\.getFormatSupport\(floatFormat\))",
+                 r"\1 !sonoraOnlyConfigured &&\2", t, "float output")
+        t = sub1(r"(private fun canReuseNativeProcessing\([^\n]*\): Boolean \{\n)",
+                 rf"\1        if (sonoraOnlyConfigured != {PKG}.SonoraSound.only.value) return false\n", t, "gapless reuse")
         return t
     edit(src / "playback/NativeProcessingAudioSink.kt", sink)
     edit(src / "playback/MusicPlayer.kt", lambda t: sub1(
         r"(\n([ \t]*)loudness = LoudnessStage\([^\n]*\),\n)",
         rf"\1\2sonoraSound = {PKG}.SonoraSoundStage({PKG}.SonoraSound.get(appContext)),\n", t, "loudness = LoudnessStage(...)"))
+    # Mono songs become stereo before Sonora's chain, as in Sonora (its reverb,
+    # spatial and stereo stages need two channels).
+    def mono(t):
+        t = sub1(r"(\n([ \t]*)private var nativeEncoding = )",
+                 r"\n\2/** Mono input leaves as stereo while Sonora sound is on, as in Sonora. */\n\2private var sonoraUpmix = false\1", t, "processor field")
+        t = sub1(r"(\n([ \t]*)return AudioProcessor\.AudioFormat\(\n[ \t]*nativeOutputSampleRate,\n[ \t]*)inputAudioFormat\.channelCount,",
+                 rf"\n\2sonoraUpmix = inputAudioFormat.channelCount == 1 && {PKG}.SonoraSound.soundOn.value\1if (sonoraUpmix) 2 else inputAudioFormat.channelCount,", t, "processor output format")
+        t = sub1(r"(\n([ \t]*)output\.position\(processedFrames \* outputAudioFormat\.bytesPerFrame\))",
+                 rf"\n\2if (sonoraUpmix) {PKG}.SonoraSoundStage.monoToStereo(output, processedFrames)\1", t, "processor output")
+        t = sub1(r"engine\.flushMediaProcessor\(output, outputAudioFormat\.channelCount\)",
+                 "engine.flushMediaProcessor(output, inputAudioFormat.channelCount)", t, "processor flush")
+        return sub1(r"(\n([ \t]*)output\.position\(outputFrames \* outputAudioFormat\.bytesPerFrame\))",
+                    rf"\n\2if (sonoraUpmix) {PKG}.SonoraSoundStage.monoToStereo(output, outputFrames)\1", t, "processor flush output")
+    edit(src / "playback/NativePcmAudioProcessor.kt", mono)
     edit(src / "LastWaveApplication.kt", lambda t: sub1(
-        r"(override fun onCreate\(\) \{\n([ \t]*)super\.onCreate\(\)\n)",
+        r"(override fun onCreate\(\) \{\n(?:[^\n]*\n){0,4}?([ \t]*)super\.onCreate\(\)\n)",
         rf"\1\2// Starts loading Sonora 1.9's audio code in the background, and Drive sync.\n\2{PKG}.SonoraSound.get(this)\n"
         rf"\2{PKG}.drive.SonoraDrive.onAppStart(this)\n", t, "Application.onCreate"))
 
@@ -176,21 +202,59 @@ def main(root, rev, flavor="wave"):
         r"(\n([ \t]*)val hasArtwork = !track\.artworkUrl\.isNullOrBlank\(\)[^\n]*\n)",
         r"\1\2com.lastwave.app.ui.sonora.SonoraCoverPrompt(player, track, hasArtwork)\n", t, "Now Playing artwork"), required=False)
 
-    # 2e1. Sonora's EQ hears the original audio, as in Sonora: LastWave's
-    # Studio Master Clarity (on by default, shapes the sound before Sonora's
-    # stage) is paused while Sonora sound is on.
-    def clarity(t):
-        t = sub1(r"(\n([ \t]*)fun setStudioMasterClarity\(enabled: Boolean\) \{\n[ \t]*if \(systemFlattened\) return\n[ \t]*withHandle\(Unit\) \{ nativeSetStudioMasterClarity\(it, enabled\) \}\n)",
-                 "\n\\2fun setStudioMasterClarity(enabled: Boolean) {\n\\2    sonoraClarityWanted = enabled\n\\2    if (systemFlattened) return\n"
-                 "\\2    withHandle(Unit) { nativeSetStudioMasterClarity(it, enabled && !com.lastwave.app.sonora.SonoraSound.soundOn.value) }\n", t, "clarity setter")
-        t = sub1(r"(\n([ \t]*)init \{\n[ \t]*if \(isAvailable\) \{\n)",
-                 "\n\\2/** LastWave's Studio Master Clarity choice (paused while Sonora sound is on). */\n"
-                 "\\2@Volatile private var sonoraClarityWanted: Boolean? = null\n\\1"
-                 "\\2        applicationScope.launch(Dispatchers.Default) {\n"
-                 "\\2            com.lastwave.app.sonora.SonoraSound.soundOn.collect { sonoraClarityWanted?.let { w -> setStudioMasterClarity(w) } }\n"
-                 "\\2        }\n", t, "clarity follows Sonora")
-        return t
-    edit(src / "playback/NativeAudioEngine.kt", clarity)
+    # 2e1. Sonora's EQ hears the original audio, as in Sonora. LastWave's
+    # Studio Master Clarity (on by default) is paused while Sonora sound is on;
+    # its equalizer, reverb, sound modules, AutoEQ and spatial effect are
+    # paused too with "Only Sonora's sound" (on in Sonora+). Every setter keeps
+    # its last call, so LastWave's own choice comes back when the pause ends.
+    S = PKG + ".SonoraSound"
+
+    def engine(t):
+        def setter(t, name, arg, gate, what, required=True):
+            """`fun name(...)`: remember the call, and send [arg] gated by [gate]."""
+            m = re.search(r"\n([ \t]*)fun " + name + r"\(([^)]*)\) \{\n(.*?)\n\1\}\n", t, re.S)
+            if not m or m.group(3).count(arg[0]) != 1:
+                if not required and not m:
+                    return t  # not in this LastWave version
+                raise LookupError("anchor not found: " + what)
+            params = [x.split(":")[0].strip() for x in m.group(2).split(",")]
+            ind = m.group(1)
+            body = m.group(3).replace(arg[0], arg[1].replace("GATE", gate))
+            return (t[:m.start(3)] + f'{ind}    sonoraReplay["{name}"] = {{ {name}({", ".join(params)}) }}\n' + body + t[m.end(3):])
+        t = setter(t, "setStudioMasterClarity", ("nativeSetStudioMasterClarity(it, enabled)", "nativeSetStudioMasterClarity(it, enabled && !GATE)"), S + ".soundOn.value", "clarity setter")
+        t = setter(t, "setEqualizer", ("nativeSetEqualizer(it, enabled, safeGains)", "nativeSetEqualizer(it, enabled && !GATE, safeGains)"), S + ".only.value", "equalizer setter")
+        t = setter(t, "setReverb", ("if (reverb.enabled) reverb.amount else 0f", "if (reverb.enabled && !GATE) reverb.amount else 0f"), S + ".only.value", "reverb setter", False)
+        t = setter(t, "setSound", ("val program = sound?.program", "val program = sound?.program?.takeUnless { GATE }"), S + ".only.value", "sound module setter", False)
+        return sub1(r"(\n([ \t]*)init \{\n[ \t]*if \(isAvailable\) \{\n)",
+                    "\n\\2/** LastWave's last choice for each effect that Sonora can pause; sent again when a pause starts or ends. */\n"
+                    "\\2private val sonoraReplay = java.util.concurrent.ConcurrentHashMap<String, () -> Unit>()\n\\1"
+                    "\\2        applicationScope.launch(Dispatchers.Default) {\n"
+                    "\\2            " + S + ".soundOn.collect { sonoraReplay.values.forEach { it() } }\n"
+                    "\\2        }\n"
+                    "\\2        applicationScope.launch(Dispatchers.Default) {\n"
+                    "\\2            " + S + ".only.collect { sonoraReplay.values.forEach { it() } }\n"
+                    "\\2        }\n", t, "effects follow Sonora")
+    edit(src / "playback/NativeAudioEngine.kt", engine)
+    edit(src / "data/autoeq/AutoEqController.kt", lambda t: sub1(
+        r"combine\(enabled, state\) \{ on, current -> on to current\.settings \}",
+        "combine(enabled, state, " + S + ".only) { on, current, only -> (on && !only) to current.settings }", t, "AutoEQ"))
+    edit(src / "playback/MusicPlayer.kt", lambda t: re.sub(
+        r"(spatialisation = \{ spatialisationPref)( \})", r"\1 && !" + S + r".only.value\2", t))
+    # The phone's own equalizers (Mi Sound, Dolby, Wavelet...) attach to apps
+    # that announce their audio session. Sonora never does; LastWave always
+    # does. Not announced with "Only Sonora's sound".
+    def bridge(t):
+        t = sub1(r"if \(!modeActive \|\|", "if (!modeActive || " + S + ".only.value ||", t, "session announcement")
+        return sub1(r"(\n([ \t]*)/\*\* Follows ExoPlayer whenever Android creates or replaces its session\. \*/\n)",
+                    "\n\\2init {\n\\2    kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Default).launch {\n"
+                    "\\2        " + S + ".only.collect { synchronized(this@SystemEffectsBridge) { publishIfNeededLocked() } }\n"
+                    "\\2    }\n\\2}\n\\1", t, "session follows Sonora").replace(
+                        "\nimport ", "\nimport kotlinx.coroutines.launch\nimport ", 1)
+    edit(src / "playback/SystemEffectsBridge.kt", bridge)
+    # Bit-Perfect bypasses every equalizer: the Sonora screen says so.
+    edit(src / "playback/MusicPlayer.kt", lambda t: sub1(
+        r"(\n([ \t]*)bitPerfectEnabled = [^\n]*settings\.isBitPerfectEnabled[^\n]*\n)",
+        r"\1\2" + S + ".bitPerfect.value = bitPerfectEnabled\n", t, "bit-perfect note"), required=False)
 
     # 2e1b. Hidden files never belong in the library: ".trashed-…" copies that
     # Android keeps for 30 days after a file is moved to the bin, ".Trash"
@@ -210,7 +274,7 @@ def main(root, rev, flavor="wave"):
 
     # 2e2. Sonora's Edit Tags: host at the app root, "Edit Tags" in the track menus.
     edit(src / "MainActivity.kt", lambda t: sub1(
-        r"(\n([ \t]*)com\.lastwave\.app\.ui\.update\.AppUpdateDialogHost\(\)\n)",
+        r"(\n([ \t]*)(?:if \(interactive\) )?com\.lastwave\.app\.ui\.update\.AppUpdateDialogHost\(\)\n)",
         r"\1\2com.lastwave.app.ui.sonora.SonoraTagEditing.Host()\n\2com.lastwave.app.ui.sonora.SonoraDeleteSong.Host()\n", t, "app root"))
     E = "com.lastwave.app.ui.sonora.SonoraTagEditing"
     D = "com.lastwave.app.ui.sonora.SonoraDeleteSong"
@@ -331,6 +395,11 @@ def main(root, rev, flavor="wave"):
                     "\\2    Spacer(Modifier.width(8.dp))\n"
                     "\\2    Text(text = \"Sonora\", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)\n"
                     "\\2}\n"
+                    "\\2val sonoraOnly by " + PKG + ".SonoraSound.only.collectAsStateWithLifecycle()\n"
+                    "\\2if (sonoraOnly) Text(\n"
+                    "\\2    text = \"Only Sonora's sound is playing: this equalizer and LastWave's effects are paused. Change it in Sonora \u2192 Output.\",\n"
+                    "\\2    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,\n"
+                    "\\2)\n"
                     f"\\2if (showSonoraSound) {{\n\\2    {dialog}(onDismiss = {{ showSonoraSound = false }})\n\\2}}\n"
                     "\\1", t, "haptics card")
     b = edit(src / "ui/player/AudioControlsSheet.kt", sheet, required=False)

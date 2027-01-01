@@ -9,6 +9,9 @@
 #   sonora-wave-builds  latest APK, or build-log.txt when a build fails
 #   sonora-wave-src     the full merged source of the latest build, to read
 #
+# `sonora-wave-next` is for trying a change first: same build, no release, so
+# the app never offers it (results on sonora-wave-next-builds / -src).
+#
 # Signed with the Sonora key this repo already holds (bundle/source.zip on
 # main), so every build installs over the last. No copy of it is committed.
 
@@ -17,12 +20,12 @@ name: Sonora Wave
 on:
   workflow_dispatch:
   push:
-    branches: [ sonora-wave ]
+    branches: [ sonora-wave, sonora-wave-next ]
   schedule:
     - cron: "17 2 * * *"
 
 concurrency:
-  group: sonora-wave
+  group: ${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -121,7 +124,7 @@ jobs:
           ls -la "$RUNNER_TEMP/out"
 
       - name: Publish the release (the app's updater installs this)
-        if: success() && steps.v.outputs.skip != '1'
+        if: success() && steps.v.outputs.skip != '1' && github.ref_name == 'sonora-wave'
         run: |
           V="${{ steps.v.outputs.version }}"
           gh release delete "v$V" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
@@ -137,8 +140,8 @@ jobs:
                    git -C "$1" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
                    git -C "$1" add -A -f; git -C "$1" commit -q -m "$3" || return 0
                    git -C "$1" push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:$2"; }
-          push "$RUNNER_TEMP/out" sonora-wave-builds "Sonora Wave ${{ steps.v.outputs.version }} (run ${GITHUB_RUN_NUMBER})"
+          push "$RUNNER_TEMP/out" "${GITHUB_REF_NAME}-builds" "Sonora Wave ${{ steps.v.outputs.version }} (run ${GITHUB_RUN_NUMBER})"
           if ls "$RUNNER_TEMP/out"/*.apk >/dev/null 2>&1; then
             rm -rf work/.git work/app/build work/app/.cxx work/build work/.gradle work/audio/*/build work/audio/*/.cxx
-            push work sonora-wave-src "Sonora Wave ${{ steps.v.outputs.version }} source"
+            push work "${GITHUB_REF_NAME}-src" "Sonora Wave ${{ steps.v.outputs.version }} source"
           fi

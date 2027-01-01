@@ -8,9 +8,11 @@ package com.lastwave.app.sonora
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.media.AudioAttributes
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
+import android.os.Build
 import android.os.Handler
 import android.os.HandlerThread
 import android.os.Looper
@@ -43,6 +45,8 @@ data class SonoraPreset(val name: String, val preampDB: Float, val bands: List<S
 data class SonoraSoundState(
     /** Sonora Wave's master switch: off = LastWave's sound, untouched. */
     val soundOn: Boolean = false,
+    /** Only Sonora shapes the sound: LastWave's own effects and the phone's equalizers stay out of it. */
+    val onlySonora: Boolean = SonoraFlavor.ONLY_SONORA_DEFAULT,
     // Equalizer
     val eqEnabled: Boolean = false,
     val eqPreampDB: Double = 0.0,
@@ -141,8 +145,8 @@ class SonoraSound private constructor(context: Context) {
     val dsp: SonoraDsp.Api? get() = SonoraDsp.ready()
 
     init {
-        soundOn.value = _state.value.soundOn
-        CoroutineScope(Dispatchers.Default).launch { _state.collect { soundOn.value = it.soundOn } }
+        publish(_state.value)
+        CoroutineScope(Dispatchers.Default).launch { _state.collect(::publish) }
         io.post {
             val api = SonoraDsp.load(app)
             _presets.value = if (api == null) Presets(failed = true) else runCatching {
@@ -203,45 +207,73 @@ class SonoraSound private constructor(context: Context) {
 
     private data class EqSnapshot(val enabled: Boolean, val preampDB: Double, val bands: List<SonoraBand>, val presetName: String)
 
+    /** The output whose EQ is loaded; "" until the first look, as in Sonora. */
+    private var currentKey = ""
+
     private fun watchRoutes() {
         val am = app.getSystemService(AudioManager::class.java) ?: return
-        val onChange = {
-            val next = currentRoute(am)
-            val prev = _route.value
-            if (next.key != prev.key) {
-                _route.value = next
-                switchEq(prev.key, next.key)
-            }
+        val main = Handler(Looper.getMainLooper())
+        val look = Runnable {
+            val next = currentRoute(am) ?: return@Runnable
+            _route.value = next
+            onRoute(next.key)
         }
+        // Android can report the new device before it moves the music there.
+        val onChange = { look.run(); main.removeCallbacks(look); main.postDelayed(look, 700); Unit }
         am.registerAudioDeviceCallback(object : AudioDeviceCallback() {
             override fun onAudioDevicesAdded(added: Array<out AudioDeviceInfo>?) = onChange()
             override fun onAudioDevicesRemoved(removed: Array<out AudioDeviceInfo>?) = onChange()
-        }, Handler(Looper.getMainLooper()))
-        _route.value = currentRoute(am)
+        }, main)
+        look.run()
     }
 
-    /** Keeps each output's EQ: store the old route's, restore the new one's if it has one. */
-    private fun switchEq(from: String, to: String) {
+    /**
+     * Sonora's EQRouteMemory: keep the old output's EQ, load the new one's, or
+     * start its page with the current EQ. Also runs at launch, so the app never
+     * starts on headphones with the speaker's EQ.
+     */
+    private fun onRoute(key: String) = synchronized(bookLock) {
+        if (key == currentKey) return@synchronized
         val s = _state.value
-        if (!s.eqPerDevice) return
-        val book = routeBook().apply { put(from, snapshotJson(EqSnapshot(s.eqEnabled, s.eqPreampDB, s.eqBands, s.presetName))) }
-        val saved = book.optJSONObject(to)?.let { o ->
+        val book = routeBook(key)
+        if (s.eqPerDevice && currentKey.isNotEmpty()) book.put(currentKey, snapshotJson(s))
+        currentKey = key
+        if (!s.eqPerDevice) return@synchronized
+        val saved = book.optJSONObject(key)?.let { o ->
             runCatching { EqSnapshot(o.getBoolean("enabled"), o.getDouble("preampDB"), bandsFrom(o.getJSONArray("bands")), o.getString("presetName")) }.getOrNull()
-        }
-        prefs.edit().putString("eqRoutes", book.toString()).apply()
+        }?.takeIf { it.bands.size == defaultFlat.size }
+        if (saved == null) book.put(key, snapshotJson(s))
+        prefs.edit().putString(ROUTES, book.toString()).apply()
         if (saved != null) {
             edit { it.copy(eqEnabled = saved.enabled, eqPreampDB = saved.preampDB, eqBands = saved.bands, presetName = saved.presetName) }
         }
     }
 
-    private fun routeBook(): JSONObject = prefs.getString("eqRoutes", null)?.let { runCatching { JSONObject(it) }.getOrNull() } ?: JSONObject()
+    /** Every EQ change belongs to the output it was made on. */
+    private fun storeRoute(s: SonoraSoundState) = synchronized(bookLock) {
+        if (!s.eqPerDevice || currentKey.isEmpty()) return@synchronized
+        val book = routeBook(currentKey).put(currentKey, snapshotJson(s))
+        prefs.edit().putString(ROUTES, book.toString()).apply()
+    }
 
-    private fun snapshotJson(e: EqSnapshot) = JSONObject().put("enabled", e.enabled).put("preampDB", e.preampDB)
-        .put("bands", bandsTo(e.bands)).put("presetName", e.presetName)
+    private val bookLock = Any()
+
+    /**
+     * Saved EQs by output. Builds up to 5.5.0.13 kept them in "eqRoutes" and
+     * could save one output's EQ under another; their page for the output in
+     * use ([active]) is dropped in favour of the EQ that is actually set.
+     */
+    private fun routeBook(active: String): JSONObject {
+        fun load(k: String) = prefs.getString(k, null)?.let { runCatching { JSONObject(it) }.getOrNull() }
+        return load(ROUTES) ?: load("eqRoutes")?.apply { remove(active) } ?: JSONObject()
+    }
+
+    private fun snapshotJson(s: SonoraSoundState) = JSONObject().put("enabled", s.eqEnabled).put("preampDB", s.eqPreampDB)
+        .put("bands", bandsTo(s.eqBands)).put("presetName", s.presetName)
 
     // --- Storage -----------------------------------------------------------
 
-    private val writeNow = Runnable { write(_state.value) }
+    private val writeNow = Runnable { _state.value.let { write(it); storeRoute(it) } }
 
     // Slider drags fire ~60 edits a second; writing JSON to disk on each was janky.
     private fun scheduleWrite() {
@@ -270,6 +302,7 @@ class SonoraSound private constructor(context: Context) {
         return SonoraSoundState(
             // Sonora Wave 1.0 had no master switch: its EQ switch was the master.
             soundOn = b("wave.on", eqOn || SonoraFlavor.SOUND_ON_DEFAULT),
+            onlySonora = b("wave.only", d.onlySonora),
             eqEnabled = eqOn, eqPreampDB = n("eqPreamp", d.eqPreampDB), eqBands = bands,
             presetName = str("eqPresetName", d.presetName), eqAutoPreamp = b("eqAutoPre", d.eqAutoPreamp),
             eqPerDevice = b("eqPerDev", d.eqPerDevice), userPresets = users,
@@ -304,7 +337,7 @@ class SonoraSound private constructor(context: Context) {
         }
         prefs.edit().apply {
             fun n(k: String, v: Double) = putLong(k, v.toRawBits())
-            putBoolean("wave.on", s.soundOn)
+            putBoolean("wave.on", s.soundOn); putBoolean("wave.only", s.onlySonora)
             putBoolean("eqOn", s.eqEnabled); n("eqPreamp", s.eqPreampDB); putString("eqBands", bandsTo(s.eqBands).toString())
             putString("eqPresetName", s.presetName); putBoolean("eqAutoPre", s.eqAutoPreamp); putBoolean("eqPerDev", s.eqPerDevice)
             putString("eqUserPresets", users.toString())
@@ -329,6 +362,8 @@ class SonoraSound private constructor(context: Context) {
     companion object {
         @Volatile private var instance: SonoraSound? = null
 
+        private const val ROUTES = "eqRouteSnapshots" // Sonora's own key
+
         /**
          * Sonora's master switch, for LastWave's engine: while it is on,
          * Studio Master Clarity (LastWave's always-on tone shaping: bass +3 dB,
@@ -336,6 +371,17 @@ class SonoraSound private constructor(context: Context) {
          * gets the same untouched audio it gets in Sonora.
          */
         val soundOn = MutableStateFlow(false)
+
+        /** Sonora sound is on and nothing else may touch it (see [SonoraSoundState.onlySonora]). */
+        val only = MutableStateFlow(false)
+
+        /** LastWave's Bit-Perfect output is on: no equalizer can run. */
+        val bitPerfect = MutableStateFlow(false)
+
+        private fun publish(s: SonoraSoundState) {
+            soundOn.value = s.soundOn
+            only.value = s.soundOn && s.onlySonora
+        }
 
         fun get(context: Context): SonoraSound =
             instance ?: synchronized(this) { instance ?: SonoraSound(context).also { instance = it } }
@@ -350,23 +396,40 @@ class SonoraSound private constructor(context: Context) {
         )
         private val FALLBACK_ENGINES = listOf("Studio" to "", "Classic" to "", "Lite" to "")
 
-        /** Sonora's route naming (PcmDecoder): which output is playing, by Android's own priority. */
-        fun currentRoute(am: AudioManager): OutputRoute {
+        /** Sonora's current output (AudioSessionManager.deviceRoute + PcmDecoder.of): where Android plays music now. */
+        fun currentRoute(am: AudioManager): OutputRoute? = runCatching {
             val devices = am.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
-            fun kind(t: Int) = when (t) {
-                AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, 23, 26, 27, 30 -> "Bluetooth"
-                AudioDeviceInfo.TYPE_USB_DEVICE, AudioDeviceInfo.TYPE_USB_ACCESSORY, AudioDeviceInfo.TYPE_USB_HEADSET -> "USB"
-                AudioDeviceInfo.TYPE_WIRED_HEADSET, AudioDeviceInfo.TYPE_WIRED_HEADPHONES -> "Wired"
-                AudioDeviceInfo.TYPE_HDMI, AudioDeviceInfo.TYPE_HDMI_ARC, 29 -> "HDMI"
-                AudioDeviceInfo.TYPE_BUS -> "Car"
-                else -> null
+            val playing = if (Build.VERSION.SDK_INT >= 33) {
+                am.getAudioDevicesForAttributes(
+                    AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build(),
+                ).firstOrNull()
+            } else {
+                null
             }
-            val order = listOf("Bluetooth", "USB", "Wired", "HDMI", "Car")
-            val best = devices.mapNotNull { d -> kind(d.type)?.let { it to d } }.minByOrNull { order.indexOf(it.first) }
-                ?: return OutputRoute("Speaker|Phone Speaker", "Phone Speaker")
-            val (k, d) = best
-            val name = if (k == "Wired") "Headphones" else d.productName?.toString()?.trim().orEmpty().ifEmpty { "Output" }
-            return OutputRoute("$k|$name", name)
+            (playing ?: devices.minByOrNull { KINDS.indexOf(kind(it.type)) })?.let { d ->
+                val k = kind(d.type)
+                val name = when (k) {
+                    "Speaker" -> "Phone Speaker"
+                    "Earpiece" -> "Phone Earpiece"
+                    "Wired" -> "Headphones"
+                    else -> d.productName?.toString()?.trim().orEmpty()
+                }
+                OutputRoute("$k|$name", name.ifEmpty { "Output" })
+            }
+        }.getOrNull()
+
+        /** Sonora's order when Android doesn't say where music plays. */
+        private val KINDS = listOf("Bluetooth", "USB", "Wired", "HDMI", "Car", "Other", "Speaker", "Earpiece")
+
+        private fun kind(type: Int) = when (type) {
+            1 -> "Earpiece"
+            2, 24 -> "Speaker"
+            3, 4, 5, 6, 19 -> "Wired"
+            7, 8, 23, 26, 27, 30 -> "Bluetooth"
+            9, 10, 29 -> "HDMI"
+            11, 12, 13, 22 -> "USB"
+            21 -> "Car"
+            else -> "Other"
         }
 
         internal fun bandsTo(bands: List<SonoraBand>) = JSONArray().apply {

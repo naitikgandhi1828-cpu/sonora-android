@@ -79,14 +79,23 @@ class SonoraSoundStage(private val sound: SonoraSound) {
         if (!failed) runCatching { chain?.reset() }
     }
 
-    private companion object {
+    companion object {
+        /** Sonora's mono rule: both channels get the same samples. [pcm] holds [frames] Float32 mono frames from 0 and has room for stereo. */
+        fun monoToStereo(pcm: ByteBuffer, frames: Int) {
+            for (i in frames - 1 downTo 0) { // backwards, so nothing is overwritten before it is read
+                val v = pcm.getFloat(i * 4)
+                pcm.putFloat(i * 8, v)
+                pcm.putFloat(i * 8 + 4, v)
+            }
+        }
+
         /**
          * The master switch gates all of Sonora: its limiter is on by default and
          * must not touch LastWave's sound until the user turns Sonora on. Off =
          * neutral params, so Sonora's own chain glides out (reverb tail included)
          * and then passes audio through untouched.
          */
-        fun effective(s: SonoraSoundState) = if (s.soundOn) s else s.copy(
+        private fun effective(s: SonoraSoundState) = if (s.soundOn) s else s.copy(
             eqEnabled = false, toneEnabled = false, reverbEnabled = false, spatialEnabled = false,
             limiterEnabled = false, masterPreampDB = 0.0, stereoWidth = 1.0, balance = 0.0, monoDownmix = false,
         )

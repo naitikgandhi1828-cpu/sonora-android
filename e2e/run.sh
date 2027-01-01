@@ -28,7 +28,10 @@ take() { # name pkg activity song
   playing $2 && echo "$1: playing" || { echo "$1: NOT playing"; adb shell dumpsys media_session > $O/$1.session.txt; }
   # Android's own output mix, before the (missing) speaker: 48 kHz, 16-bit, stereo.
   (sleep 6; adb shell cmd media_session volume --stream 3 --set 15 >/dev/null; sleep 6; adb exec-out screencap -p > $O/$1.png
-  adb shell dumpsys media.audio_flinger > $O/$1.flinger.txt) &
+  adb shell dumpsys media.audio_flinger > $O/$1.flinger.txt
+  # Whose sound is this? The one active track must belong to the app under test.
+  local pid=$(adb shell pidof $2 | tr -d '\r')
+  if grep -qE "^ +[0-9]+ +yes +$pid " $O/$1.flinger.txt; then echo "$1: recorded $2"; else echo "$1: WRONG APP"; touch $C/$1.wrong; fi) &
   timeout 60 scrcpy --no-window --no-video --no-control --no-playback --audio-source=output --audio-codec=raw --record=$C/$1.wav --time-limit=32 2>&1 | grep -vE "^$" | tail -4
   wait; ls -la $C/$1.wav | awk '{print $5,$9}'
   adb logcat -d | grep -iE "AudioEffect|SystemEffects|Published audio|NativeProcessingAudioSink|SonoraS|AndroidRuntime|MusicPlayer" | tail -60 > $O/$1.logcat.txt
@@ -47,7 +50,10 @@ for tag in sonora old new; do
   if [ $tag = sonora ]; then adb shell pm clear $pkg; adb shell appops set --uid $pkg MANAGE_EXTERNAL_STORAGE allow; adb shell pm grant $pkg android.permission.POST_NOTIFICATIONS
     adb shell am start -n $pkg/$act | tail -1; sleep 15; adb shell am force-stop $pkg; sleep 2; fi
   put $pkg $file $W/full.$kind.xml; take mono.$tag $pkg $act mono.wav
+  # Gone before Sonora+ plays: a "play" key would wake Sonora up instead.
+  [ $tag = sonora ] && adb uninstall $pkg
 done
+for f in $C/*.wrong; do [ -f "$f" ] && mv "${f%.wrong}.wav" "${f%.wrong}.discarded"; done
 python3 e2e/analyze.py $C 2>&1 | tee $O/result.txt
 for f in $C/*.wav; do ffmpeg -loglevel error -y -i $f -b:a 96k $O/$(basename $f .wav).mp3; done
 true

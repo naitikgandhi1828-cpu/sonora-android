@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="eqOn" value="true" />
+    <long name="stPre" value="4624633867356078080" />
+    <string name="revPreset">Scene</string>
+    <long name="limThr" value="-4620693217682128896" />
+    <long name="revDamp2" value="4601057523306793533" />
+    <long name="stHighCut" value="4666173416653455360" />
+    <boolean name="revOn" value="false" />
+    <long name="balance" value="0" />
+    <long name="stDecay" value="4609884578576439706" />
+    <long name="revMix2" value="4601778099247172813" />
+    <long name="spElev" value="4630122629401935872" />
+    <long name="spXf" value="4631530004285489152" />
+    <long name="spDepth" value="4630826316843712512" />
+    <long name="spAmt" value="4633641066610819072" />
+    <long name="revFilter" value="4604480259023595110" />
+    <boolean name="spOn" value="false" />
+    <int name="revEngine" value="0" />
+    <boolean name="limOn" value="true" />
+    <long name="limRel" value="4638144666238189568" />
+    <boolean name="toneOn" value="false" />
+    <long name="revBassDist" value="4603579539098121011" />
+    <long name="stMix" value="4599075939470750515" />
+    <long name="revPre2" value="4593311331947716280" />
+    <boolean name="eqPerDev" value="true" />
+    <long name="treble" value="4613262278296967578" />
+    <boolean name="eqAutoPre" value="true" />
+    <long name="stPresence" value="4604930618986332160" />
+    <long name="stWidth" value="4607182418800017408" />
+    <long name="revFade" value="4602678819172646912" />
+    <long name="revSize" value="4597814931575086776" />
+    <long name="stSize" value="4601778099247172813" />
+    <long name="stDiff" value="4605380978949069210" />
+    <string name="eqPresetName">Bass Boost</string>
+    <boolean name="wave.on" value="true" />
+    <boolean name="mono" value="false" />
+    <string name="eqUserPresets">[]</string>
+    <string name="stPreset">Chamber</string>
+    <long name="bassFreq" value="4638144666238189568" />
+    <long name="revPreMix" value="4601417811276983173" />
+    <boolean name="wave.only" value="true" />
+    <long name="trebleFreq" value="4663319084467748864" />
+    <long name="stEarly" value="4601778099247172813" />
+    <long name="stTreb" value="4603129179135383962" />
+    <long name="stBass" value="4608083138725491507" />
+    <long name="masterPreamp" value="0" />
+    <long name="revClarity" value="4603579539098121011" />
+    <string name="eqBands">[{&quot;id&quot;:&quot;cee6fcf0-9575-488b-bf85-370dd39926a0&quot;,&quot;frequency&quot;:31,&quot;gain&quot;:7,&quot;bandwidth&quot;:1,&quot;type&quot;:3,&quot;bypass&quot;:false},{&quot;id&quot;:&quot;7247ab5a-9cb4-4304-ae93-645b245a16cb&quot;,&quot;frequency&quot;:62,&quot;gain&quot;:6,&quot;bandwidth&quot;:1,&quot;type&quot;:0,&quot;bypass&quot;:false},{&quot;id&quot;:&quot;4100fdb8-a573-4123-9346-66684cbe3824&quot;,&quot;frequency&quot;:125,&quot;gain&quot;:5,&quot;bandwidth&quot;:1,&quot;type&quot;:0,&quot;bypass&quot;:false},{&quot;id&quot;:&quot;81fb6947-251e-49aa-bdbc-f683d46072ed&quot;,&quot;frequency&quot;:250,&quot;gain&quot;:3,&quot;bandwidth&quot;:1,&quot;type&quot;:0,&quot;bypass&quot;:false},{&quot;id&quot;:&quot;32eb6b7b-8908-4962-9f3a-04fc217adfb8&quot;,&quot;frequency&quot;:500,&quot;gain&quot;:1,&quot;bandwidth&quot;:1,&quot;type&quot;:0,&quot;bypass&quot;:false},{&quot;id&quot;:&quot;f81a4120-6b6a-4a9f-946c-538c436051c4&quot;,&quot;frequency&quot;:1000,&quot;gain&quot;:0,&quot;bandwidth&quot;:1,&quot;type&quot;:0,&quot;bypass&quot;:false},{&quot;id&quot;:&quot;cad40e4d-d420-4db3-96af-8cf7a31390be&quot;,&quot;frequency&quot;:2000,&quot;gain&quot;:0,&quot;bandwidth&quot;:1,&quot;type&quot;:0,&quot;bypass&quot;:false},{&quot;id&quot;:&quot;b51bc62b-cc33-45df-a7b3-a3dcdc31b098&quot;,&quot;frequency&quot;:4000,&quot;gain&quot;:0,&quot;bandwidth&quot;:1,&quot;type&quot;:0,&quot;bypass&quot;:false},{&quot;id&quot;:&quot;e5b74cce-9c69-4d87-8e92-595324a9e32a&quot;,&quot;frequency&quot;:8000,&quot;gain&quot;:0,&quot;bandwidth&quot;:1,&quot;type&quot;:0,&quot;bypass&quot;:false},{&quot;id&quot;:&quot;98f2c22b-ef2a-40ad-ac64-a7d800ffe3ba&quot;,&quot;frequency&quot;:16000,&quot;gain&quot;:0,&quot;bandwidth&quot;:1,&quot;type&quot;:4,&quot;bypass&quot;:false}]</string>
+    <long name="stMod" value="4599075939470750515" />
+    <string name="eqRouteSnapshots">{&quot;Speaker|Phone Speaker&quot;:{&quot;enabled&quot;:true,&quot;preampDB&quot;:-4,&quot;bands&quot;:[{&quot;id&quot;:&quot;cee6fcf0-9575-488b-bf85-370dd39926a0&quot;,&quot;frequency&quot;:31,&quot;gain&quot;:7,&quot;bandwidth&quot;:1,&quot;type&quot;:3,&quot;bypass&quot;:false},{&quot;id&quot;:&quot;7247ab5a-9cb4-4304-ae93-645b245a16cb&quot;,&quot;frequency&quot;:62,&quot;gain&quot;:6,&quot;bandwidth&quot;:1,&quot;type&quot;:0,&quot;bypass&quot;:false},{&quot;id&quot;:&quot;4100fdb8-a573-4123-9346-66684cbe3824&quot;,&quot;frequency&quot;:125,&quot;gain&quot;:5,&quot;bandwidth&quot;:1,&quot;type&quot;:0,&quot;bypass&quot;:false},{&quot;id&quot;:&quot;81fb6947-251e-49aa-bdbc-f683d46072ed&quot;,&quot;frequency&quot;:250,&quot;gain&quot;:3,&quot;bandwidth&quot;:1,&quot;type&quot;:0,&quot;bypass&quot;:false},{&quot;id&quot;:&quot;32eb6b7b-8908-4962-9f3a-04fc217adfb8&quot;,&quot;frequency&quot;:500,&quot;gain&quot;:1,&quot;bandwidth&quot;:1,&quot;type&quot;:0,&quot;bypass&quot;:false},{&quot;id&quot;:&quot;f81a4120-6b6a-4a9f-946c-538c436051c4&quot;,&quot;frequency&quot;:1000,&quot;gain&quot;:0,&quot;bandwidth&quot;:1,&quot;type&quot;:0,&quot;bypass&quot;:false},{&quot;id&quot;:&quot;cad40e4d-d420-4db3-96af-8cf7a31390be&quot;,&quot;frequency&quot;:2000,&quot;gain&quot;:0,&quot;bandwidth&quot;:1,&quot;type&quot;:0,&quot;bypass&quot;:false},{&quot;id&quot;:&quot;b51bc62b-cc33-45df-a7b3-a3dcdc31b098&quot;,&quot;frequency&quot;:4000,&quot;gain&quot;:0,&quot;bandwidth&quot;:1,&quot;type&quot;:0,&quot;bypass&quot;:false},{&quot;id&quot;:&quot;e5b74cce-9c69-4d87-8e92-595324a9e32a&quot;,&quot;frequency&quot;:8000,&quot;gain&quot;:0,&quot;bandwidth&quot;:1,&quot;type&quot;:0,&quot;bypass&quot;:false},{&quot;id&quot;:&quot;98f2c22b-ef2a-40ad-ac64-a7d800ffe3ba&quot;,&quot;frequency&quot;:16000,&quot;gain&quot;:0,&quot;bandwidth&quot;:1,&quot;type&quot;:4,&quot;bypass&quot;:false}],&quot;presetName&quot;:&quot;Bass Boost&quot;}}</string>
+    <long name="spWidth" value="4608308318706860032" />
+    <long name="bass" value="4616527388026811187" />
+    <long name="stLowCut" value="4634626229029306368" />
+    <long name="width" value="4607182418800017408" />
+    <long name="eqPreamp" value="-4607182418800017408" />
+</map>

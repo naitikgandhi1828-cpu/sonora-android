@@ -1,0 +1,45 @@
+Python 3.14.4
+/usr/bin/python3
+apk perf/apks/b-SonoraPlus-6.0.0.14.apk com.sonora.plus
+Performing Streamed Install
+Success
+tap Allow at 894 1424
+tap Continue as Guest at 582 1329
+no Allow Close app Wait
+no Continue as Guest
+tap Allow at 860 789
+tap Allow at 765 1596
+no Allow OK, thanks Close Not now Skip
+shot perf/out/walk-SonoraPlus-6.0.0.14-01-before-update
+Performing Streamed Install
+Success
+no Allow Close app Wait
+no Continue as Guest
+fallback guest tap
+no Continue as Guest
+tap Allow at 765 1596
+no Allow Close app OK, thanks Close Allow Not now Skip
+no OK, thanks Close Not now Close app
+shot perf/out/walk-SonoraPlus-6.0.0.14-02-home
+shot perf/out/walk-SonoraPlus-6.0.0.14-03-profile
+tap Settings at 302 1735
+shot perf/out/walk-SonoraPlus-6.0.0.14-04-settings
+no Sonora
+tap Audio & Playback at 425 2195
+shot perf/out/walk-SonoraPlus-6.0.0.14-05-audio
+tap Sonora at 321 477
+shot perf/out/walk-SonoraPlus-6.0.0.14-06-sonora-eq
+shot perf/out/walk-SonoraPlus-6.0.0.14-07-sonora-eq-faders
+tap Effects at 422 317
+shot perf/out/walk-SonoraPlus-6.0.0.14-08-sonora-effects
+tap Output at 657 317
+shot perf/out/walk-SonoraPlus-6.0.0.14-09-sonora-output
+tap Equalizer at 169 317
+tap Bass Boost at 665 1000
+shot perf/out/walk-SonoraPlus-6.0.0.14-10-sonora-preset
+tap Library at 894 317
+shot perf/out/walk-SonoraPlus-6.0.0.14-11-sonora-library-1
+shot perf/out/walk-SonoraPlus-6.0.0.14-12-sonora-library-2
+shot perf/out/walk-SonoraPlus-6.0.0.14-13-sonora-library-3
+shot perf/out/walk-SonoraPlus-6.0.0.14-14-sonora-library-4
+shot perf/out/walk-SonoraPlus-6.0.0.14-15-sonora-library-5

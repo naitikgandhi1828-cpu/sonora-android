@@ -20,7 +20,7 @@ def load(p):
     i = next((i for i in range(n - 8) if on[i:i + 8].all()), None)  # 2 s of steady sound
     if i is None:
         return None
-    s = x[(i + 16) * w:(i + 16 + 72) * w]  # 18 s, starting 4 s in
+    s = x[(i + 8) * w:(i + 8 + 72) * w]  # 18 s, starting 2 s in
     return s if len(s) > fs * 8 else None
 
 

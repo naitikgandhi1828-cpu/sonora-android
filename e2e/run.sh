@@ -26,10 +26,11 @@ take() { # name pkg activity song
   if [ $2 = com.sonora.player ]; then tap "Library"; sleep 2; tap "Shuffle All"; sleep 2; fi
   for k in 1 2 3; do playing $2 && break; adb shell input keyevent 126; sleep 3; done
   playing $2 && echo "$1: playing" || { echo "$1: NOT playing"; adb shell dumpsys media_session > $O/$1.session.txt; }
-  parec --device=cap.monitor --format=s16le --rate=48000 --channels=2 > $C/$1.raw & local P=$!
-  sleep 15; pactl list short sink-inputs; adb exec-out screencap -p > $O/$1.png
-  adb shell dumpsys media.audio_flinger > $O/$1.flinger.txt
-  sleep 15; kill $P; ls -la $C/$1.raw | awk '{print $5,$9}'
+  # Android's own output mix, before the (missing) speaker: 48 kHz, 16-bit, stereo.
+  (sleep 6; adb shell cmd media_session volume --stream 3 --set 15 >/dev/null; sleep 6; adb exec-out screencap -p > $O/$1.png
+  adb shell dumpsys media.audio_flinger > $O/$1.flinger.txt) &
+  timeout 60 scrcpy --no-window --no-video --no-control --no-playback --audio-source=output --audio-codec=raw --record=$C/$1.wav --time-limit=32 2>&1 | grep -vE "^$" | tail -4
+  wait; ls -la $C/$1.wav | awk '{print $5,$9}'
   adb logcat -d | grep -iE "AudioEffect|SystemEffects|Published audio|NativeProcessingAudioSink|SonoraS|AndroidRuntime|MusicPlayer" | tail -60 > $O/$1.logcat.txt
   adb shell am force-stop $2; sleep 3; }
 for tag in sonora old new; do
@@ -47,5 +48,5 @@ for tag in sonora old new; do
   put $pkg $file $W/full.$kind.xml; take mono.$tag $pkg $act mono.wav
 done
 python3 e2e/analyze.py $C 2>&1 | tee $O/result.txt
-for f in $C/*.raw; do ffmpeg -loglevel error -y -f s16le -ar 48000 -ac 2 -i $f -b:a 96k $O/$(basename $f .raw).mp3; done
+for f in $C/*.wav; do ffmpeg -loglevel error -y -i $f -b:a 96k $O/$(basename $f .wav).mp3; done
 true

@@ -11,7 +11,9 @@ C = [31.5 * 2 ** (i / 3) for i in range(28)]
 
 
 def load(p):
-    x = np.fromfile(p, '<i2')
+    raw = open(p, 'rb').read()
+    at = raw.find(b'data')  # scrcpy leaves the sizes in a WAV header open-ended
+    x = np.frombuffer(raw[at + 8:len(raw) - (len(raw) - at) % 2], '<i2')
     x = x[:len(x) // 2 * 2].reshape(-1, 2) / 32768.0
     w = fs // 4
     n = len(x) // w
@@ -20,7 +22,7 @@ def load(p):
     i = next((i for i in range(n - 8) if on[i:i + 8].all()), None)  # 2 s of steady sound
     if i is None:
         return None
-    s = x[(i + 8) * w:(i + 8 + 72) * w]  # 18 s, starting 2 s in
+    s = x[(i + 40) * w:(i + 40 + 64) * w]  # 16 s, starting 10 s in (volume is set by then)
     return s if len(s) > fs * 8 else None
 
 
@@ -36,7 +38,7 @@ def spec(x):
 for sc in ('bassboost', 'custom', 'full', 'mono'):
     ref = None
     for app in ('sonora', 'old', 'new'):
-        for p in sorted(glob.glob(f'{d}/{sc}.{app}.raw')):
+        for p in sorted(glob.glob(f'{d}/{sc}.{app}.wav')):
             x = load(p)
             name = f'{os.path.basename(p):24s}'
             if x is None:

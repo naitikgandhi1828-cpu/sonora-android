@@ -43,23 +43,21 @@ jobs:
           unzip -q -o apk/Sonora-1.9.apk classes.dex -d e2e/work && mv e2e/work/classes.dex e2e/work/sonora19.dex
           mkdir -p e2e/work/cls && javac --release 8 -cp "$AJ" -d e2e/work/cls e2e/EqCompare.java
           "$BT/d8" --min-api 29 --output e2e/work e2e/work/cls/*.class && mv e2e/work/classes.dex e2e/work/eqcompare.dex
-      - name: Sound card to record from
+      - name: scrcpy records Android's audio output
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq pulseaudio pulseaudio-utils libpulse0 ffmpeg >/dev/null
-          pulseaudio -D --exit-idle-time=-1
-          sleep 2; pactl load-module module-null-sink sink_name=cap rate=48000 channels=2 format=s16le
-          pactl set-default-sink cap; pactl info | tail -5
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          mkdir -p "$RUNNER_TEMP/scrcpy" && gh release download -R Genymobile/scrcpy -D "$RUNNER_TEMP/scrcpy" -p 'scrcpy-linux-x86_64-*.tar.gz'
+          tar xzf "$RUNNER_TEMP"/scrcpy/*.tar.gz -C "$RUNNER_TEMP/scrcpy" --strip-components=1
+          echo "$RUNNER_TEMP/scrcpy" >> $GITHUB_PATH; "$RUNNER_TEMP/scrcpy/scrcpy" --version | head -3
       - name: Run on emulator
         uses: reactivecircus/android-emulator-runner@v2
-        env:
-          QEMU_AUDIO_DRV: pa
         with:
           api-level: 34
           arch: x86_64
           target: google_apis
           profile: pixel_6
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: bash e2e/run.sh
       - name: Publish
         if: always()

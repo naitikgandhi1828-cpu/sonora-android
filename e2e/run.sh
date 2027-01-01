@@ -32,6 +32,7 @@ take() { # name pkg activity song
   timeout 60 scrcpy --no-window --no-video --no-control --no-playback --audio-source=output --audio-codec=raw --record=$C/$1.wav --time-limit=32 2>&1 | grep -vE "^$" | tail -4
   wait; ls -la $C/$1.wav | awk '{print $5,$9}'
   adb logcat -d | grep -iE "AudioEffect|SystemEffects|Published audio|NativeProcessingAudioSink|SonoraS|AndroidRuntime|MusicPlayer" | tail -60 > $O/$1.logcat.txt
+  [ $2 = com.sonora.player ] && adb shell cat /data/data/$2/shared_prefs/sonora.settings.xml > $O/$1.prefs.xml
   adb shell am force-stop $2; sleep 3; }
 for tag in sonora old new; do
   apk=$W/apks/$tag.apk; [ -f $apk ] || { echo "no $apk"; continue; }

@@ -72,6 +72,11 @@ def scene(name, curve, effects):
              'revOn': effects, 'toneOn': effects, 'bass': 4.3, 'treble': 2.7, 'spOn': effects}
         if app == 'plus':
             d['wave.on'] = True
+        else:
+            # Sonora 1.9 can't read "eqBands" at start (its JSON reader is created after the
+            # settings that need it), so its bands only come back from "Separate EQ per device".
+            d['eqRouteSnapshots'] = json.dumps({'Speaker|Phone Speaker': dict(
+                enabled=True, preampDB=pre, bands=json.loads(bands(gains, True)), presetName='Custom')})
         xml(f'{out}/{name}.{app}.xml', d)
 
 

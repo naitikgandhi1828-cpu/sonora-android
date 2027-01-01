@@ -1,0 +1,27 @@
+preset Flat                                          Sonora -15.01 dBFS | difference rms  -300.0 dBFS, peak  -300.0 dBFS (0.00 LSB) | block size  -300.0 dBFS
+preset Acoustic                                      Sonora -16.96 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset Bass Boost                                    Sonora -20.05 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset Bass Cut                                      Sonora -16.36 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset Classical                                     Sonora -18.11 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset Dance                                         Sonora -17.66 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset Deep                                          Sonora -17.56 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset Electronic                                    Sonora -18.53 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset Hip-Hop                                       Sonora -19.37 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset Jazz                                          Sonora -18.03 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset Latin                                         Sonora -19.92 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset Loudness                                      Sonora -20.29 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset Lounge                                        Sonora -17.68 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset Piano                                         Sonora -17.50 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset Pop                                           Sonora -17.22 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset R&B                                           Sonora -20.48 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset Rock                                          Sonora -18.13 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset Small Speakers                                Sonora -19.65 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset Spoken Word                                   Sonora -17.71 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset Treble Boost                                  Sonora -19.33 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset Treble Cut                                    Sonora -16.63 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset Vocal Boost                                   Sonora -17.34 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+preset V-Shape                                       Sonora -20.44 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+custom curve                                         Sonora -18.93 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+custom curve, mono song                              Sonora -18.83 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+custom + tone + Studio reverb + spatial + limiter    Sonora -18.24 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS
+same, mono song                                      Sonora -17.54 dBFS | difference rms  -101.1 dBFS, peak   -96.3 dBFS (0.50 LSB) | block size  -300.0 dBFS

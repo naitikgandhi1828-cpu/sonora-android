@@ -1,0 +1,38 @@
+01-01 10:53:59.074  9589  9589 I MusicPlayer: BIT-PERFECT REQUEST enabled=false nativeApplied=true (primary=true secondary=true)
+01-01 10:53:59.075  9589  9589 I MusicPlayer: BIT-PERFECT OUTPUT REQUEST srcRate=null dac=null routed=false exclusive=false wanted=false bitPerfect=false isSpatial=false rateFallback=none
+01-01 10:53:59.076  9589  9589 I MusicPlayer: BIT-PERFECT OUTPUT REQUEST srcRate=null dac=null routed=false exclusive=false wanted=false bitPerfect=false isSpatial=false rateFallback=none
+01-01 10:53:59.076  9589  9589 I MusicPlayer: BIT-PERFECT OUTPUT REQUEST srcRate=null dac=null routed=false exclusive=false wanted=false bitPerfect=false isSpatial=false rateFallback=none
+01-01 10:53:59.076  9589  9589 I MusicPlayer: BIT-PERFECT OUTPUT REQUEST srcRate=null dac=null routed=false exclusive=false wanted=false bitPerfect=false isSpatial=false rateFallback=none
+01-01 10:53:59.076  9589  9589 I MusicPlayer: BIT-PERFECT OUTPUT REQUEST srcRate=null dac=null routed=false exclusive=false wanted=false bitPerfect=false isSpatial=false rateFallback=none
+01-01 10:53:59.077  9589  9589 I MusicPlayer: BIT-PERFECT OUTPUT REQUEST srcRate=null dac=null routed=false exclusive=false wanted=false bitPerfect=false isSpatial=false rateFallback=none
+01-01 10:53:59.210  9589  9589 I MusicPlayer: BIT-PERFECT OUTPUT REQUEST srcRate=null dac=null routed=false exclusive=false wanted=false bitPerfect=false isSpatial=false rateFallback=none
+01-01 10:53:59.275  9589  9589 I MusicPlayer: BIT-PERFECT OUTPUT REQUEST srcRate=null dac=null routed=false exclusive=false wanted=false bitPerfect=false isSpatial=false rateFallback=none
+01-01 10:53:59.275  9589  9589 I MusicPlayer: BIT-PERFECT REQUEST enabled=false nativeApplied=true (primary=true secondary=true)
+01-01 10:53:59.276  9589  9589 I MusicPlayer: Playback state changed: BUFFERING, isPlaying=false, currentPos=0ms / -9223372036854775807ms, bufferedPos=0ms, track='stereo', audioTracks=none
+01-01 10:53:59.276  9589  9589 W MusicPlayer: Track BUFFERING / STALLED: 'stereo' at 0ms (buffered=0ms)
+01-01 10:54:00.299  9589  9589 I MusicPlayer: BIT-PERFECT OUTPUT REQUEST srcRate=44100 dac=null routed=false exclusive=false wanted=false bitPerfect=false isSpatial=false rateFallback=none
+01-01 10:54:00.299  9589  9589 I MusicPlayer: BIT-PERFECT REQUEST enabled=false nativeApplied=true (primary=true secondary=true)
+01-01 10:54:00.302  9589  9589 I MusicPlayer: BIT-PERFECT OUTPUT REQUEST srcRate=44100 dac=null routed=false exclusive=false wanted=false bitPerfect=false isSpatial=false rateFallback=none
+01-01 10:54:00.303  9589  9589 I MusicPlayer: BIT-PERFECT REQUEST enabled=false nativeApplied=true (primary=true secondary=true)
+01-01 10:54:00.397  9589  9589 I MusicPlayer: AudioInputFormatChanged: mime=audio/raw, rate=44100Hz, bitrate=1411200, detectedCodec=null -> qualityPill=[codec=16/44.1kHz, depth=16, bitrate=1411kbps, rate=44.1kHz]
+01-01 10:54:00.397  9589  9589 I MusicPlayer: BIT-PERFECT REQUEST enabled=false nativeApplied=true (primary=true secondary=true)
+01-01 10:54:00.399  9589  9589 I MusicPlayer: Playback state changed: READY, isPlaying=true, currentPos=22ms / 60000ms, bufferedPos=53100ms, track='stereo', audioTracks=audio/raw/?:selected=true:supported=true
+01-01 10:54:01.125  9589  9589 I MusicPlayer: BIT-PERFECT OUTPUT REQUEST srcRate=44100 dac=null routed=false exclusive=false wanted=false bitPerfect=false isSpatial=false rateFallback=none
+01-01 10:54:05.394  9589  9595 I com.sonora.plus: Compiler allocated 5295KB to compile java.lang.Object com.lastwave.app.playback.MusicPlayer$10.invokeSuspend(java.lang.Object)
+01-01 10:54:10.537  9797  9797 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 10:54:10.542  9797  9797 I AndroidRuntime: Using default boot image
+01-01 10:54:10.543  9797  9797 I AndroidRuntime: Leaving lock profiling enabled
+01-01 10:54:10.810  9797  9797 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 10:54:12.063  9797  9797 D AndroidRuntime: Shutting down VM
+01-01 10:54:13.085  9823  9823 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 10:54:13.088  9823  9823 I AndroidRuntime: Using default boot image
+01-01 10:54:13.088  9823  9823 I AndroidRuntime: Leaving lock profiling enabled
+01-01 10:54:13.198  9823  9823 D AndroidRuntime: Calling main entry com.genymobile.scrcpy.Server
+01-01 10:54:13.290  9836  9836 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:54:13.299  9836  9836 I AndroidRuntime: Using default boot image
+01-01 10:54:13.299  9836  9836 I AndroidRuntime: Leaving lock profiling enabled
+01-01 10:54:13.383  9589  9589 I MusicPlayer: BIT-PERFECT OUTPUT REQUEST srcRate=44100 dac=null routed=false exclusive=false wanted=false bitPerfect=false isSpatial=false rateFallback=none
+01-01 10:54:13.383  9589  9589 I MusicPlayer: BIT-PERFECT OUTPUT REQUEST srcRate=44100 dac=null routed=false exclusive=false wanted=false bitPerfect=false isSpatial=false rateFallback=none
+01-01 10:54:13.413  9836  9836 D AndroidRuntime: Calling main entry com.genymobile.scrcpy.CleanUp
+01-01 10:54:15.384  9589  9589 I MusicPlayer: BIT-PERFECT OUTPUT REQUEST srcRate=44100 dac=null routed=false exclusive=false wanted=false bitPerfect=false isSpatial=false rateFallback=none
+01-01 10:54:46.281  9836  9836 I AndroidRuntime: VM exiting with result code 0.

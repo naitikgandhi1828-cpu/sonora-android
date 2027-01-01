@@ -1,0 +1,830 @@
+Libraries NOT loaded:
+Libraries loaded:
+ Library haptic_generator
+  path: /vendor/lib64/soundfx/libhapticgenerator.so
+  Haptic Generator / The Android Open Source Project
+    UUID: 97c4acd1-8b82-4f2f-832e-c2fe5d7a9931
+    TYPE: 1411e6d6-aecd-4021-a1cf-a6aceb0d71e5
+    apiVersion: 00020000
+    flags: 00000008
+ Library dynamics_processing
+  path: /vendor/lib64/soundfx/libdynproc.so
+  Dynamics Processing / The Android Open Source Project
+    UUID: e0e6539b-1781-7261-676f-6d7573696340
+    TYPE: 7261676f-6d75-7369-6364-28e2fd3ac39e
+    apiVersion: 00020000
+    flags: 00000050
+ Library loudness_enhancer
+  path: /vendor/lib64/soundfx/libldnhncr.so
+  Loudness Enhancer / The Android Open Source Project
+    UUID: fa415329-2034-4bea-b5dc-5b381c8d1e2c
+    TYPE: fe3199be-aed0-413f-87bb-11260eb63cf1
+    apiVersion: 00020000
+    flags: 00000008
+ Library downmix
+  path: /vendor/lib64/soundfx/libdownmix.so
+  Multichannel Downmix To Stereo / The Android Open Source Project
+    UUID: 93f04452-e4fe-41cc-91f9-e475b6d1d69f
+    TYPE: 381e49cc-a858-4aa2-87f6-e8388e7601b2
+    apiVersion: 00020000
+    flags: 00000008
+ Library visualizer
+  path: /vendor/lib64/soundfx/libvisualizer.so
+  Visualizer / The Android Open Source Project
+    UUID: d069d9e0-8329-11df-9168-0002a5d5c51b
+    TYPE: e46b26a0-dddd-11db-8afd-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000008
+ Library reverb
+  path: /vendor/lib64/soundfx/libreverbwrapper.so
+  Insert Preset Reverb / NXP Software Ltd.
+    UUID: 172cdf00-a3bc-11df-a72f-0002a5d5c51b
+    TYPE: 47382d60-ddd8-11db-bf3a-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000048
+  Auxiliary Preset Reverb / NXP Software Ltd.
+    UUID: f29a1400-a3bb-11df-8ddc-0002a5d5c51b
+    TYPE: 47382d60-ddd8-11db-bf3a-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000001
+  Insert Environmental Reverb / NXP Software Ltd.
+    UUID: c7a511a0-a3bb-11df-860e-0002a5d5c51b
+    TYPE: c2e5d5f0-94bd-4763-9cac-4e234d06839e
+    apiVersion: 00020000
+    flags: 00000048
+  Auxiliary Environmental Reverb / NXP Software Ltd.
+    UUID: 4a387fc0-8ab3-11df-8bad-0002a5d5c51b
+    TYPE: c2e5d5f0-94bd-4763-9cac-4e234d06839e
+    apiVersion: 00020000
+    flags: 00000001
+ Library bundle
+  path: /vendor/lib64/soundfx/libbundlewrapper.so
+  Volume / NXP Software Ltd.
+    UUID: 119341a0-8469-11df-81f9-0002a5d5c51b
+    TYPE: 09e8ede0-ddde-11db-b4f6-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000050
+  Equalizer / NXP Software Ltd.
+    UUID: ce772f20-847d-11df-bb17-0002a5d5c51b
+    TYPE: 0bed4300-ddd6-11db-8f34-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000048
+  Virtualizer / NXP Software Ltd.
+    UUID: 1d4033c0-8557-11df-9f2d-0002a5d5c51b
+    TYPE: 37cc2c00-dddd-11db-8577-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000250
+  Dynamic Bass Boost / NXP Software Ltd.
+    UUID: 8631f300-72e2-11df-b57e-0002a5d5c51b
+    TYPE: 0634f220-ddd4-11db-a0fc-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000248
+XML effect configuration loaded successfully.
+Client Allocators:
+Client: 521
+Primary: 
+Dedicated Pool Allocator Dump:
+  HeapID    Size  Offset   Order   Name
+      11    4096       0       0   Track ID: 55
+Secondary: 
+Primary: 
+Large Shared Allocator Dump:
+  HeapID    Size  Offset   Order   Name
+Secondary: 
+Small Shared Allocator Dump:
+  HeapID    Size  Offset   Order   Name
+Client: 6312
+Primary: 
+Dedicated Pool Allocator Dump:
+  HeapID    Size  Offset   Order   Name
+      16   69632       0       2   Track ID: 67
+Secondary: 
+Primary: 
+Large Shared Allocator Dump:
+  HeapID    Size  Offset   Order   Name
+Secondary: 
+Small Shared Allocator Dump:
+  HeapID    Size  Offset   Order   Name
+Client: 6547
+Primary: 
+Dedicated Pool Allocator Dump:
+  HeapID    Size  Offset   Order   Name
+      12   69632       0       0   Track ID: 64
+Secondary: 
+Primary: 
+Large Shared Allocator Dump:
+  HeapID    Size  Offset   Order   Name
+Secondary: 
+Small Shared Allocator Dump:
+  HeapID    Size  Offset   Order   Name
+Notification Clients:
+   pid    uid  name
+   399   1041  audioserver
+   521   1000  android.uid.system
+  1764  10154  com.google.android.apps.youtube.music
+  1785  10132  com.google.android.googlequicksearchbox
+  1787  10139  com.google.android.youtube
+  3041  10128  com.google.android.dialer
+  6312  10192  com.sonora.player
+  6547   2000  android.uid.shell
+Global session refs:
+  session  cnt     pid    uid  name
+       81    1     521   1000  android.uid.system
+      105    1    3041  10128  com.google.android.dialer
+      153    1    6312  10192  com.sonora.player
+      161    1    6547   2000  android.uid.shell
+Hardware status: 0
+Standby Time mSec: 3000
+Vibrator infos(size=1):
+  - AudioVibratorInfo{id: 1, resonantFrequency: 150.000000, qFactor: 11.000000, maxAmplitude: nan}
+Bluetooth latency modes are enabled
+
+Output thread 0x7cee67b9f930, name AudioOut_D, tid 499, type 0 (MIXER):
+  I/O handle: 13
+  Standby: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 1088
+  HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  HAL buffer size: 4352 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  Processing frame size: 4 bytes
+  Pending config events: none
+  Output devices: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=1287 disc=7 cold=0 nRdy=0 err=1 rate=1 jitterMs(ave=0.0899808 std=2.45407 min=-0.0211543 max=104.827) localSR(48000, 6.34296e-11) correctedJitterMs(ave=0.093621 std=0.967475 min=-1.053 max=24.6184)
+  Timestamp corrected: no
+  Last write occurred (msecs): 8856
+  Process time ms stats: ave=1.23378 min=1.23378 max=1.23378
+  Hal write jitter ms stats: ave=-0.0253367 min=-0.0253367 max=-0.0253367
+  Threadloop write latency stats: ave=77.7281 std=4.36554 min=55.0097 max=89.304
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Normal frame count: 1088
+  Total writes: 766
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Sink buffer : 0x7ced6f8d7440
+  Mixer buffer: 0x7cebbf8da020
+  Effect buffer: 0x7cebbf8dfb40
+  Fast track availMask=0xfe
+  Standby delay ns=3000000000
+  AudioStreamOut: 0x7cec2f8dff90 flags 0x2 (AUDIO_OUTPUT_FLAG_PRIMARY)
+  Frames written: 833408
+  Suspended frames: 0
+  Hal stream dump:
+      Signal power history:
+       01-01 10:43:12.745: [  -50.3  -84.8 -111.6 ] sum(-13.5)
+       01-01 10:44:47.177: [  -32.2  -27.6  -27.4  -28.2  -27.4  -26.1  -27.0  -27.3  -27.4  -27.3
+       01-01 10:44:47.698:    -26.6  -28.2  -26.7  -28.9  -27.6  -26.8  -29.5  -28.8  -28.2  -27.8
+       01-01 10:44:48.201:    -27.9  -26.3  -27.7  -28.4  -27.0  -28.3  -27.8  -27.5  -27.2  -29.3
+       01-01 10:44:48.695:    -26.9  -27.0  -27.3  -25.9  -27.6  -29.2  -28.7  -26.7  -27.3  -28.1
+       01-01 10:44:49.204:    -26.9  -26.7  -25.4  -29.5  -29.3  -28.3  -26.5  -26.9  -28.0  -27.4
+       01-01 10:44:49.693:    -32.1 ] sum(26.3)
+       01-01 10:45:22.724: [  -29.2  -27.8  -28.0  -28.7  -33.2 ] sum(14.8)
+       01-01 10:45:47.163: [  -29.2  -26.1  -27.1  -25.2  -25.1  -25.6  -26.2  -26.2  -26.0  -25.5
+       01-01 10:45:47.665:    -27.0  -25.5  -27.3  -25.8  -26.4  -28.0  -26.9  -27.0  -26.7  -26.5
+       01-01 10:45:48.165:    -25.1  -26.4  -27.3  -26.0  -26.7  -26.1  -26.2  -25.9  -27.3  -25.2
+       01-01 10:45:48.660:    -26.0  -26.0  -25.0  -27.0  -27.3  -27.0  -25.8  -25.9  -26.8  -26.0
+       01-01 10:45:49.158:    -25.6  -24.2  -28.0  -27.7  -26.8  -25.1  -26.2  -29.4 ] sum(27.3)
+
+    -15.5 -|   |                                                   |     |
+    -24.2 -|   | ************ **  *********** *****  ******  ***** | **  | **********************************************
+    -33.0 -|   |*            *  **           *     **      **     *|*  **|*                                              *
+    -41.7 -|   |                                                   |     |
+    -50.4 -|*  |                                                   |     |
+    -59.2 -|   |                                                   |     |
+    -67.9 -|   |                                                   |     |
+    -76.6 -|   |                                                   |     |
+    -85.4 -| * |                                                   |     |
+    -94.1 -|   |                                                   |     |
+   -102.8 -|   |                                                   |     |
+   -111.6 -|  *|                                                   |     |
+   -120.3 -|   |                                                   |     |
+   -129.0 -|   |                                                   |     |
+           |______________________________________________________________________________________________________________
+
+
+  Thread throttle time (msecs): 182
+  AudioMixer tracks: 55 
+  Master mono: off
+  Master balance: 0.000000 (balance 0 channelCount 2 volumes: 1 1)
+  No FastMixer
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { }
+  Stream volumes in dB: 0:-inf, 1:-inf, 2:-inf, 3:-inf, 4:-inf, 5:-inf, 6:-inf, 7:-inf, 8:-inf, 9:0, 10:-inf, 11:-inf, 12:0, 13:0, 14:0
+  Normal mixer raw underrun counters: partial=0 empty=0
+  2 Tracks of which 0 are active
+    Type     Id Active Client Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect   Latency
+             66     no    399       0       0 I  0x000 00000005 00000003  48000 13   0  0  -inf     0     0     0  00000000   3264       0 I         0        0      false       new
+       S     55     no    521      81      15 S  0x605 00000001 00000003  48000  1   d  4   -17    -6    -6     0  000011A0   4512       0 f         0        0      false   77.35 k
+  0 Effect Chains
+  Local log:
+   01-01 10:42:47.395 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+   01-01 10:43:12.740 AT::add       (0x7ced9f8d46e0)    S     55     no    521      81      15 A  0x000 00000001 00000003  48000  1   d  4  -inf    -6    -6     0  00000000   4512    4512 F         0        0      false       new
+   01-01 10:43:12.909 AT::remove    (0x7ced9f8d46e0)    S     55     no    521      81      15 S  0x601 00000001 00000003  48000  1   d  4   -17    -6    -6     0  000011A0   4512       0 f         0        0      false   77.35 k
+   01-01 10:44:47.072 AT::add       (0x7ced9f8d0cf0)          56     no   5446     137      16 A  0x000 00000001 00000003  44100  3   1  2  -inf  -inf  -inf     0  00000000  16048   16048 f         0        0      false       new
+   01-01 10:44:49.807 AT::remove    (0x7ced9f8d0cf0)          56     no   5446     137      16 T  0x404 00000001 00000003  44100  3   1  2     0     0     0     0  0001CCC0  16048   16048 f         0        0      false  438.84 k
+   01-01 10:44:49.807 removeTrack_l (0x7ced9f8d0cf0)          56     no   5446     137      16 T  0x404 00000001 00000003  44100  3   1  2     0     0     0     0  0001CCC0  16048   16048 f         0        0      false  438.84 k
+   01-01 10:45:22.636 removeTrack_l (0x7ced9f8d26b0)          59     no    399       0       0 T  0x000 00000005 00000003  48000 13   0  0  -inf     0     0     0  00000000   3264       0 I         0        0      false       new
+   01-01 10:45:22.710 AT::add       (0x7ced9f8d26b0)          61     no   5446     137      25 A  0x000 00000001 00000003  44100  3   1  2  -inf     0     0     0  00000000  16048       0 f         0        0      false       new
+   01-01 10:45:22.997 AT::remove    (0x7ced9f8d26b0)          61     no   5446     137      25 T  0x400 00000001 00000003  44100  3   1  2     0     0     0     0  00002324  16048   15048 f         0        0      false  420.50 k
+   01-01 10:45:23.018 removeTrack_l (0x7ced9f8d26b0)          61     no   5446     137      25 T  0x400 00000001 00000003  44100  3   1  2     0     0     0     0  00002324  16048   15048 f         0        0      false  420.50 k
+   01-01 10:45:46.977 removeTrack_l (0x7ced9f8d26b0)          62     no   6312     153      26 T  0x200 00000001 00000003  44100  3   1  2  -inf     0     0     0  00000000  16048       0 f         0    16048      false       new
+   01-01 10:45:47.003 AT::add       (0x7ced9f8d0010)          63     no   6312     153      27 A  0x000 00000001 00000003  44100  3   1  2  -inf  -inf  -inf     0  00000000  16048   16048 f         0        0      false       new
+   01-01 10:45:49.656 AT::remove    (0x7ced9f8d0010)          63     no   6312     153      27 T  0x404 00000001 00000003  44100  3   1  2  -inf     0     0     0  0001C10A  16048   15048 f         0        0      false  420.36 k
+   01-01 10:45:49.657 removeTrack_l (0x7ced9f8d0010)          63     no   6312     153      27 T  0x404 00000001 00000003  44100  3   1  2  -inf     0     0     0  0001C10A  16048   15048 f         0        0      false  420.36 k
+
+Output thread 0x7cee67ac7930, name AudioOut_15, tid 502, type 0 (MIXER):
+  I/O handle: 21
+  Standby: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 1088
+  HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  HAL buffer size: 4352 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  Processing frame size: 4 bytes
+  Pending config events: none
+  Output devices: 0x10000 (AUDIO_DEVICE_OUT_TELEPHONY_TX)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=1 jitterMs(unavail) localSR(-nan, -nan) correctedJitterMs(unavail)
+  Timestamp corrected: no
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Normal frame count: 1088
+  Total writes: 0
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Sink buffer : 0x7ced6f8d6220
+  Mixer buffer: 0x7cebbf8e28c0
+  Effect buffer: 0x7cebbf8dcda0
+  Fast track availMask=0xfe
+  Standby delay ns=3000000000
+  AudioStreamOut: 0x7cec2f8e0770 flags 0 (AUDIO_OUTPUT_FLAG_NONE)
+  Frames written: 0
+  Suspended frames: 0
+  Hal stream dump:
+      Signal power history: (none)
+  Thread throttle time (msecs): 0
+  AudioMixer tracks: 
+  Master mono: off
+  Master balance: 0.000000 (balance 0 channelCount 2 volumes: 1 1)
+  No FastMixer
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { }
+  Stream volumes in dB: 0:-inf, 1:-inf, 2:-inf, 3:-inf, 4:-inf, 5:-inf, 6:-inf, 7:-inf, 8:-inf, 9:0, 10:-inf, 11:-inf, 12:0, 13:0, 14:0
+  Normal mixer raw underrun counters: partial=0 empty=0
+  0 Tracks
+  0 Effect Chains
+  Local log:
+   01-01 10:42:47.403 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x10000 (AUDIO_DEVICE_OUT_TELEPHONY_TX)
+
+Output thread 0x7cee66e02930, name AudioOut_2D, tid 6567, type 0 (MIXER):
+  I/O handle: 45
+  Standby: no
+  Sample rate: 48000 Hz
+  HAL frame count: 1024
+  HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  HAL buffer size: 4096 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  Processing frame size: 4 bytes
+  Pending config events: none
+  Output devices: 0x8000 (AUDIO_DEVICE_OUT_REMOTE_SUBMIX)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=557 disc=1 cold=0 nRdy=0 err=0 rate=1.0008 jitterMs(ave=-0.0112504 std=3.98508 min=-29.8708 max=27.219) localSR(47976, 2.0567e-06) correctedJitterMs(ave=-0.0102542 std=0.723768 min=-10.6982 max=10.6381)
+  Timestamp corrected: no
+  Last write occurred (msecs): 41
+  Process time ms stats: ave=0.335462 std=0.975589 min=0.099936 max=15.1154
+  Hal write jitter ms stats: ave=-0.0679842 std=2.8404 min=-21.1273 max=17.8885
+  Threadloop write latency stats: ave=63.7998 std=3.73264 min=10.5213 max=90.8058
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Normal frame count: 1024
+  Total writes: 556
+  Delayed writes: 0
+  Blocked in write: yes
+  Suspend count: 0
+  Sink buffer : 0x7ced6f8dbc80
+  Mixer buffer: 0x7ced5f8e0440
+  Effect buffer: 0x7ced5f8e2640
+  Fast track availMask=0xfe
+  Standby delay ns=3000000000
+  AudioStreamOut: 0x7cec2f8e1670 flags 0 (AUDIO_OUTPUT_FLAG_NONE)
+  Frames written: 569344
+  Suspended frames: 0
+  Hal stream dump:
+      Signal power history:
+       01-01 10:45:49.550: [  -26.6  -25.2  -26.9  -27.3  -26.0  -25.5  -27.0  -27.6  -26.9  -27.1
+       01-01 10:45:49.993:    -26.4  -25.9  -25.5  -26.0  -25.6  -27.0  -26.9  -25.1  -26.3  -25.8
+       01-01 10:45:50.484:    -27.0  -26.2  -26.5  -27.0  -26.9  -26.8  -28.0  -26.1  -26.7  -25.7
+       01-01 10:45:50.992:    -27.4  -26.4  -27.6  -26.4  -26.7  -26.9  -27.1  -27.5  -26.6  -26.3
+       01-01 10:45:51.484:    -26.8  -26.7  -25.8  -25.5  -27.3  -26.2  -27.2  -26.1  -24.6  -25.7
+       01-01 10:45:51.992:    -26.5  -27.0  -25.5  -27.8  -27.2  -26.7  -26.6  -25.4  -25.7  -25.8
+       01-01 10:45:52.481:    -25.3  -25.4  -26.2  -25.7  -27.6  -26.9  -27.1  -25.6  -28.2  -27.5
+       01-01 10:45:52.993:    -26.7  -26.0  -27.3  -27.6  -27.3  -26.4  -27.0  -27.7  -27.2  -27.7
+       01-01 10:45:53.484:    -26.7  -26.6  -27.2  -25.8  -25.6  -25.3  -26.2  -23.2  -24.0  -27.2
+       01-01 10:45:53.974:    -25.3  -26.9  -28.0  -26.3  -26.7  -26.2  -25.3  -26.9  -26.8  -26.7
+       01-01 10:45:54.486:    -27.5  -27.5  -26.5  -26.7  -27.5  -25.5  -26.9  -24.2  -26.3  -26.8
+       01-01 10:45:54.978:    -25.4  -27.0  -26.4  -24.3  -25.5  -27.0  -25.8  -26.1  -27.0  -26.7
+       01-01 10:45:55.489:    -25.5  -26.5  -27.3  -24.4  -26.3  -26.5  -27.1  -26.7  -27.1  -27.1
+       01-01 10:45:55.980:    -26.4  -24.9  -24.9  -26.7  -25.5  -27.2  -27.0  -26.4  -26.1  -26.0
+       01-01 10:45:56.492:    -25.2  -26.5  -25.9  -25.9  -26.2  -27.1  -26.4  -26.4  -26.6  -26.4
+       01-01 10:45:56.983:    -25.0  -25.6  -26.8  -27.3  -26.6  -25.5  -26.9  -26.0  -27.6  -26.8
+       01-01 10:45:57.495:    -27.4  -26.8  -26.9  -24.6  -26.3  -27.6  -25.3  -26.3  -27.2  -27.2
+       01-01 10:45:57.986:    -27.3  -25.9  -26.8  -26.2  -26.9  -27.7  -26.5  -27.2  -26.4  -27.3
+       01-01 10:45:58.477:    -27.6  -26.5  -25.6  -27.0  -26.2  -25.7  -26.9  -26.0  -26.7  -26.5
+       01-01 10:45:58.989:    -25.7  -26.9  -28.2  -26.9  -26.5  -27.1  -27.1  -25.5  -27.1  -26.4
+       01-01 10:45:59.480:    -25.8  -26.3  -26.3  -26.1  -26.9  -26.8  -26.1  -26.3  -27.2  -24.7
+       01-01 10:45:59.994:    -27.3  -26.2  -26.9  -26.5  -27.8  -25.9  -25.9  -27.6  -25.4  -26.4
+       01-01 10:46:00.486:    -27.7  -26.8  -27.2  -27.4  -26.3  -27.6  -26.7  -27.8  -26.8  -27.1
+       01-01 10:46:00.997:    -26.0  -27.1  -26.8  -27.4  -26.1  -27.1  -27.8
+
+    -19.7 -|
+    -20.7 -|
+    -21.7 -|
+    -22.7 -|
+    -23.7 -|                                                  **
+    -24.7 -|           *                                                          *     *         *       **                 *            *                                             *
+    -25.7 -|     **   * *  *    ***** *   *   *           ***    *     *        *    *   * **  *             *   *** **       *   * *        *    *          *  * *  *      *  *  *  *        ** *           *   *
+    -26.7 -| ****   **   **   **     *  **   *    ** * ***   *  * * *** ***  **  * ** **  *  ** *  *******  * ***   *  ******  * * *  * ** *  **   *** ***  * ** * ** * **** ** ** ** *   ***     * *  * * ** **  *
+    -27.7 -|*      *        **         *   **  ***  * *            *       **  *                 *                              *    * *    *   **    *   **           *               * *   *  *  * ** * *     *
+    -28.7 -|
+    -29.7 -|
+    -30.7 -|
+    -31.7 -|
+    -32.7 -|
+           |________________________________________________________________________________________________________________________________________________________________________________________________________
+
+
+  Thread throttle time (msecs): 43
+  AudioMixer tracks: 67 
+  Master mono: off
+  Master balance: 0.000000 (balance 0 channelCount 2 volumes: 1 1)
+  No FastMixer
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { }
+  Stream volumes in dB: 0:-12, 1:-11, 2:-8.7, 3:0, 4:-4.8, 5:-8.7, 6:-inf, 7:-11, 8:-11, 9:0, 10:0, 11:0, 12:0, 13:0, 14:0
+  Normal mixer raw underrun counters: partial=0 empty=0
+  2 Tracks of which 1 are active
+    Type     Id Active Client Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect   Latency
+             65     no    399       0       0 I  0x000 00000005 00000003  48000 13   0  0  -inf     0     0     0  00000000   3072       0 I         0        0      false       new
+             67    yes   6312     153      35 A  0x000 00000001 00000003  44100  3   1  2     0     0     0     0  0007FEF9  16048   16048 A         0        0      false  427.81 t
+  0 Effect Chains
+  Local log:
+   01-01 10:45:49.517 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x8000 (AUDIO_DEVICE_OUT_REMOTE_SUBMIX)
+   01-01 10:45:49.526 AT::add       (0x7ced9f8d2d20)          67     no   6312     153      35 A  0x000 00000001 00000003  44100  3   1  2  -inf     0     0     0  00000000  16048       0 f         0        0      false       new
+
+Output thread 0x7cee6602e8e0, name AudioOut_35, tid 6568, type 2 (DUPLICATING):
+  I/O handle: 53
+  Standby: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 1024
+  HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  HAL buffer size: 8192 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x5 (AUDIO_FORMAT_PCM_FLOAT)
+  Processing frame size: 8 bytes
+  Pending config events: none
+  Output devices:  (Empty device types)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=1 jitterMs(unavail) localSR(-nan, -nan) correctedJitterMs(unavail)
+  Timestamp corrected: no
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Normal frame count: 1024
+  Total writes: 0
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Sink buffer : 0x7ced5f8e8c80
+  Mixer buffer: 0x7ced5f8de220
+  Effect buffer: 0x7ced5f8dc020
+  Fast track availMask=0xfe
+  Standby delay ns=3000000000
+  AudioStreamOut: 0x7cec2f8e1670 flags 0 (AUDIO_OUTPUT_FLAG_NONE)
+  Frames written: 0
+  Suspended frames: 0
+  Hal stream dump:
+      Signal power history:
+       01-01 10:45:49.550: [  -26.6  -25.2  -26.9  -27.3  -26.0  -25.5  -27.0  -27.6  -26.9  -27.1
+       01-01 10:45:49.993:    -26.4  -25.9  -25.5  -26.0  -25.6  -27.0  -26.9  -25.1  -26.3  -25.8
+       01-01 10:45:50.484:    -27.0  -26.2  -26.5  -27.0  -26.9  -26.8  -28.0  -26.1  -26.7  -25.7
+       01-01 10:45:50.992:    -27.4  -26.4  -27.6  -26.4  -26.7  -26.9  -27.1  -27.5  -26.6  -26.3
+       01-01 10:45:51.484:    -26.8  -26.7  -25.8  -25.5  -27.3  -26.2  -27.2  -26.1  -24.6  -25.7
+       01-01 10:45:51.992:    -26.5  -27.0  -25.5  -27.8  -27.2  -26.7  -26.6  -25.4  -25.7  -25.8
+       01-01 10:45:52.481:    -25.3  -25.4  -26.2  -25.7  -27.6  -26.9  -27.1  -25.6  -28.2  -27.5
+       01-01 10:45:52.993:    -26.7  -26.0  -27.3  -27.6  -27.3  -26.4  -27.0  -27.7  -27.2  -27.7
+       01-01 10:45:53.484:    -26.7  -26.6  -27.2  -25.8  -25.6  -25.3  -26.2  -23.2  -24.0  -27.2
+       01-01 10:45:53.974:    -25.3  -26.9  -28.0  -26.3  -26.7  -26.2  -25.3  -26.9  -26.8  -26.7
+       01-01 10:45:54.486:    -27.5  -27.5  -26.5  -26.7  -27.5  -25.5  -26.9  -24.2  -26.3  -26.8
+       01-01 10:45:54.978:    -25.4  -27.0  -26.4  -24.3  -25.5  -27.0  -25.8  -26.1  -27.0  -26.7
+       01-01 10:45:55.489:    -25.5  -26.5  -27.3  -24.4  -26.3  -26.5  -27.1  -26.7  -27.1  -27.1
+       01-01 10:45:55.980:    -26.4  -24.9  -24.9  -26.7  -25.5  -27.2  -27.0  -26.4  -26.1  -26.0
+       01-01 10:45:56.492:    -25.2  -26.5  -25.9  -25.9  -26.2  -27.1  -26.4  -26.4  -26.6  -26.4
+       01-01 10:45:56.983:    -25.0  -25.6  -26.8  -27.3  -26.6  -25.5  -26.9  -26.0  -27.6  -26.8
+       01-01 10:45:57.495:    -27.4  -26.8  -26.9  -24.6  -26.3  -27.6  -25.3  -26.3  -27.2  -27.2
+       01-01 10:45:57.986:    -27.3  -25.9  -26.8  -26.2  -26.9  -27.7  -26.5  -27.2  -26.4  -27.3
+       01-01 10:45:58.477:    -27.6  -26.5  -25.6  -27.0  -26.2  -25.7  -26.9  -26.0  -26.7  -26.5
+       01-01 10:45:58.989:    -25.7  -26.9  -28.2  -26.9  -26.5  -27.1  -27.1  -25.5  -27.1  -26.4
+       01-01 10:45:59.480:    -25.8  -26.3  -26.3  -26.1  -26.9  -26.8  -26.1  -26.3  -27.2  -24.7
+       01-01 10:45:59.994:    -27.3  -26.2  -26.9  -26.5  -27.8  -25.9  -25.9  -27.6  -25.4  -26.4
+       01-01 10:46:00.486:    -27.7  -26.8  -27.2  -27.4  -26.3  -27.6  -26.7  -27.8  -26.8  -27.1
+       01-01 10:46:00.997:    -26.0  -27.1  -26.8  -27.4  -26.1  -27.1  -27.8
+
+    -19.7 -|
+    -20.7 -|
+    -21.7 -|
+    -22.7 -|
+    -23.7 -|                                                  **
+    -24.7 -|           *                                                          *     *         *       **                 *            *                                             *
+    -25.7 -|     **   * *  *    ***** *   *   *           ***    *     *        *    *   * **  *             *   *** **       *   * *        *    *          *  * *  *      *  *  *  *        ** *           *   *
+    -26.7 -| ****   **   **   **     *  **   *    ** * ***   *  * * *** ***  **  * ** **  *  ** *  *******  * ***   *  ******  * * *  * ** *  **   *** ***  * ** * ** * **** ** ** ** *   ***     * *  * * ** **  *
+    -27.7 -|*      *        **         *   **  ***  * *            *       **  *                 *                              *    * *    *   **    *   **           *               * *   *  *  * ** * *     *
+    -28.7 -|
+    -29.7 -|
+    -30.7 -|
+    -31.7 -|
+    -32.7 -|
+           |________________________________________________________________________________________________________________________________________________________________________________________________________
+
+
+  Thread throttle time (msecs): 0
+  AudioMixer tracks: 
+  Master mono: off
+  Master balance: 0.000000 (balance 0 channelCount 2 volumes: 1 1)
+  No FastMixer
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { LOW }
+  2 OutputTracks: (65 : 0x7cee66e02930, 45) (66 : 0x7cee67b9f930, 13)
+  Stream volumes in dB: 0:-12, 1:-11, 2:-8.7, 3:0, 4:-4.8, 5:-8.7, 6:-inf, 7:-11, 8:-11, 9:0, 10:0, 11:0, 12:0, 13:0, 14:0
+  Normal mixer raw underrun counters: partial=0 empty=0
+  0 Tracks
+  0 Effect Chains
+  Local log:
+
+Input thread 0x7cee675a4bb0, name AudioIn_36, tid 6566, type 3 (RECORD):
+  I/O handle: 54
+  Standby: no
+  Sample rate: 48000 Hz
+  HAL frame count: 1024
+  HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  HAL buffer size: 4096 bytes
+  Channel count: 2
+  Channel mask: 0x0000000c (left, right)
+  Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  Processing frame size: 4 bytes
+  Pending config events: none
+  Output devices:  (Empty device types)
+  Input device: 0x80000100 (AUDIO_DEVICE_IN_REMOTE_SUBMIX)
+  Audio source: 8 (AUDIO_SOURCE_REMOTE_SUBMIX)
+  Timestamp stats: n=554 disc=0 cold=0 nRdy=0 err=0 rate=1.00354 jitterMs(ave=-0.0574864 std=4.68843 min=-26.1299 max=25.2184) localSR(48005.7, 1.75678e-06) correctedJitterMs(ave=-0.0562372 std=0.9978 min=-20.571 max=6.83982)
+  Timestamp corrected: no
+  Last read occurred (msecs): 32
+  Process time ms stats: ave=0.224482 std=0.805927 min=0.022353 max=17.4274
+  Hal read jitter ms stats: ave=-0.00176626 std=2.19762 min=-15.9202 max=16.6263
+  Threadloop read latency stats: ave=63.7207 std=2.6208 min=21.3249 max=80.0689
+  AudioStreamIn: 0x7cec7f8de2f0 flags 0 (AUDIO_INPUT_FLAG_NONE)
+  Frames read: 567296
+  Hal stream dump:
+      Signal power history:
+       01-01 10:45:49.551: [  -26.6  -25.2  -26.9  -27.3  -26.0  -25.5  -27.0  -27.6  -26.9  -27.1
+       01-01 10:45:50.042:    -26.4  -25.9  -25.5  -26.0  -25.6  -27.0  -26.9  -25.1  -26.3  -25.8
+       01-01 10:45:50.533:    -27.0  -26.2  -26.5  -27.0  -26.9  -26.8  -28.0  -26.1  -26.7  -25.7
+       01-01 10:45:51.045:    -27.4  -26.4  -27.6  -26.4  -26.7  -26.9  -27.1  -27.5  -26.6  -26.3
+       01-01 10:45:51.536:    -26.8  -26.7  -25.8  -25.5  -27.3  -26.2  -27.2  -26.1  -24.6  -25.7
+       01-01 10:45:52.048:    -26.5  -27.0  -25.5  -27.8  -27.2  -26.7  -26.6  -25.4  -25.7  -25.8
+       01-01 10:45:52.538:    -25.3  -25.4  -26.2  -25.7  -27.6  -26.9  -27.1  -25.6  -28.2  -27.5
+       01-01 10:45:53.050:    -26.7  -26.0  -27.3  -27.6  -27.3  -26.4  -27.0  -27.7  -27.2  -27.7
+       01-01 10:45:53.541:    -26.7  -26.6  -27.2  -25.8  -25.6  -25.3  -26.2  -23.2  -24.0  -27.2
+       01-01 10:45:54.032:    -25.3  -26.9  -28.0  -26.3  -26.7  -26.2  -25.3  -26.9  -26.8  -26.7
+       01-01 10:45:54.544:    -27.5  -27.5  -26.5  -26.7  -27.5  -25.5  -26.9  -24.2  -26.3  -26.8
+       01-01 10:45:55.034:    -25.4  -27.0  -26.4  -24.3  -25.5  -27.0  -25.8  -26.1  -27.0  -26.7
+       01-01 10:45:55.546:    -25.5  -26.5  -27.3  -24.4  -26.3  -26.5  -27.1  -26.7  -27.1  -27.1
+       01-01 10:45:56.037:    -26.4  -24.9  -24.9  -26.7  -25.5  -27.2  -27.0  -26.4  -26.1  -26.0
+       01-01 10:45:56.549:    -25.2  -26.5  -25.9  -25.9  -26.2  -27.1  -26.4  -26.4  -26.6  -26.4
+       01-01 10:45:57.040:    -25.0  -25.6  -26.8  -27.3  -26.6  -25.5  -26.9  -26.0  -27.6  -26.8
+       01-01 10:45:57.552:    -27.4  -26.8  -26.9  -24.6  -26.3  -27.6  -25.3  -26.3  -27.2  -27.2
+       01-01 10:45:58.042:    -27.3  -25.9  -26.8  -26.2  -26.9  -27.7  -26.5  -27.2  -26.4  -27.3
+       01-01 10:45:58.533:    -27.6  -26.5  -25.6  -27.0  -26.2  -25.7  -26.9  -26.0  -26.7  -26.5
+       01-01 10:45:59.045:    -25.7  -26.9  -28.2  -26.9  -26.5  -27.1  -27.1  -25.5  -27.1  -26.4
+       01-01 10:45:59.536:    -25.8  -26.3  -26.3  -26.1  -26.9  -26.8  -26.1  -26.3  -27.2  -24.7
+       01-01 10:46:00.048:    -27.3  -26.2  -26.9  -26.5  -27.8  -25.9  -25.9  -27.6  -25.4  -26.4
+       01-01 10:46:00.538:    -27.7  -26.8  -27.2  -27.4  -26.3  -27.6  -26.7  -27.8  -26.8  -27.1
+       01-01 10:46:01.050:    -26.0  -27.1  -26.8  -27.4  -26.1  -27.1
+
+    -19.7 -|
+    -20.7 -|
+    -21.7 -|
+    -22.7 -|
+    -23.7 -|                                                   **
+    -24.7 -|            *                                                          *     *         *       **                 *            *                                             *
+    -25.7 -|      **   * *  *    ***** *   *   *           ***    *     *        *    *   * **  *             *   *** **       *   * *        *    *          *  * *  *      *  *  *  *        ** *           *   *
+    -26.7 -|* ****   **   **   **     *  **   *    ** * ***   *  * * *** ***  **  * ** **  *  ** *  *******  * ***   *  ******  * * *  * ** *  **   *** ***  * ** * ** * **** ** ** ** *   ***     * *  * * ** **
+    -27.7 -| *      *        **         *   **  ***  * *            *       **  *                 *                              *    * *    *   **    *   **           *               * *   *  *  * ** * *     *
+    -28.7 -|
+    -29.7 -|
+    -30.7 -|
+    -31.7 -|
+    -32.7 -|
+           |________________________________________________________________________________________________________________________________________________________________________________________________________
+
+
+  Fast capture thread: no
+  Fast track available: no
+  FastCapture not initialized
+  1 Tracks of which 1 are active
+    Active     Id Client Session Port Id  S  Flags   Format Chn mask  SRate Source   Server FrmCnt FrmRdy Sil   Latency
+       yes     64   6547     161      29  A  0x000 00000001 0000000C  48000      8 0008A800  12288      0   n   63.97 t
+  0 Effect Chains
+  Local log:
+   01-01 10:45:49.406 AT::add       (0x7cebef8d6480)     no     64   6547     161      29  r1 0x000 00000001 0000000C  48000      8 00000000  12288      0   n       new
+   01-01 10:45:49.422 CFG_EVENT_CREATE_AUDIO_PATCH: old device 0x0 (AUDIO_DEVICE_NONE) new device 0x80000100 (AUDIO_DEVICE_IN_REMOTE_SUBMIX)
+
+Reroute submix audio module:
+ route[0], rate=0 addr=[]
+ route[1], rate=0 addr=[]
+ route[2], rate=0 addr=[]
+ route[3], rate=0 addr=[]
+ route[4], rate=0 addr=[]
+ route[5], rate=0 addr=[]
+ route[6], rate=0 addr=[]
+ route[7], rate=0 addr=[]
+ route[8], rate=0 addr=[]
+ route[9], rate=48000 addr=[0]
+
+Patches:
+  Patch 12: No software bridge (thread 0x0 => thread 0x0) thread 0x7cee67b9f930 num sinks (1) first device type 00000002
+  Patch 20: No software bridge (thread 0x0 => thread 0x0) thread 0x7cee67ac7930 num sinks (1) first device type 00010000
+  Patch 44: No software bridge (thread 0x0 => thread 0x0) thread 0x7cee675a4bb0 num sources (1) first device type 80000100
+  Patch 52: No software bridge (thread 0x0 => thread 0x0) thread 0x7cee66e02930 num sinks (1) first device type 00008000
+
+Device Effects:
+
+Sound Dose:
+CSD is disabled
+Rejected setParameters:
+
+App setParameters:
+
+System setParameters:
+    01-01 10:43:06.173 UID  1000, 1 KVP received: BT_SCO=off
+    01-01 10:43:06.173 UID  1000, 1 KVP received: A2dpSuspended=false
+    01-01 10:43:06.173 UID  1000, 1 KVP received: LeAudioSuspended=false
+Historical Thread Log 01-01 10:42:47.407 - 
+- Input thread 0x7cee675a4bb0, name AudioIn_E, tid 503, type 3 (RECORD):
+-   I/O handle: 14
+-   Standby: no
+-   Sample rate: 48000 Hz
+-   HAL frame count: 768
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 3072 bytes
+-   Channel count: 2
+-   Channel mask: 0x0000000c (left, right)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 4 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(-nan, -nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   AudioStreamIn: 0x7cec7f8dceb0 flags 0 (AUDIO_INPUT_FLAG_NONE)
+-   Frames read: 0
+-   No active record clients
+-   Hal stream dump:
+-       Signal power history: (none)
+-   Fast capture thread: no
+-   Fast track available: no
+-   FastCapture not initialized
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+
+Historical Thread Log 01-01 10:42:47.410 
+Historical Thread Log 01-01 10:42:47.432 
+Historical Thread Log 01-01 10:42:47.459 
+Historical Thread Log 01-01 10:45:22.625 
+Historical Thread Log 01-01 10:45:22.680 - 
+- Output thread 0x7cee66e02930, name AudioOut_1D, tid 6102, type 0 (MIXER):
+-   I/O handle: 29
+-   Standby: no
+-   Sample rate: 48000 Hz
+-   HAL frame count: 1024
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 4096 bytes
+-   Channel count: 2
+-   Channel mask: 0x00000003 (front-left, front-right)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 4 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=1549 disc=2 cold=0 nRdy=0 err=0 rate=0.961 jitterMs(ave=0.0641736 std=3.76882 min=-30.3071 max=33.095) localSR(46128, 3.34133e-05) correctedJitterMs(ave=0.00188277 std=0.458151 min=-14.201 max=14.5413)
+-   Timestamp corrected: no
+-   Last write occurred (msecs): 21
+-   Process time ms stats: ave=0.681156 std=0.357742 min=0.326614 max=1.04283
+-   Hal write jitter ms stats: ave=0.855104 std=0.299837 min=0.568919 max=1.16744
+-   Threadloop write latency stats: ave=107.159 std=0.175662 min=106.991 max=107.342
+-   Master volume: 1.000000
+-   Master mute: off
+-   Mixer channel Mask: 0x3 (front-left, front-right)
+-   Normal frame count: 1024
+-   Total writes: 1548
+-   Delayed writes: 0
+-   Blocked in write: yes
+-   Suspend count: 0
+-   Sink buffer : 0x7ced6f8dbc80
+-   Mixer buffer: 0x7ced5f8e2640
+-   Effect buffer: 0x7ced5f8e0440
+-   Fast track availMask=0xfe
+-   Standby delay ns=3000000000
+-   AudioStreamOut: 0x7cec2f8e0a10 flags 0 (AUDIO_OUTPUT_FLAG_NONE)
+-   Frames written: 1585152
+-   Suspended frames: 0
+-   Hal stream dump:
+-       Signal power history:
+-        01-01 10:45:03.155:    -28.2  -26.8  -27.1  -26.9  -27.0  -25.6  -27.6  -29.7  -28.5  -29.1
+-        01-01 10:45:03.667:    -27.0  -28.4  -26.7  -27.0  -29.5  -27.3  -25.8  -26.0  -27.7  -27.9
+-        01-01 10:45:04.158:    -26.0  -26.7  -26.9  -28.0  -27.0  -27.6  -28.3  -28.5  -28.1  -27.5
+-        01-01 10:45:04.670:    -28.9  -28.3  -27.4  -27.7  -27.8  -27.6  -26.7  -28.4  -27.4  -26.4
+-        01-01 10:45:05.161:    -27.3  -29.0  -27.2  -27.8  -28.6  -27.3  -28.1  -27.7  -26.5  -25.7
+-        01-01 10:45:05.662:    -27.9  -27.3  -28.3  -26.7  -27.3  -28.1  -28.7  -26.6  -26.7  -28.2
+-        01-01 10:45:06.156:    -29.5  -26.6  -28.6  -25.7  -26.6  -28.4  -26.8  -27.6  -27.9  -27.9
+-        01-01 10:45:06.648:    -28.5  -28.1  -28.6  -27.5  -27.8  -27.8  -27.5  -28.0  -27.8  -28.4
+-        01-01 10:45:07.165:    -27.3  -28.9  -27.9  -27.2  -27.8  -24.7  -28.8  -27.5  -27.7  -27.6
+-        01-01 10:45:07.650:    -25.8  -26.9  -27.7  -27.3  -29.0  -25.5  -26.1  -27.8  -29.4  -29.6
+-        01-01 10:45:08.157:    -27.5  -27.5  -28.0  -25.9  -25.7  -27.6  -29.5  -26.6  -28.3  -26.0
+-        01-01 10:45:08.651:    -26.4  -25.6  -28.1  -27.7  -27.6  -28.2  -29.2  -27.4  -26.7  -27.3
+-        01-01 10:45:09.163:    -26.1  -26.8  -29.8  -28.3  -28.8  -28.6  -28.5  -28.1  -25.9  -27.9
+-        01-01 10:45:09.654:    -28.7  -28.7  -27.8  -28.6  -26.4  -28.3  -27.9  -25.4  -26.6  -25.8
+-        01-01 10:45:10.144:    -28.4  -28.4  -28.3  -25.9  -27.6  -29.4  -28.8  -29.9  -27.6  -26.1
+-        01-01 10:45:10.656:    -29.3  -29.1  -29.4  -29.1  -26.3  -29.2  -26.4  -26.0  -28.3  -27.0
+-        01-01 10:45:11.147:    -27.8  -25.4  -26.0  -28.3  -25.6  -27.9  -28.7  -25.8  -26.2  -26.8
+-        01-01 10:45:11.659:    -28.5  -27.2  -29.0  -27.7  -27.7  -26.9  -27.6  -27.7  -27.0  -28.3
+-        01-01 10:45:12.150:    -27.5  -26.7  -28.5  -28.1  -27.0  -27.6  -25.8  -27.8  -28.0  -27.5
+-        01-01 10:45:12.665:    -27.1  -27.4  -27.1  -27.3  -26.5  -26.0  -28.2  -27.7  -28.2  -28.6
+-        01-01 10:45:13.155:    -26.6  -28.0  -27.7  -27.1  -27.5  -27.8  -28.1  -27.7  -27.7  -28.6
+-        01-01 10:45:13.667:    -28.5  -27.3  -27.4  -26.6  -26.0  -26.4  -27.9  -26.7  -26.6  -27.3
+-        01-01 10:45:14.158:    -27.3  -28.2  -26.3  -26.9  -27.1  -29.1  -29.5  -26.9  -29.0  -28.5
+-        01-01 10:45:14.649:    -27.9  -29.4  -28.2  -27.4  -25.5  -28.8  -27.4  -26.4  -27.2  -28.2
+-        01-01 10:45:15.161:    -29.3  -27.6  -26.3  -28.6  -26.5  -26.5  -27.7  -28.6  -28.1  -29.0
+-        01-01 10:45:15.651:    -27.3  -28.6  -28.2  -28.3  -29.3  -29.7  -29.0  -28.3  -28.5  -27.7
+-        01-01 10:45:16.163:    -25.0  -24.2  -25.9  -26.0  -27.2  -28.1  -27.3  -26.5  -28.3  -29.9
+-        01-01 10:45:16.652:    -26.4  -27.3  -28.7  -28.8  -28.1  -26.0  -27.8  -27.1  -28.8  -26.4
+-        01-01 10:45:17.160:    -27.9  -28.5  -27.7  -25.8  -26.7  -27.7  -28.7  -27.1  -27.1  -28.4
+-        01-01 10:45:17.651:    -28.2  -26.0  -26.5  -25.2  -27.8  -28.1  -27.3  -28.9  -27.5  -28.8
+-        01-01 10:45:18.145:    -28.9  -28.5  -28.0  -27.2  -27.5  -29.4  -28.6  -29.0  -27.8  -28.0
+-        01-01 10:45:18.657:    -27.9  -28.0  -26.3  -27.0  -28.2  -26.5  -28.3  -28.6  -29.6  -28.7
+-        01-01 10:45:19.147:    -29.1  -27.2  -27.9  -27.5  -27.3  -25.9  -27.8  -25.0  -26.6  -28.7
+-        01-01 10:45:19.659:    -28.2  -27.5  -28.4  -28.2  -27.1  -27.8  -28.4  -28.0  -28.6  -28.6
+-        01-01 10:45:20.150:    -28.0  -27.4  -28.7  -27.1  -28.8  -27.5  -25.8  -27.5  -28.6  -27.8
+-        01-01 10:45:20.662:    -28.5  -29.0  -27.6  -26.7  -28.6  -28.1  -26.9  -27.6  -26.9  -26.3
+-        01-01 10:45:21.153:    -28.5  -27.7  -27.5  -28.1  -29.1  -29.4  -28.0  -28.2  -27.8  -27.4
+-        01-01 10:45:21.664:    -29.2  -27.9  -28.3  -26.7  -27.9  -28.1  -26.1  -27.9  -28.0  -27.6
+-        01-01 10:45:22.155:    -27.3  -27.4  -27.9  -27.1  -27.1  -28.6  -28.0  -28.9  -27.9  -30.8
+- 
+-     -21.5 -|
+-     -22.5 -|
+-     -23.5 -|
+-     -24.5 -|                                                                       *                                                                 *
+-     -25.5 -|     *                  *                   *                         * **                   *       * *                               *                    *
+-     -26.5 -|    *     *            * * **   **   *         *    * **                     *  *    *   *    *       *                   ** *            *                        *  * **             *  *
+-     -27.5 -|****   *    **** **  **   *  **   *     *  *  * *  *    *   *        *    * *    *    **  * *  * **     * * *   ***   * **         **** *    *  ** *   * * * * *  *    *   **   * ** *  *  ******** * *
+-     -28.5 -|      * ** *    *  **          *       *  *  *   *   *   **  ***   **      *  *   ***   *  *    *  **    * * ***    ** *    * ** *         ** **  * *** * *   * *   **    *  *   *    *  *         * *
+-     -29.5 -|                                   ** *  *        *        *    ***            *                                   *            * *                              *            **    *
+-     -30.5 -|
+-     -31.5 -|
+-     -32.5 -|
+-     -33.5 -|
+-     -34.5 -|
+-            |________________________________________________________________________________________________________________________________________________________________________________________________________
+- 
+- 
+-   Thread throttle time (msecs): 98
+-   AudioMixer tracks: 60 
+-   Master mono: off
+-   Master balance: 0.000000 (balance 0 channelCount 2 volumes: 1 1)
+-   No FastMixer
+- Bluetooth latency modes are not enabled
+- HAL does not support Bluetooth latency modes
+- Supported latency modes: { }
+-   Stream volumes in dB: 0:-12, 1:-inf, 2:-8.7, 3:-inf, 4:-4.8, 5:-8.7, 6:-inf, 7:-11, 8:-11, 9:0, 10:-31, 11:-inf, 12:0, 13:0, 14:0
+-   Normal mixer raw underrun counters: partial=0 empty=0
+-   1 Tracks of which 1 are active
+-     Type     Id Active Client Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect   Latency
+-              60    yes   5446     137      24 A  0x004 00000001 00000003  44100  3   1  2  -inf     0     0     0  001638E6  16048   13226 A         0        0      false  406.90 t
+-   0 Effect Chains
+-   Local log:
+-    01-01 10:44:49.666 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x8000 (AUDIO_DEVICE_OUT_REMOTE_SUBMIX)
+-    01-01 10:44:49.695 AT::add       (0x7ced9f8d4070)          60     no   5446     137      24 A  0x000 00000001 00000003  44100  3   1  2  -inf     0     0     0  00000000  16048       0 f         0        0      false       new
+-    01-01 10:45:22.636 removeTrack_l (0x7ced9f8d3390)          58     no    399       0       0 T  0x000 00000005 00000003  48000 13   0  0  -inf     0     0     0  00000000   3072       0 I         0        0      false       new
+-    01-01 10:45:22.657 CFG_EVENT_RELEASE_AUDIO_PATCH: old device 0x8000 (AUDIO_DEVICE_OUT_REMOTE_SUBMIX) new device  (Empty device types)
+
+Historical Thread Log 01-01 10:45:22.727 
+
+IAudioFlinger binder call profile:
+1 createTrack n=7 ave=21.0052 std=26.4898 min=1.46862 max=77.2678
+2 createRecord n=2 ave=6.28093 std=2.66739 min=4.3948 max=8.16706
+6 latency n=1 ave=9.2286 min=9.2286 max=9.2286
+8 setMasterMute n=2 ave=0.079999 std=0.0318438 min=0.057482 max=0.102516
+11 setMasterBalance n=9 ave=0.0222266 std=0.033383 min=0.005938 max=0.110545
+18 setMicMute n=5 ave=0.148037 std=0.0973742 min=0.056017 max=0.295765
+19 getMicMute n=11 ave=0.104915 std=0.076593 min=0.022727 max=0.2418
+21 setParameters n=3 ave=0.274498 std=0.299571 min=0.099658 max=0.620406
+22 getParameters n=2 ave=5.50208 std=7.3816 min=0.282499 max=10.7217
+23 registerClient n=20 ave=0.659065 std=1.39807 min=0.01868 max=5.73065
+24 getInputBufferSize n=2 ave=0.405533 std=0.457444 min=0.082071 max=0.728994
+35 newAudioUniqueId n=18 ave=0.0176944 std=0.0117136 min=0.007494 max=0.055429
+36 acquireAudioSessionId n=8 ave=0.0186225 std=0.0116321 min=0.007032 max=0.042285
+37 releaseAudioSessionId n=2 ave=0.682392 std=0.947652 min=0.012301 max=1.35248
+45 getPrimaryOutputSamplingRate n=15 ave=0.17795 std=0.605955 min=0.008784 max=2.36765
+47 setLowRamDevice n=1 ave=0.049806 min=0.049806 max=0.049806
+54 systemReady n=1 ave=0.356968 min=0.356968 max=0.356968
+58 setAudioHalPids n=1 ave=0.031416 min=0.031416 max=0.031416
+59 setVibratorInfos n=1 ave=0.627825 min=0.627825 max=0.627825
+68 supportsBluetoothVariableLatency n=1 ave=1.38011 min=1.38011 max=1.38011
+70 isBluetoothVariableLatencyEnabled n=1 ave=0.020741 min=0.020741 max=0.020741
+71 getSoundDoseInterface n=1 ave=0.016792 min=0.016792 max=0.016792
+1598311760 dump n=1 ave=22.1649 min=22.1649 max=22.1649
+
+IEffect binder call profile:
+
+DeviceHalHidl binder call profile:
+createAudioPatch n=2 ave=0.0892775 std=0.0359755 min=0.063839 max=0.114716
+dump n=6 ave=0.23307 std=0.251261 min=0.067268 max=0.731053
+getInputBufferSize n=2 ave=0.379125 std=0.444516 min=0.064805 max=0.693446
+getMasterMute n=1 ave=0.015352 min=0.015352 max=0.015352
+getMasterVolume n=1 ave=0.016742 min=0.016742 max=0.016742
+getMicMute n=11 ave=0.0903295 std=0.0733961 min=0.016652 max=0.227248
+getParameters n=14 ave=0.894155 std=1.72623 min=0.032747 max=6.51977
+initCheck n=3 ave=0.0305747 std=0.00788971 min=0.024523 max=0.039498
+openInputStream n=6 ave=1.6665 std=2.36264 min=0.113408 max=5.46216
+openOutputStream n=4 ave=1.24308 std=1.4857 min=0.131751 max=3.42633
+setConnectedState n=12 ave=3.78824 std=8.21983 min=0.043477 max=28.8886
+setMasterMute n=5 ave=0.0330406 std=0.0307007 min=0.013626 max=0.085945
+setMasterVolume n=3 ave=0.015873 std=0.00165378 min=0.014105 max=0.017382
+setMicMute n=15 ave=0.0420092 std=0.0305048 min=0.015288 max=0.097433
+setMode n=1 ave=0.037962 min=0.037962 max=0.037962
+setParameters n=9 ave=0.0477948 std=0.0379509 min=0.021738 max=0.128311
+supportsAudioPatches n=10 ave=0.422595 std=0.676217 min=0.017664 max=2.22846
+
+EffectHalHidl binder call profile:
+
+StreamInHalHidl binder call profile:
+dump n=7 ave=0.66563 std=1.19527 min=0.041009 max=3.28786
+getAudioProperties n=18 ave=0.0609963 std=0.115336 min=0.01576 max=0.51681
+getBufferSize n=12 ave=0.0330871 std=0.0373001 min=0.013722 max=0.137146
+getFrameSize n=6 ave=0.0187705 std=0.00319779 min=0.01626 max=0.024459
+getHalPid n=2 ave=0.395043 std=0.417658 min=0.099715 max=0.690372
+legacyCreateAudioPatch n=2 ave=0.123512 std=0.0149228 min=0.11296 max=0.134064
+legacyReleaseAudioPatch n=1 ave=0.139869 min=0.139869 max=0.139869
+setParameters n=3 ave=0.115033 std=0.0172305 min=0.09581 max=0.129089
+setPreferredMicrophoneDirectio n=2 ave=1.17511 std=1.59532 min=0.047044 max=2.30317
+setPreferredMicrophoneFieldDim n=2 ave=0.0850585 std=0.0388534 min=0.057585 max=0.112532
+standby n=8 ave=1.04039 std=1.48097 min=0.028309 max=3.85169
+updateSinkMetadata n=3 ave=1.14859 std=1.76411 min=0.111616 max=3.18549
+
+StreamOutHalHidl binder call profile:
+dump n=10 ave=0.672287 std=0.670055 min=0.122407 max=2.46784
+getAudioProperties n=20 ave=0.303349 std=0.980475 min=0.015702 max=4.45078
+getBufferSize n=10 ave=0.252796 std=0.517661 min=0.014754 max=1.68864
+getFrameSize n=4 ave=0.104417 std=0.0987468 min=0.027256 max=0.249052
+getHalPid n=3 ave=0.565458 std=0.750547 min=0.083252 max=1.4302
+getLatency n=127 ave=0.461792 std=1.06698 min=0.008869 max=5.33584
+getRecommendedLatencyModes n=4 ave=0.0677825 std=0.0557298 min=0.022129 max=0.136908
+legacyCreateAudioPatch n=2 ave=0.120865 std=0.0107219 min=0.113284 max=0.128447
+legacyReleaseAudioPatch n=1 ave=0.205415 min=0.205415 max=0.205415
+setEventCallback n=6 ave=1.0742 std=2.19864 min=0.035386 max=5.55098
+setLatencyModeCallback n=6 ave=0.465702 std=0.581711 min=0.027442 max=1.43989
+setParameters n=8 ave=0.385343 std=0.722783 min=0.06444 max=2.17039
+standby n=9 ave=0.211197 std=0.194139 min=0.019617 max=0.606161
+updateSourceMetadata n=22 ave=0.446196 std=0.600834 min=0.041627 max=2.58728
+
+TimeCheck:
+now 10:46:01.361
+secondChanceCount 0
+analysis [  ]
+timeout [  ]
+pending [ { IAudioFlinger::dump scheduled 10:46:01.356 deadline :04.356 tid 6270 } ]
+retired [ { StreamOutHalHidl::getLatency scheduled 10:45:49.599 deadline  tid 499 } { StreamOutHalHidl::getLatency scheduled 10:45:49.611 deadline  tid 499 } { StreamOutHalHidl::getLatency scheduled 10:45:49.623 deadline  tid 499 } { StreamOutHalHidl::getLatency scheduled 10:45:49.634 deadline  tid 499 } { StreamOutHalHidl::getLatency scheduled 10:45:49.645 deadline  tid 499 } { StreamOutHalHidl::getLatency scheduled 10:45:49.656 deadline  tid 499 } { StreamOutHalHidl::updateSourceMetadata scheduled 10:45:49.657 deadline  tid 499 } { StreamOutHalHidl::standby scheduled 10:45:52.524 deadline  tid 499 } { StreamOutHalHidl::dump scheduled 10:46:01.357 deadline  tid 6270 } { StreamOutHalHidl::dump scheduled 10:46:01.358 deadline  tid 6270 } { StreamOutHalHidl::dump scheduled 10:46:01.359 deadline  tid 6270 } { StreamOutHalHidl::dump scheduled 10:46:01.359 deadline  tid 6270 } { StreamInHalHidl::dump scheduled 10:46:01.360 deadline  tid 6270 } { DeviceHalHidl::dump scheduled 10:46:01.361 deadline  tid 6270 } { DeviceHalHidl::dump scheduled 10:46:01.361 deadline  tid 6270 } { DeviceHalHidl::dump scheduled 10:46:01.361 deadline  tid 6270 } ]

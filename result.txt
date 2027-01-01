@@ -1,0 +1,20 @@
+bassboost.sonora.wav     level -27.55 dBFS, left/right correlation 0.629 (reference)
+bassboost.old.wav        level -27.64 dBFS, left/right correlation 0.625, biggest difference 0.76 dB, average 0.15 dB
+    32Hz:-0.2 50Hz:-0.4 79Hz:-0.2 126Hz:-0.2 200Hz:-0.3 318Hz:-0.0 504Hz:+0.1 800Hz:+0.0 1270Hz:-0.0 2016Hz:-0.0 3200Hz:+0.0 5080Hz:-0.0 8064Hz:-0.0 12801Hz:+0.0
+bassboost.new.wav        level -27.63 dBFS, left/right correlation 0.627, biggest difference 0.94 dB, average 0.17 dB
+    32Hz:+0.3 50Hz:-0.3 79Hz:-0.1 126Hz:-0.1 200Hz:-0.3 318Hz:+0.1 504Hz:-0.1 800Hz:+0.1 1270Hz:-0.0 2016Hz:-0.0 3200Hz:+0.0 5080Hz:-0.0 8064Hz:+0.0 12801Hz:+0.0
+custom.sonora.wav        level -26.24 dBFS, left/right correlation 0.639 (reference)
+custom.old.wav           level -26.34 dBFS, left/right correlation 0.625, biggest difference 0.61 dB, average 0.14 dB
+    32Hz:-0.5 50Hz:-0.5 79Hz:-0.4 126Hz:-0.2 200Hz:-0.1 318Hz:+0.1 504Hz:+0.2 800Hz:-0.1 1270Hz:-0.1 2016Hz:+0.1 3200Hz:-0.0 5080Hz:+0.0 8064Hz:+0.0 12801Hz:-0.0
+custom.new.wav           level -26.30 dBFS, left/right correlation 0.629, biggest difference 0.89 dB, average 0.16 dB
+    32Hz:+0.1 50Hz:-0.6 79Hz:-0.3 126Hz:-0.0 200Hz:-0.3 318Hz:+0.2 504Hz:+0.1 800Hz:-0.1 1270Hz:-0.1 2016Hz:+0.1 3200Hz:-0.1 5080Hz:-0.0 8064Hz:+0.0 12801Hz:+0.0
+full.sonora.wav          level -24.37 dBFS, left/right correlation 0.633 (reference)
+full.old.wav             level -24.48 dBFS, left/right correlation 0.619, biggest difference 0.82 dB, average 0.16 dB
+    32Hz:-0.2 50Hz:-0.1 79Hz:-0.5 126Hz:-0.1 200Hz:+0.1 318Hz:-0.0 504Hz:+0.1 800Hz:-0.2 1270Hz:-0.0 2016Hz:+0.0 3200Hz:-0.0 5080Hz:-0.0 8064Hz:+0.1 12801Hz:+0.0
+full.new.wav             level -24.44 dBFS, left/right correlation 0.623, biggest difference 0.93 dB, average 0.14 dB
+    32Hz:-0.3 50Hz:-0.2 79Hz:-0.4 126Hz:+0.0 200Hz:+0.1 318Hz:+0.1 504Hz:+0.1 800Hz:-0.2 1270Hz:-0.0 2016Hz:+0.0 3200Hz:-0.1 5080Hz:-0.0 8064Hz:+0.0 12801Hz:+0.0
+mono.sonora.wav          level -24.27 dBFS, left/right correlation 0.934 (reference)
+mono.old.wav             level -24.61 dBFS, left/right correlation 1.000, biggest difference 1.21 dB, average 0.48 dB
+    32Hz:+0.4 50Hz:-0.4 79Hz:-0.5 126Hz:-0.0 200Hz:-0.1 318Hz:+0.0 504Hz:-0.4 800Hz:-0.9 1270Hz:-1.2 2016Hz:-0.7 3200Hz:-0.7 5080Hz:-0.6 8064Hz:-0.2 12801Hz:-0.1
+mono.new.wav             level -24.44 dBFS, left/right correlation 0.931, biggest difference 0.75 dB, average 0.21 dB
+    32Hz:-0.6 50Hz:-0.7 79Hz:-0.6 126Hz:+0.2 200Hz:+0.5 318Hz:+0.4 504Hz:+0.0 800Hz:-0.1 1270Hz:-0.0 2016Hz:+0.1 3200Hz:-0.1 5080Hz:+0.0 8064Hz:+0.1 12801Hz:+0.0

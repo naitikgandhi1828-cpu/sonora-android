@@ -1,0 +1,24 @@
+01-01 10:47:54.528  7093  7093 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 10:47:54.533  7093  7093 I AndroidRuntime: Using default boot image
+01-01 10:47:54.533  7093  7093 I AndroidRuntime: Leaving lock profiling enabled
+01-01 10:47:54.633  7093  7093 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 10:47:55.699  7093  7093 D AndroidRuntime: Shutting down VM
+01-01 10:47:56.666  7112  7112 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 10:47:56.670  7112  7112 I AndroidRuntime: Using default boot image
+01-01 10:47:56.670  7112  7112 I AndroidRuntime: Leaving lock profiling enabled
+01-01 10:47:56.773  7112  7112 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 10:47:57.813  7112  7112 D AndroidRuntime: Shutting down VM
+01-01 10:48:00.787  7134  7134 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 10:48:00.792  7134  7134 I AndroidRuntime: Using default boot image
+01-01 10:48:00.792  7134  7134 I AndroidRuntime: Leaving lock profiling enabled
+01-01 10:48:00.899  7134  7134 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 10:48:01.937  7134  7134 D AndroidRuntime: Shutting down VM
+01-01 10:48:04.985  7170  7170 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 10:48:04.989  7170  7170 I AndroidRuntime: Using default boot image
+01-01 10:48:04.989  7170  7170 I AndroidRuntime: Leaving lock profiling enabled
+01-01 10:48:05.117  7170  7170 D AndroidRuntime: Calling main entry com.genymobile.scrcpy.Server
+01-01 10:48:05.219  7183  7183 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 10:48:05.225  7183  7183 I AndroidRuntime: Using default boot image
+01-01 10:48:05.225  7183  7183 I AndroidRuntime: Leaving lock profiling enabled
+01-01 10:48:05.372  7183  7183 D AndroidRuntime: Calling main entry com.genymobile.scrcpy.CleanUp
+01-01 10:48:38.214  7183  7183 I AndroidRuntime: VM exiting with result code 0.

@@ -106,12 +106,26 @@ def main(root, rev, flavor="wave"):
     for strings in (app / "src/main/res").glob("values*/strings.xml"):
         edit(strings, lambda t: re.sub(r'(<string name="(?:app_name|set_about_title)"[^>]*>)[^<]*(</string>)',
                                        lambda m: m.group(1) + F["name"] + m.group(2), t), required=False)
+    # First-run setup (LastWave 6.0) greets with the app's own name.
+    for strings in (app / "src/main/res").glob("values*/setup.xml"):
+        edit(strings, lambda t: t.replace("LastWave", F["name"]), required=False)
     if flavor == "plus":
         # Sonora's icon (adaptive + themed) and Sonora's colours.
         res = app / "src/main/res"
         icon = SONORA_ICON % dict(navy="#FF1F2B44", orange="#FFC7523A")
         for name in ("ic_launcher_foreground.xml", "ic_launcher_logo.xml"):
             (res / "drawable" / name).write_text(icon)
+        # LastWave 6.0 draws its own mark in the app's header and launch screen:
+        # Sonora's there too, as large as LastWave's (header) or in its circle (splash).
+        mark = icon[icon.index("    <path"):icon.index("</vector>")]
+        head = icon[:icon.index("    <path")]
+        sized = lambda s: (f'    <group android:pivotX="53.875" android:pivotY="54.6" android:scaleX="{s}" android:scaleY="{s}">\n{mark}    </group>\n')
+        if (res / "drawable/ic_header_logo.xml").is_file():
+            (res / "drawable/ic_header_logo.xml").write_text(head + sized(2.0) + "</vector>\n")
+        if (res / "drawable/ic_splash_logo.xml").is_file():
+            (res / "drawable/ic_splash_logo.xml").write_text(
+                head + '    <path android:fillColor="@color/ic_launcher_background" android:pathData="M54,23 A31,31 0 1 1 54,85 A31,31 0 1 1 54,23 Z" />\n'
+                + sized(1.0) + "</vector>\n")
         edit(res / "values/colors.xml", lambda t: sub1(r'(<color name="ic_launcher_background">)[^<]*(</color>)',
                                                       r"\1#FFF3EEE5\2", t, "icon background"))
         edit(src / "data/local/ThemePreferences.kt", lambda t: sub1(

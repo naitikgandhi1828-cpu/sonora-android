@@ -4,8 +4,9 @@
     python3 wave/themes/make.py <folder with the Google Fonts below>
 
 Each theme is a LastWave skin (docs: Clash-Projects/LastWaveNative-Plugins,
-docs/skins.md) plus a `sonora` part with the surface looks that skins lack,
-read by ui/sonora/SonoraLooks.kt. A look's shadows are [x, y, blur, spread,
+docs/skins.md) plus a `sonora` part with the surface looks that skins lack, read
+by ui/sonora/SonoraLooks.kt. Colours stay solid, because the app lays its own
+transparency over them; only looks are see-through. A look's shadows are [x, y, blur, spread,
 colour] in dp. Pictures are drawn by art.py; fonts are OFL, from Google Fonts.
 """
 import json
@@ -258,7 +259,7 @@ def glass():
     white, soft = "#FFFFFF", "#D9FFFFFF"
     theme(
         "glass", "Glassmorphism", "Clear panes over coloured light",
-        dict(background="#4B2C72", surface="#55347E", container="#2EFFFFFF", ink=white, muted="#DCD0EA", accent="#FFE3F1", onAccent="#5A1E5E", line="#66FFFFFF", error="#FFC2CB"),
+        dict(background="#4B2C72", surface="#55347E", container="#6F4692", ink=white, muted="#DCD0EA", accent="#FFE3F1", onAccent="#5A1E5E", line="#66FFFFFF", error="#FFC2CB"),
         dict(
             gap=10, separate=True,
             card={**card, "shadows": under, "hollow": True}, chips=card, header={**bar, "fill": ["#EB7C4590", "#EB94508F"], "angle": 90}, nav=bar, mini=bar,
@@ -673,7 +674,7 @@ def aurora():
     bar = dict(fill=["#F0161C2B", "#F00F131C"], border=1, line=rim, lineAngle=90)
     theme(
         "aurora", "Aurora", "Northern light on a dark sky",
-        dict(background="#0B0E16", surface="#121722", container="#21FFFFFF", ink=white, muted=mute, accent="#7FD6FF", onAccent="#04202E", line="#40FFFFFF", error="#FF9C9C"),
+        dict(background="#0B0E16", surface="#121722", container="#1D2636", ink=white, muted=mute, accent="#7FD6FF", onAccent="#04202E", line="#40FFFFFF", error="#FF9C9C"),
         dict(
             gap=10, separate=True, card=pane, chips=pane, header=dict(fill=["#F01A3E86", "#F0155E74", "#F06A3A55"], angle=90), nav=bar, mini=bar, icon={**pane, "ink": white}, badge={**pane, "corner": 15},
             button=dict(fill=["#5FA8FF", "#48DCD0"], angle=90, ink="#04202E"), tonal={**pane, "ink": white}, chip={**pane, "corner": 18}, **{"chip-on": dict(fill=white, ink="#0B0E16", corner=18)},
@@ -720,7 +721,7 @@ def spatial():
     well = dict(fill="#33000000", inner=[[0, 1, 3, 0, "#66000000"]])
     theme(
         "spatial", "Spatial UI", "Panels floating in a landscape",
-        dict(background="#3A444D", surface="#414B55", container="#B3353F48", ink=white, muted=mute, accent=white, onAccent="#1B232B", line="#59FFFFFF", error="#FFC0B8"),
+        dict(background="#3A444D", surface="#414B55", container="#4A5560", ink=white, muted=mute, accent=white, onAccent="#1B232B", line="#59FFFFFF", error="#FFC0B8"),
         dict(
             gap=12, separate=True, card=pane, chips=well, header={**bar, "fill": ["#F0454F5A", "#F03A444E"]}, nav=bar, mini=bar, icon=dict(fill="#33FFFFFF", ink=white, border=1, line=edge, lineAngle=30), badge=dict(fill="#2EFFFFFF", corner=23),
             button=dict(fill=white, ink="#1B232B", shadows=[[0, 6, 14, 0, "#59000000"]]), tonal=dict(fill="#33FFFFFF", ink=white), chip=dict(fill="#33FFFFFF", corner=18), **{"chip-on": dict(fill=white, ink="#1B232B", corner=18)},

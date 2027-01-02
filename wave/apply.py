@@ -187,7 +187,7 @@ def themes(app, src):
         for n in names:
             new = re.sub(rf"(\nimport )androidx\.compose\.material3\.{n}(\r?\n)", rf"\1{U}{n}\2", new)
             new = re.sub(rf"(?<![\w.])androidx\.compose\.material3\.{n}\(", f"{U}{n}(", new)
-            if star and re.search(rf"(?<![\w.]){n}\(", new):
+            if star and re.search(rf"(?<![\w.]){n}\(", new) and not re.search(rf"\nimport [^\n]*\b{n}\r?\n", new):
                 new = new.replace(star.group(0), star.group(0).replace("androidx.compose.material3.*", U + n) + star.group(0)[1:], 1)
         if new != text:
             f.write_bytes(new.encode("utf-8"))

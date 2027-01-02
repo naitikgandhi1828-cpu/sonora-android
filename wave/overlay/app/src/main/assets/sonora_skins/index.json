@@ -1,0 +1,72 @@
+[
+ {
+  "id": "sonora-flat",
+  "name": "Flat",
+  "about": "Solid colours, simple shapes"
+ },
+ {
+  "id": "sonora-material",
+  "name": "Material",
+  "about": "White paper, lifted by shadow"
+ },
+ {
+  "id": "sonora-neu",
+  "name": "Neumorphism",
+  "about": "Soft shapes pressed from one sheet"
+ },
+ {
+  "id": "sonora-glass",
+  "name": "Glassmorphism",
+  "about": "Clear panes over coloured light"
+ },
+ {
+  "id": "sonora-clay",
+  "name": "Claymorphism",
+  "about": "Puffy, soft and playful"
+ },
+ {
+  "id": "sonora-skeuo",
+  "name": "Skeuomorphism",
+  "about": "Metal, lamps and a turning record"
+ },
+ {
+  "id": "sonora-brutal",
+  "name": "Brutalist",
+  "about": "Raw blocks and loud type"
+ },
+ {
+  "id": "sonora-bento",
+  "name": "Bento Grid",
+  "about": "Tiles of every size"
+ },
+ {
+  "id": "sonora-dark",
+  "name": "Dark Mode",
+  "about": "Near black, calm and clear"
+ },
+ {
+  "id": "sonora-mono",
+  "name": "Minimal Mono",
+  "about": "One colour and a lot of room"
+ },
+ {
+  "id": "sonora-retro",
+  "name": "Retro OS",
+  "about": "Windows, bevels and a taskbar"
+ },
+ {
+  "id": "sonora-neubrutal",
+  "name": "Neubrutalism",
+  "about": "Thick lines and hard shadows"
+ },
+ {
+  "id": "sonora-aurora",
+  "name": "Aurora",
+  "about": "Northern light on a dark sky"
+ },
+ {
+  "id": "sonora-spatial",
+  "name": "Spatial UI",
+  "about": "Panels floating in a landscape"
+ }
+]

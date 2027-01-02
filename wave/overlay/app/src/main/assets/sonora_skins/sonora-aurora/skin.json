@@ -1,0 +1,503 @@
+{
+ "format": 1,
+ "id": "sonora-aurora",
+ "name": "Aurora",
+ "author": "Sonora",
+ "version": "1.0",
+ "description": "Northern light on a dark sky",
+ "preview": "preview.webp",
+ "theme": {
+  "colors": {
+   "background": "#0B0E16",
+   "surface": "#121722",
+   "container": "#21FFFFFF",
+   "ink": "#F5F7FB",
+   "muted": "#B4BCCB",
+   "accent": "#7FD6FF",
+   "onAccent": "#04202E",
+   "line": "#40FFFFFF",
+   "error": "#FF9C9C"
+  },
+  "cornerScale": 1.1,
+  "glass": false,
+  "coverTint": false,
+  "font": "fonts/sora.ttf"
+ },
+ "sonora": {
+  "gap": 10,
+  "separate": true,
+  "card": {
+   "fill": [
+    "#2EFFFFFF",
+    "#14FFFFFF"
+   ],
+   "border": 1,
+   "line": [
+    "#40FFFFFF",
+    "#0DFFFFFF"
+   ]
+  },
+  "chips": {
+   "fill": [
+    "#2EFFFFFF",
+    "#14FFFFFF"
+   ],
+   "border": 1,
+   "line": [
+    "#40FFFFFF",
+    "#0DFFFFFF"
+   ]
+  },
+  "header": {
+   "fill": [
+    "#F01A3E86",
+    "#F0155E74",
+    "#F06A3A55"
+   ],
+   "angle": 90
+  },
+  "nav": {
+   "fill": [
+    "#F0161C2B",
+    "#F00F131C"
+   ],
+   "border": 1,
+   "line": [
+    "#99FF9A62",
+    "#665A8CFF",
+    "#9945DCD4"
+   ],
+   "lineAngle": 90
+  },
+  "mini": {
+   "fill": [
+    "#F0161C2B",
+    "#F00F131C"
+   ],
+   "border": 1,
+   "line": [
+    "#99FF9A62",
+    "#665A8CFF",
+    "#9945DCD4"
+   ],
+   "lineAngle": 90
+  },
+  "icon": {
+   "fill": [
+    "#2EFFFFFF",
+    "#14FFFFFF"
+   ],
+   "border": 1,
+   "line": [
+    "#40FFFFFF",
+    "#0DFFFFFF"
+   ],
+   "ink": "#F5F7FB"
+  },
+  "badge": {
+   "fill": [
+    "#2EFFFFFF",
+    "#14FFFFFF"
+   ],
+   "border": 1,
+   "line": [
+    "#40FFFFFF",
+    "#0DFFFFFF"
+   ],
+   "corner": 15
+  },
+  "button": {
+   "fill": [
+    "#5FA8FF",
+    "#48DCD0"
+   ],
+   "angle": 90,
+   "ink": "#04202E"
+  },
+  "tonal": {
+   "fill": [
+    "#2EFFFFFF",
+    "#14FFFFFF"
+   ],
+   "border": 1,
+   "line": [
+    "#40FFFFFF",
+    "#0DFFFFFF"
+   ],
+   "ink": "#F5F7FB"
+  },
+  "chip": {
+   "fill": [
+    "#2EFFFFFF",
+    "#14FFFFFF"
+   ],
+   "border": 1,
+   "line": [
+    "#40FFFFFF",
+    "#0DFFFFFF"
+   ],
+   "corner": 18
+  },
+  "chip-on": {
+   "fill": "#F5F7FB",
+   "ink": "#0B0E16",
+   "corner": 18
+  },
+  "pane": {
+   "fill": [
+    "#2EFFFFFF",
+    "#14FFFFFF"
+   ],
+   "border": 1,
+   "line": [
+    "#99FF9A62",
+    "#665A8CFF",
+    "#9945DCD4"
+   ],
+   "lineAngle": 90
+  },
+  "go": {
+   "fill": "#F5F7FB",
+   "icon": 0.48,
+   "shadows": [
+    [
+     0,
+     0,
+     26,
+     2,
+     "#807FD6FF"
+    ]
+   ]
+  },
+  "round": {
+   "fill": [
+    "#2EFFFFFF",
+    "#14FFFFFF"
+   ],
+   "border": 1,
+   "line": [
+    "#40FFFFFF",
+    "#0DFFFFFF"
+   ],
+   "icon": 0.5
+  }
+ },
+ "player": {
+  "background": {
+   "color": "#0B0E16",
+   "layers": [
+    {
+     "type": "image",
+     "image": "img/aurora.webp"
+    },
+    {
+     "type": "image",
+     "image": "img/drift1.webp",
+     "opacity": 0.55,
+     "animation": {
+      "type": "drift",
+      "seconds": 38,
+      "amount": 0.9
+     }
+    },
+    {
+     "type": "image",
+     "image": "img/drift2.webp",
+     "opacity": 0.5,
+     "animation": {
+      "type": "drift",
+      "seconds": 53,
+      "amount": 0.9
+     }
+    }
+   ]
+  },
+  "foreground": "#F5F7FB",
+  "accent": "#7FD6FF",
+  "artwork": {
+   "shape": "rounded",
+   "corner": 28,
+   "size": 0.8
+  },
+  "elements": [
+   {
+    "type": "column",
+    "children": [
+     {
+      "type": "row",
+      "children": [
+       {
+        "type": "button",
+        "action": "collapse",
+        "size": 48,
+        "look": "plain"
+       },
+       {
+        "type": "text",
+        "text": "{clock}",
+        "textSize": 14,
+        "align": "start",
+        "color": "#B4BCCB"
+       },
+       {
+        "type": "button",
+        "action": "menu",
+        "size": 48,
+        "look": "plain"
+       }
+      ],
+      "width": 1,
+      "arrange": "between"
+     },
+     {
+      "type": "spacer",
+      "weight": 0.5
+     },
+     {
+      "type": "artwork",
+      "width": 0.8,
+      "maxWidth": 460,
+      "shrink": true
+     },
+     {
+      "type": "spacer",
+      "weight": 0.5
+     },
+     {
+      "type": "column",
+      "children": [
+       {
+        "type": "row",
+        "children": [
+         {
+          "type": "column",
+          "children": [
+           {
+            "type": "text",
+            "text": "{title}",
+            "textSize": 24,
+            "align": "start",
+            "width": 1,
+            "color": "#F5F7FB",
+            "font": "fonts/sora-bold.ttf"
+           },
+           {
+            "type": "text",
+            "text": "{artist}",
+            "textSize": 15,
+            "align": "start",
+            "width": 1,
+            "color": "#B4BCCB"
+           }
+          ],
+          "weight": 1,
+          "gap": 4,
+          "align": "start"
+         },
+         {
+          "type": "button",
+          "action": "like",
+          "size": 48,
+          "look": "plain"
+         }
+        ],
+        "width": 1,
+        "arrange": "between",
+        "gap": 8
+       },
+       {
+        "type": "column",
+        "children": [
+         {
+          "type": "progress",
+          "style": "line",
+          "seek": true,
+          "thickness": 5,
+          "width": 1,
+          "color": "#7FD6FF",
+          "track": "#33FFFFFF"
+         },
+         {
+          "type": "row",
+          "children": [
+           {
+            "type": "text",
+            "text": "{time}",
+            "textSize": 12,
+            "align": "start",
+            "color": "#B4BCCB"
+           },
+           {
+            "type": "text",
+            "text": "-{left}",
+            "textSize": 12,
+            "align": "start",
+            "color": "#B4BCCB"
+           }
+          ],
+          "width": 1,
+          "arrange": "between"
+         }
+        ],
+        "width": 1
+       },
+       {
+        "type": "row",
+        "children": [
+         {
+          "type": "button",
+          "action": "shuffle",
+          "size": 48,
+          "look": "plain"
+         },
+         {
+          "type": "button",
+          "action": "previous",
+          "size": 58,
+          "look": "round"
+         },
+         {
+          "type": "button",
+          "action": "play",
+          "size": 78,
+          "look": "go",
+          "color": "#0B0E16"
+         },
+         {
+          "type": "button",
+          "action": "next",
+          "size": 58,
+          "look": "round"
+         },
+         {
+          "type": "button",
+          "action": "repeat",
+          "size": 48,
+          "look": "plain"
+         }
+        ],
+        "width": 1,
+        "arrange": "between"
+       }
+      ],
+      "look": "pane",
+      "corner": 32,
+      "padding": 20,
+      "gap": 8,
+      "width": 1
+     },
+     {
+      "type": "row",
+      "children": [
+       {
+        "type": "button",
+        "action": "lyrics",
+        "size": 48,
+        "look": "plain"
+       },
+       {
+        "type": "button",
+        "action": "speed",
+        "size": 48,
+        "look": "plain"
+       },
+       {
+        "type": "button",
+        "action": "best_part",
+        "size": 44,
+        "look": "plain",
+        "when": "bestpart"
+       },
+       {
+        "type": "stack",
+        "children": [
+         {
+          "type": "stack",
+          "children": [
+           {
+            "type": "text",
+            "text": "{quality}",
+            "textSize": 11,
+            "align": "center",
+            "color": "#B4BCCB"
+           }
+          ],
+          "padding": 6,
+          "corner": 12,
+          "borderWidth": 1,
+          "borderColor": "#40FFFFFF"
+         }
+        ],
+        "minHeight": 40,
+        "action": "quality",
+        "when": "quality",
+        "look": "plain"
+       },
+       {
+        "type": "button",
+        "action": "queue",
+        "size": 48,
+        "look": "plain"
+       }
+      ],
+      "width": 0.94,
+      "arrange": "between"
+     }
+    ],
+    "x": 0.5,
+    "y": 0.5,
+    "width": 0.91,
+    "height": 0.97,
+    "gap": 12
+   }
+  ]
+ },
+ "navBar": {
+  "margin": 18,
+  "height": 62,
+  "corner": 31,
+  "background": "#F0121722",
+  "ink": "#B4BCCB",
+  "active": "#F5F7FB",
+  "indicator": "glow",
+  "indicatorColor": "#7FD6FF",
+  "labels": "never"
+ },
+ "miniPlayer": {
+  "background": "#F0121722",
+  "foreground": "#F5F7FB",
+  "corner": 24,
+  "height": 64,
+  "margin": 14
+ },
+ "sheet": {
+  "dim": 0.45,
+  "corner": 30.800000000000004,
+  "surface": "#151B28",
+  "ink": "#F5F7FB",
+  "accent": "#7FD6FF",
+  "borderWidth": 1,
+  "borderColor": "#33FFFFFF"
+ },
+ "menu": {
+  "corner": 17.6,
+  "surface": "#151B28",
+  "ink": "#F5F7FB",
+  "accent": "#7FD6FF",
+  "borderWidth": 1,
+  "borderColor": "#33FFFFFF"
+ },
+ "dialog": {
+  "corner": 28.6,
+  "surface": "#151B28",
+  "ink": "#F5F7FB",
+  "accent": "#7FD6FF",
+  "borderWidth": 1,
+  "borderColor": "#33FFFFFF"
+ },
+ "appBackground": {
+  "type": "image",
+  "image": "img/aurora.webp",
+  "color": "#0B0E16"
+ }
+}

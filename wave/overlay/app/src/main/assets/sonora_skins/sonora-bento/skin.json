@@ -1,0 +1,772 @@
+{
+ "format": 1,
+ "id": "sonora-bento",
+ "name": "Bento Grid",
+ "author": "Sonora",
+ "version": "1.0",
+ "description": "Tiles of every size",
+ "preview": "preview.webp",
+ "theme": {
+  "colors": {
+   "background": "#0D0F12",
+   "surface": "#14171B",
+   "container": "#1B1E24",
+   "ink": "#F3F4F6",
+   "muted": "#9CA3AE",
+   "accent": "#2EC4B6",
+   "onAccent": "#06201D",
+   "line": "#2B3038",
+   "error": "#FF8A80"
+  },
+  "cornerScale": 1.15,
+  "glass": false,
+  "coverTint": false,
+  "font": "fonts/jakarta.ttf"
+ },
+ "sonora": {
+  "gap": 10,
+  "separate": true,
+  "card": {
+   "border": 1,
+   "line": "#1AFFFFFF"
+  },
+  "chips": {
+   "border": 1,
+   "line": "#1AFFFFFF"
+  },
+  "header": {
+   "fill": "#0D0F12"
+  },
+  "icon": {
+   "fill": "#1B1E24",
+   "ink": "#F3F4F6"
+  },
+  "badge": {
+   "fill": "#2A2F37",
+   "corner": 16
+  },
+  "button": {
+   "fill": "#2EC4B6",
+   "ink": "#06201D",
+   "corner": 16
+  },
+  "tonal": {
+   "fill": "#2A2F37",
+   "ink": "#F3F4F6",
+   "corner": 16
+  },
+  "chip": {
+   "fill": "#1B1E24",
+   "corner": 14
+  },
+  "chip-on": {
+   "fill": "#F3F5F7",
+   "ink": "#15181D",
+   "corner": 14
+  },
+  "nav": {
+   "border": 1,
+   "line": "#1AFFFFFF"
+  },
+  "mini": {
+   "border": 1,
+   "line": "#1AFFFFFF"
+  }
+ },
+ "player": {
+  "background": {
+   "type": "color",
+   "color": "#0D0F12"
+  },
+  "foreground": "#F3F4F6",
+  "accent": "#2EC4B6",
+  "artwork": {
+   "shape": "rounded",
+   "corner": 24,
+   "size": 1
+  },
+  "elements": [
+   {
+    "type": "column",
+    "children": [
+     {
+      "type": "row",
+      "children": [
+       {
+        "type": "artwork",
+        "width": 1,
+        "shrink": true
+       },
+       {
+        "type": "column",
+        "children": [
+         {
+          "type": "stack",
+          "children": [
+           {
+            "type": "button",
+            "action": "collapse",
+            "size": 48,
+            "look": "plain",
+            "color": "#F3F4F6"
+           }
+          ],
+          "color": "#1B1E24",
+          "corner": 24,
+          "padding": 0,
+          "weight": 1
+         },
+         {
+          "type": "stack",
+          "children": [
+           {
+            "type": "button",
+            "action": "like",
+            "size": 48,
+            "look": "plain",
+            "color": "#2A0F03"
+           }
+          ],
+          "color": "#FF8552",
+          "corner": 24,
+          "padding": 0,
+          "weight": 1.5
+         },
+         {
+          "type": "stack",
+          "children": [
+           {
+            "type": "button",
+            "action": "menu",
+            "size": 48,
+            "look": "plain",
+            "color": "#F3F4F6"
+           }
+          ],
+          "color": "#1B1E24",
+          "corner": 24,
+          "padding": 0,
+          "weight": 1
+         },
+         {
+          "type": "stack",
+          "children": [
+           {
+            "type": "button",
+            "action": "best_part",
+            "size": 48,
+            "look": "plain",
+            "color": "#F3F4F6"
+           }
+          ],
+          "color": "#1B1E24",
+          "corner": 24,
+          "padding": 0,
+          "weight": 1,
+          "when": "bestpart"
+         }
+        ],
+        "weight": 1,
+        "gap": 8,
+        "height": 0.35
+       }
+      ],
+      "width": 1,
+      "arrange": "between",
+      "gap": 8,
+      "height": 0.35,
+      "shrink": true
+     },
+     {
+      "type": "stack",
+      "children": [
+       {
+        "type": "column",
+        "children": [
+         {
+          "type": "text",
+          "text": "{title}",
+          "textSize": 24,
+          "align": "start",
+          "width": 1,
+          "color": "#15181D",
+          "font": "fonts/jakarta-bold.ttf"
+         },
+         {
+          "type": "text",
+          "text": "{artist}",
+          "textSize": 15,
+          "align": "start",
+          "width": 1,
+          "color": "#525A65"
+         }
+        ],
+        "width": 1,
+        "gap": 2,
+        "align": "start"
+       }
+      ],
+      "color": "#F3F5F7",
+      "corner": 24,
+      "padding": 15,
+      "width": 1
+     },
+     {
+      "type": "stack",
+      "children": [
+       {
+        "type": "column",
+        "children": [
+         {
+          "type": "progress",
+          "style": "line",
+          "seek": true,
+          "thickness": 10,
+          "width": 1,
+          "color": "#06201D",
+          "track": "#5906201D"
+         },
+         {
+          "type": "row",
+          "children": [
+           {
+            "type": "text",
+            "text": "{time}",
+            "textSize": 14,
+            "align": "start",
+            "color": "#06201D",
+            "font": "fonts/jakarta-bold.ttf"
+           },
+           {
+            "type": "stack",
+            "children": [
+             {
+              "type": "stack",
+              "children": [
+               {
+                "type": "text",
+                "text": "{quality}",
+                "textSize": 11,
+                "align": "center",
+                "color": "#06201D"
+               }
+              ],
+              "padding": 6,
+              "corner": 10,
+              "borderWidth": 1,
+              "borderColor": "#8006201D"
+             }
+            ],
+            "minHeight": 40,
+            "action": "quality",
+            "when": "quality",
+            "look": "plain"
+           },
+           {
+            "type": "text",
+            "text": "-{left}",
+            "textSize": 14,
+            "align": "start",
+            "color": "#06201D",
+            "font": "fonts/jakarta-bold.ttf"
+           }
+          ],
+          "width": 1,
+          "arrange": "between"
+         }
+        ],
+        "width": 1
+       }
+      ],
+      "color": "#2EC4B6",
+      "corner": 24,
+      "padding": 8,
+      "width": 1
+     },
+     {
+      "type": "row",
+      "children": [
+       {
+        "type": "stack",
+        "children": [
+         {
+          "type": "button",
+          "action": "previous",
+          "size": 60,
+          "look": "plain",
+          "color": "#F3F4F6"
+         }
+        ],
+        "color": "#1B1E24",
+        "corner": 24,
+        "padding": 0,
+        "weight": 1,
+        "height": 0.13
+       },
+       {
+        "type": "stack",
+        "children": [
+         {
+          "type": "button",
+          "action": "play",
+          "size": 84,
+          "look": "plain",
+          "color": "#2A0F03"
+         }
+        ],
+        "color": "#FF8552",
+        "corner": 24,
+        "padding": 0,
+        "weight": 1.5,
+        "height": 0.13
+       },
+       {
+        "type": "stack",
+        "children": [
+         {
+          "type": "button",
+          "action": "next",
+          "size": 60,
+          "look": "plain",
+          "color": "#F3F4F6"
+         }
+        ],
+        "color": "#1B1E24",
+        "corner": 24,
+        "padding": 0,
+        "weight": 1,
+        "height": 0.13
+       }
+      ],
+      "width": 1,
+      "arrange": "between",
+      "gap": 8
+     },
+     {
+      "type": "row",
+      "children": [
+       {
+        "type": "column",
+        "children": [
+         {
+          "type": "row",
+          "children": [
+           {
+            "type": "stack",
+            "children": [
+             {
+              "type": "button",
+              "action": "shuffle",
+              "size": 48,
+              "look": "plain",
+              "color": "#F3F4F6"
+             }
+            ],
+            "color": "#1B1E24",
+            "corner": 24,
+            "padding": 0,
+            "weight": 1,
+            "height": 0.07
+           },
+           {
+            "type": "stack",
+            "children": [
+             {
+              "type": "button",
+              "action": "repeat",
+              "size": 48,
+              "look": "plain",
+              "color": "#F3F4F6"
+             }
+            ],
+            "color": "#1B1E24",
+            "corner": 24,
+            "padding": 0,
+            "weight": 1,
+            "height": 0.07
+           }
+          ],
+          "width": 1,
+          "arrange": "between",
+          "gap": 8
+         },
+         {
+          "type": "row",
+          "children": [
+           {
+            "type": "stack",
+            "children": [
+             {
+              "type": "button",
+              "action": "lyrics",
+              "size": 48,
+              "look": "plain",
+              "color": "#F3F4F6"
+             }
+            ],
+            "color": "#1B1E24",
+            "corner": 24,
+            "padding": 0,
+            "weight": 1,
+            "height": 0.07
+           },
+           {
+            "type": "stack",
+            "children": [
+             {
+              "type": "button",
+              "action": "speed",
+              "size": 48,
+              "look": "plain",
+              "color": "#F3F4F6"
+             }
+            ],
+            "color": "#1B1E24",
+            "corner": 24,
+            "padding": 0,
+            "weight": 1,
+            "height": 0.07
+           }
+          ],
+          "width": 1,
+          "arrange": "between",
+          "gap": 8
+         }
+        ],
+        "weight": 1,
+        "gap": 8
+       },
+       {
+        "type": "stack",
+        "children": [
+         {
+          "type": "column",
+          "children": [
+           {
+            "type": "text",
+            "text": "Up next",
+            "textSize": 12,
+            "align": "start",
+            "width": 1,
+            "color": "#9CA3AE"
+           },
+           {
+            "type": "text",
+            "text": "{nexttitle}",
+            "textSize": 16,
+            "align": "start",
+            "width": 1,
+            "color": "#F3F4F6",
+            "font": "fonts/jakarta-bold.ttf"
+           },
+           {
+            "type": "text",
+            "text": "{nextartist}",
+            "textSize": 13,
+            "align": "start",
+            "width": 1,
+            "color": "#9CA3AE"
+           }
+          ],
+          "width": 1,
+          "gap": 2,
+          "align": "start"
+         }
+        ],
+        "color": "#1B1E24",
+        "corner": 24,
+        "padding": 15,
+        "weight": 1,
+        "height": 0.15,
+        "action": "queue",
+        "look": "plain"
+       }
+      ],
+      "width": 1,
+      "arrange": "between",
+      "gap": 8
+     }
+    ],
+    "x": 0.5,
+    "y": 0.5,
+    "width": 0.94,
+    "height": 0.98,
+    "gap": 8,
+    "arrange": "center"
+   }
+  ]
+ },
+ "navBar": {
+  "margin": 14,
+  "height": 64,
+  "corner": 26,
+  "background": "#1B1E24",
+  "ink": "#9CA3AE",
+  "active": "#06201D",
+  "indicator": "pill",
+  "indicatorColor": "#2EC4B6",
+  "labels": "never"
+ },
+ "miniPlayer": {
+  "background": "#1B1E24",
+  "foreground": "#F3F4F6",
+  "corner": 24,
+  "height": 64,
+  "margin": 14
+ },
+ "sheet": {
+  "dim": 0.45,
+  "corner": 32.199999999999996,
+  "surface": "#191C21",
+  "ink": "#F3F4F6",
+  "accent": "#2EC4B6"
+ },
+ "menu": {
+  "corner": 18.4,
+  "surface": "#191C21",
+  "ink": "#F3F4F6",
+  "accent": "#2EC4B6"
+ },
+ "dialog": {
+  "corner": 29.9,
+  "surface": "#191C21",
+  "ink": "#F3F4F6",
+  "accent": "#2EC4B6"
+ },
+ "pages": [
+  {
+   "id": "home",
+   "replace": "home",
+   "title": "Sonora",
+   "blocks": [
+    {
+     "type": "row",
+     "gap": 10,
+     "blocks": [
+      {
+       "type": "card",
+       "background": "#2EC4B6",
+       "color": "#06201D",
+       "go": "liked",
+       "corner": 26,
+       "padding": 18,
+       "gap": 2,
+       "blocks": [
+        {
+         "type": "space",
+         "height": 96
+        },
+        {
+         "type": "heading",
+         "text": "Liked songs",
+         "size": 26,
+         "color": "#06201D"
+        },
+        {
+         "type": "text",
+         "text": "Your favourites",
+         "size": 13,
+         "color": "#06201D"
+        }
+       ],
+       "weight": 1.25
+      },
+      {
+       "type": "column",
+       "gap": 10,
+       "weight": 1,
+       "blocks": [
+        {
+         "type": "card",
+         "background": "#FF8552",
+         "color": "#2A0F03",
+         "go": "downloads",
+         "corner": 26,
+         "padding": 18,
+         "gap": 2,
+         "blocks": [
+          {
+           "type": "space",
+           "height": 1
+          },
+          {
+           "type": "heading",
+           "text": "Downloads",
+           "size": 18,
+           "color": "#2A0F03"
+          },
+          {
+           "type": "text",
+           "text": "Offline",
+           "size": 13,
+           "color": "#2A0F03"
+          }
+         ]
+        },
+        {
+         "type": "card",
+         "background": "#1B1E24",
+         "color": "#F3F4F6",
+         "go": "local",
+         "corner": 26,
+         "padding": 18,
+         "gap": 2,
+         "blocks": [
+          {
+           "type": "space",
+           "height": 1
+          },
+          {
+           "type": "heading",
+           "text": "On this phone",
+           "size": 18,
+           "color": "#F3F4F6"
+          },
+          {
+           "type": "text",
+           "text": "Local files",
+           "size": 13,
+           "color": "#F3F4F6"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "space",
+     "height": 2
+    },
+    {
+     "type": "row",
+     "gap": 10,
+     "blocks": [
+      {
+       "type": "card",
+       "background": "#F3F5F7",
+       "color": "#15181D",
+       "go": "search",
+       "corner": 26,
+       "padding": 18,
+       "gap": 2,
+       "blocks": [
+        {
+         "type": "space",
+         "height": 26
+        },
+        {
+         "type": "heading",
+         "text": "Search",
+         "size": 18,
+         "color": "#15181D"
+        },
+        {
+         "type": "text",
+         "text": "Songs, albums",
+         "size": 13,
+         "color": "#15181D"
+        }
+       ]
+      },
+      {
+       "type": "card",
+       "background": "#1B1E24",
+       "color": "#F3F4F6",
+       "go": "stats",
+       "corner": 26,
+       "padding": 18,
+       "gap": 2,
+       "blocks": [
+        {
+         "type": "space",
+         "height": 26
+        },
+        {
+         "type": "heading",
+         "text": "Stats",
+         "size": 18,
+         "color": "#F3F4F6"
+        },
+        {
+         "type": "text",
+         "text": "Your listening",
+         "size": 13,
+         "color": "#F3F4F6"
+        }
+       ]
+      },
+      {
+       "type": "card",
+       "background": "#1B1E24",
+       "color": "#F3F4F6",
+       "go": "discover",
+       "corner": 26,
+       "padding": 18,
+       "gap": 2,
+       "blocks": [
+        {
+         "type": "space",
+         "height": 26
+        },
+        {
+         "type": "heading",
+         "text": "Discover",
+         "size": 18,
+         "color": "#F3F4F6"
+        },
+        {
+         "type": "text",
+         "text": "Something new",
+         "size": 13,
+         "color": "#F3F4F6"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "card",
+     "background": "#1B1E24",
+     "corner": 26,
+     "padding": 14,
+     "gap": 6,
+     "blocks": [
+      {
+       "type": "songs",
+       "text": "Played lately",
+       "source": "recent",
+       "layout": "row",
+       "limit": 12,
+       "height": 104,
+       "corner": 16
+      }
+     ]
+    },
+    {
+     "type": "card",
+     "background": "#1B1E24",
+     "corner": 26,
+     "padding": 14,
+     "gap": 6,
+     "blocks": [
+      {
+       "type": "songs",
+       "text": "On repeat",
+       "source": "top",
+       "layout": "list",
+       "limit": 4,
+       "corner": 12
+      }
+     ]
+    },
+    {
+     "type": "speeddial"
+    },
+    {
+     "type": "feed"
+    }
+   ]
+  }
+ ]
+}

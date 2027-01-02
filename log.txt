@@ -1,0 +1,24 @@
+Success
+themes/work/f.xml: 1 file pushed, 0 skipped. 2.6 MB/s (142 bytes in 0.000s)
+  tap Allow (894 1424)
+  tap Continue as Guest (582 1329)
+  no Allow Close app Wait
+  no Continue as Guest
+  tap Allow (860 789)
+  no Allow Close Not now Skip
+  tap Don't show again (479 1270)
+  tap OK, thanks (765 1596)
+themes/work/demo/./: 6 files pushed, 0 skipped. 47.4 MB/s (14426705 bytes in 0.290s)
+== dark
+themes/work/skins/sonora-dark/: 1 file pushed, 0 skipped. 0.2 MB/s (8760 bytes in 0.044s)
+themes/work/s.xml: 1 file pushed, 0 skipped. 1.6 MB/s (213 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 21.5 MB/s (2250 bytes in 0.000s)
+  tap Library (900 2255)
+  tap Feed (180 2255)
+  tap Settings (302 1696)
+  tap Evening Light (325 2050)
+  tap Play (228 1053)
+  tap Lyrics (117 2240)
+error: closed
+adb: device offline
+- waiting for device -

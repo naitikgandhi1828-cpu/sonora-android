@@ -1,0 +1,55 @@
+# Shows every Sonora theme on an emulator, with the themes as they are on
+# sonora-wave-next (no rebuild needed for a change to a theme's own files).
+# Results -> branch `sonora-wave-themes`.
+name: Sonora themes
+
+on:
+  push:
+    branches: [ sonora-wave-decompile ]
+    paths: [ "themes/**", ".github/workflows/themes.yml" ]
+
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: App and themes
+        run: |
+          set -ex
+          mkdir -p themes/work/skins
+          git fetch -q --depth=1 origin sonora-wave-next-builds
+          F=$(git ls-tree --name-only FETCH_HEAD | grep '^SonoraPlus.*apk$'); git show "FETCH_HEAD:$F" > themes/work/app.apk
+          git fetch -q --depth=1 origin sonora-wave-next
+          git archive FETCH_HEAD:wave/overlay/app/src/main/assets/sonora_skins | tar x -C themes/work/skins
+          ls -la themes/work themes/work/skins
+          python3 -m pip install -q numpy pillow || python3 -m pip install -q --break-system-packages numpy pillow
+      - name: Run on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash themes/run.sh
+      - name: Publish
+        if: always()
+        run: |
+          mkdir pub && cp -r themes/out/* pub/ 2>/dev/null || echo "no output" > pub/log.txt
+          cd pub && git init -q -b sonora-wave-themes
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Themes on an emulator"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:sonora-wave-themes

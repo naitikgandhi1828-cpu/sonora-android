@@ -1,0 +1,470 @@
+Success
+  no Allow Close app Wait
+  no Continue as Guest
+  no Allow OK, thanks Close Not now Skip
+themes/work/demo/./: 6 files pushed, 0 skipped. 73.3 MB/s (14426705 bytes in 0.188s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+== aurora
+themes/work/skins/sonora-aurora/: 7 files pushed, 0 skipped. 4.6 MB/s (227994 bytes in 0.047s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 3.1 MB/s (219 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 17.7 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Library
+  no Feed
+  no Settings
+  no Evening Light
+  no Play
+  no Lyrics
+== bento
+themes/work/skins/sonora-bento/: 4 files pushed, 0 skipped. 1.9 MB/s (146857 bytes in 0.073s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 1.7 MB/s (216 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 22.1 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Library
+  no Feed
+  no Settings
+  no Evening Light
+  no Play
+  no Lyrics
+== brutal
+themes/work/skins/sonora-brutal/: 5 files pushed, 0 skipped. 3.1 MB/s (147653 bytes in 0.046s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 3.0 MB/s (219 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 37.5 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Library
+  no Feed
+  no Settings
+  no Evening Light
+  no Play
+  no Lyrics
+== clay
+themes/work/skins/sonora-clay/: 3 files pushed, 0 skipped. 1.1 MB/s (53334 bytes in 0.048s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 4.1 MB/s (213 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 36.2 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Library
+  no Feed
+  no Settings
+  no Evening Light
+  no Play
+  no Lyrics
+== dark
+themes/work/skins/sonora-dark/: 1 file pushed, 0 skipped. 3.5 MB/s (8760 bytes in 0.002s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 2.3 MB/s (213 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 19.1 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Library
+  no Feed
+  no Settings
+  no Evening Light
+  no Play
+  no Lyrics
+== flat
+themes/work/skins/sonora-flat/: 5 files pushed, 0 skipped. 1.4 MB/s (146465 bytes in 0.100s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 2.5 MB/s (213 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 26.9 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Library
+  no Feed
+  no Settings
+  no Evening Light
+  no Play
+  no Lyrics
+== glass
+themes/work/skins/sonora-glass/: 2 files pushed, 0 skipped. 0.8 MB/s (35626 bytes in 0.045s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 2.4 MB/s (216 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 20.4 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Library
+  no Feed
+  no Settings
+  no Evening Light
+  no Play
+  no Lyrics
+== material
+themes/work/skins/sonora-material/: 1 file pushed, 0 skipped. 0.5 MB/s (8885 bytes in 0.017s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 2.5 MB/s (225 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 18.9 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Library
+  no Feed
+  no Settings
+  no Evening Light
+  no Play
+  no Lyrics
+== mono
+themes/work/skins/sonora-mono/: 5 files pushed, 0 skipped. 2.0 MB/s (120952 bytes in 0.057s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 1.7 MB/s (213 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 27.6 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Library
+  no Feed
+  no Settings
+  no Evening Light
+  no Play
+  no Lyrics
+== neu
+themes/work/skins/sonora-neu/: 1 file pushed, 0 skipped. 3.1 MB/s (9691 bytes in 0.003s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 3.0 MB/s (210 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 20.9 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Library
+  no Feed
+  no Settings
+  no Evening Light
+  no Play
+  no Lyrics
+== neubrutal
+themes/work/skins/sonora-neubrutal/: 5 files pushed, 0 skipped. 1.0 MB/s (134020 bytes in 0.128s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 2.2 MB/s (228 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 15.8 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Library
+  no Feed
+  no Settings
+  no Evening Light
+  no Play
+  no Lyrics
+== retro
+themes/work/skins/sonora-retro/: 6 files pushed, 0 skipped. 2.0 MB/s (141017 bytes in 0.068s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 3.2 MB/s (216 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 25.7 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Library
+  no Feed
+  no Settings
+  no Evening Light
+  no Play
+  no Lyrics
+== skeuo
+themes/work/skins/sonora-skeuo/: 6 files pushed, 0 skipped. 0.9 MB/s (167986 bytes in 0.182s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 2.8 MB/s (216 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 26.1 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Library
+  no Feed
+  no Settings
+  no Evening Light
+  no Play
+  no Lyrics
+== spatial
+themes/work/skins/sonora-spatial/: 4 files pushed, 0 skipped. 2.1 MB/s (103453 bytes in 0.048s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 2.2 MB/s (222 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 26.7 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Library
+  no Feed
+  no Settings
+  no Evening Light
+  no Play
+  no Lyrics
+themes/work/skins/sonora-aurora/: 7 files pushed, 0 skipped. 1.9 MB/s (227994 bytes in 0.115s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 2.8 MB/s (219 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 32.4 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Evening Light
+  no Play
+themes/work/skins/sonora-bento/: 4 files pushed, 0 skipped. 2.6 MB/s (146857 bytes in 0.054s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 2.8 MB/s (216 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 28.8 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Evening Light
+  no Play
+themes/work/skins/sonora-brutal/: 5 files pushed, 0 skipped. 1.9 MB/s (147653 bytes in 0.075s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 2.9 MB/s (219 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 34.9 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Evening Light
+  no Play
+themes/work/skins/sonora-clay/: 3 files pushed, 0 skipped. 3.0 MB/s (53334 bytes in 0.017s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 2.2 MB/s (213 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 35.0 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Evening Light
+  no Play
+themes/work/skins/sonora-dark/: 1 file pushed, 0 skipped. 1.3 MB/s (8760 bytes in 0.007s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 3.1 MB/s (213 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 27.3 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Evening Light
+  no Play
+themes/work/skins/sonora-flat/: 5 files pushed, 0 skipped. 2.8 MB/s (146465 bytes in 0.049s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 2.5 MB/s (213 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 35.1 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Evening Light
+  no Play
+themes/work/skins/sonora-glass/: 2 files pushed, 0 skipped. 5.8 MB/s (35626 bytes in 0.006s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 1.3 MB/s (216 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 24.2 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Evening Light
+  no Play
+themes/work/skins/sonora-material/: 1 file pushed, 0 skipped. 0.2 MB/s (8885 bytes in 0.045s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 3.8 MB/s (225 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 28.0 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Evening Light
+  no Play
+themes/work/skins/sonora-mono/: 5 files pushed, 0 skipped. 2.6 MB/s (120952 bytes in 0.044s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 0.1 MB/s (213 bytes in 0.003s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 32.6 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Evening Light
+  no Play
+themes/work/skins/sonora-neu/: 1 file pushed, 0 skipped. 0.6 MB/s (9691 bytes in 0.014s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 3.4 MB/s (210 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 37.7 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Evening Light
+  no Play
+themes/work/skins/sonora-neubrutal/: 5 files pushed, 0 skipped. 2.6 MB/s (134020 bytes in 0.050s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 4.4 MB/s (228 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 27.2 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Evening Light
+  no Play
+themes/work/skins/sonora-retro/: 6 files pushed, 0 skipped. 2.5 MB/s (141017 bytes in 0.054s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 2.8 MB/s (216 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 26.7 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Evening Light
+  no Play
+themes/work/skins/sonora-skeuo/: 6 files pushed, 0 skipped. 2.9 MB/s (167986 bytes in 0.056s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 3.1 MB/s (216 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 32.6 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Evening Light
+  no Play
+themes/work/skins/sonora-spatial/: 4 files pushed, 0 skipped. 1.9 MB/s (103453 bytes in 0.052s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+themes/work/s.xml: 1 file pushed, 0 skipped. 3.6 MB/s (222 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 30.7 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Evening Light
+  no Play
+themes/work/s.xml: 1 file pushed, 0 skipped. 2.2 MB/s (180 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 36.2 MB/s (2250 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+  no Settings
+  no Themes
+  no Flat
+  no Neubrutalism Aurora Dark Mode
+total 128
+drwxrwxrwx 16 u0_a192 u0_a192 4096 2027-01-02 18:16 .
+drwxrwx--x  9 u0_a192 u0_a192 4096 2027-01-02 18:17 ..
+drwxrwxr-x  4 u0_a192 u0_a192 4096 2027-01-02 18:09 sonora-aurora
+drwxrwxr-x  3 u0_a192 u0_a192 4096 2027-01-02 18:09 sonora-bento
+drwxrwxr-x  3 u0_a192 u0_a192 4096 2027-01-02 18:10 sonora-brutal
+drwxrwxr-x  3 u0_a192 u0_a192 4096 2027-01-02 18:11 sonora-clay
+drwxrwxr-x  2 u0_a192 u0_a192 4096 2027-01-02 18:11 sonora-dark
+drwxrwxr-x  4 u0_a192 u0_a192 4096 2027-01-02 18:12 sonora-flat
+drwxrwxr-x  3 u0_a192 u0_a192 4096 2027-01-02 18:12 sonora-glass
+drwxrwxr-x  2 u0_a192 u0_a192 4096 2027-01-02 18:13 sonora-material
+drwxrwxr-x  4 u0_a192 u0_a192 4096 2027-01-02 18:13 sonora-mono
+drwxrwxr-x  2 u0_a192 u0_a192 4096 2027-01-02 18:14 sonora-neu
+drwxrwxr-x  3 u0_a192 u0_a192 4096 2027-01-02 18:15 sonora-neubrutal
+drwxrwxr-x  4 u0_a192 u0_a192 4096 2027-01-02 18:15 sonora-retro
+drwxrwxr-x  4 u0_a192 u0_a192 4096 2027-01-02 18:16 sonora-skeuo
+drwxrwxr-x  4 u0_a192 u0_a192 4096 2027-01-02 18:16 sonora-spatial

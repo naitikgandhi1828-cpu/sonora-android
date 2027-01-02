@@ -1,0 +1,72 @@
+restarting adbd as root
+Success
+themes/work/f.xml: 1 file pushed, 0 skipped. 1.6 MB/s (142 bytes in 0.000s)
+  tap Allow (894 1424)
+  tap Continue as Guest (582 1329)
+  no Allow Close app Wait
+  no Continue as Guest
+  tap Allow (860 789)
+  no Allow Close Not now Skip
+  tap Don't show again (479 1270)
+  tap OK, thanks (765 1596)
+themes/work/demo/./: 6 files pushed, 0 skipped. 61.2 MB/s (14426705 bytes in 0.225s)
+== aurora
+themes/work/skins/sonora-aurora/: 7 files pushed, 0 skipped. 4.7 MB/s (227992 bytes in 0.046s)
+themes/work/s.xml: 1 file pushed, 0 skipped. 1.2 MB/s (219 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 23.1 MB/s (2250 bytes in 0.000s)
+  tap Library (868 2223)
+  tap Feed (211 2223)
+  tap Settings (313 1681)
+  tap Evening Light (341 1985)
+  tap Play (228 1053)
+  tap Lyrics (112 2241)
+== bento
+themes/work/skins/sonora-bento/: 4 files pushed, 0 skipped. 2.6 MB/s (146857 bytes in 0.053s)
+themes/work/s.xml: 1 file pushed, 0 skipped. 1.9 MB/s (216 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 22.4 MB/s (2250 bytes in 0.000s)
+  tap Library (875 2221)
+  tap Feed (205 2221)
+  no Settings
+  no Evening Light
+  no Play
+  no Lyrics
+== brutal
+themes/work/skins/sonora-brutal/: 5 files pushed, 0 skipped. 1.4 MB/s (147653 bytes in 0.097s)
+themes/work/s.xml: 1 file pushed, 0 skipped. 2.1 MB/s (219 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 11.3 MB/s (2250 bytes in 0.000s)
+  tap Library (900 2290)
+  tap Feed (180 2290)
+  tap Settings (303 1735)
+  tap Evening Light (294 2053)
+  tap Play (227 1047)
+  tap Lyrics (454 2116)
+== clay
+themes/work/skins/sonora-clay/: 3 files pushed, 0 skipped. 1.0 MB/s (53334 bytes in 0.050s)
+themes/work/s.xml: 1 file pushed, 0 skipped. 1.5 MB/s (213 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 20.9 MB/s (2250 bytes in 0.000s)
+  tap Library (868 2218)
+  tap Feed (211 2218)
+  tap Settings (300 1648)
+  tap Evening Light (331 1972)
+  tap Play (227 1049)
+  tap Lyrics (146 2223)
+themes/work/skins/sonora-aurora/: 7 files pushed, 0 skipped. 4.4 MB/s (227992 bytes in 0.050s)
+themes/work/s.xml: 1 file pushed, 0 skipped. 3.1 MB/s (219 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 29.3 MB/s (2250 bytes in 0.000s)
+  tap Evening Light (293 959)
+  tap Play (183 852)
+themes/work/skins/sonora-bento/: 4 files pushed, 0 skipped. 2.9 MB/s (146857 bytes in 0.048s)
+themes/work/s.xml: 1 file pushed, 0 skipped. 0.6 MB/s (216 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 24.8 MB/s (2250 bytes in 0.000s)
+  tap Evening Light (283 955)
+  tap Play (361 951)
+themes/work/skins/sonora-brutal/: 5 files pushed, 0 skipped. 10.0 MB/s (147653 bytes in 0.014s)
+themes/work/s.xml: 1 file pushed, 0 skipped. 2.7 MB/s (219 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 20.7 MB/s (2250 bytes in 0.000s)
+  tap Evening Light (255 1011)
+  tap Play (361 971)
+themes/work/skins/sonora-clay/: 3 files pushed, 0 skipped. 1.0 MB/s (53334 bytes in 0.053s)
+themes/work/s.xml: 1 file pushed, 0 skipped. 2.3 MB/s (213 bytes in 0.000s)
+themes/work/q.xml: 1 file pushed, 0 skipped. 22.5 MB/s (2250 bytes in 0.000s)
+  tap Evening Light (283 949)
+  tap Play (182 836)

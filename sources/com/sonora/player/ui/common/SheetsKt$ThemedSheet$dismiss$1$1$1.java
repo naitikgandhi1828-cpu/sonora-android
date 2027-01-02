@@ -1,0 +1,61 @@
+package com.sonora.player.ui.common;
+
+import androidx.compose.material3.SheetState;
+import kotlin.ResultKt;
+import kotlin.Unit;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.intrinsics.CoroutineSingletons;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function2;
+import kotlinx.coroutines.CoroutineScope;
+
+/* loaded from: classes.dex */
+public final class SheetsKt$ThemedSheet$dismiss$1$1$1 extends SuspendLambda implements Function2 {
+    public final /* synthetic */ boolean[] $closing;
+    public final /* synthetic */ SheetState $sheetState;
+    public int label;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public SheetsKt$ThemedSheet$dismiss$1$1$1(SheetState sheetState, boolean[] zArr, Continuation continuation) {
+        super(2, continuation);
+        this.$sheetState = sheetState;
+        this.$closing = zArr;
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Continuation create(Object obj, Continuation continuation) {
+        return new SheetsKt$ThemedSheet$dismiss$1$1$1(this.$sheetState, this.$closing, continuation);
+    }
+
+    @Override // kotlin.jvm.functions.Function2
+    public final Object invoke(Object obj, Object obj2) {
+        return ((SheetsKt$ThemedSheet$dismiss$1$1$1) create((CoroutineScope) obj, (Continuation) obj2)).invokeSuspend(Unit.INSTANCE);
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Object invokeSuspend(Object obj) {
+        CoroutineSingletons coroutineSingletons = CoroutineSingletons.COROUTINE_SUSPENDED;
+        int i = this.label;
+        boolean[] zArr = this.$closing;
+        try {
+            if (i == 0) {
+                ResultKt.throwOnFailure(obj);
+                SheetState sheetState = this.$sheetState;
+                this.label = 1;
+                if (sheetState.hide(this) == coroutineSingletons) {
+                    return coroutineSingletons;
+                }
+            } else {
+                if (i != 1) {
+                    throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+                }
+                ResultKt.throwOnFailure(obj);
+            }
+            zArr[0] = false;
+            return Unit.INSTANCE;
+        } catch (Throwable th) {
+            zArr[0] = false;
+            throw th;
+        }
+    }
+}

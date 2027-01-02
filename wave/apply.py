@@ -68,6 +68,131 @@ SONORA_ICON = """<?xml version="1.0" encoding="utf-8"?>
 """
 
 
+def themes(app, src):
+    """Sonora's 14 themes: LastWave skins (assets/sonora_skins) plus looks its skins lack (ui/sonora/SonoraLooks.kt).
+
+    All best effort: without an anchor a theme only looks plainer there.
+    """
+    U = "com.lastwave.app.ui.sonora."
+    ui = src / "ui"
+    soft = lambda path, change: edit(path, change, required=False) if path.is_file() else warnings.append(f"{path.name}: gone")
+
+    # The app's start: themes in use follow the app's version, before LastWave reads them.
+    edit(src / "LastWaveApplication.kt", lambda t: sub1(
+        r"(\n([ \t]*)super\.onCreate\(\)\n)", rf"\n\2{PKG}.SonoraThemes.onAppStart(this)\1", t, "themes at start"))
+    # Settings: "Themes" on top, inside the first item (search scrolls by position).
+    edit(ui / "settings/SettingsScreen.kt", lambda t: sub1(
+        r'(\n([ \t]*)SduiSlot\("settings"[^\n]*\n)', rf"\1\2{U}SonoraThemesRow()\n", t, "Themes row"))
+
+    # Cards, and the rows that clip themselves.
+    def cards(t):
+        t, n = re.subn(r"(\n[ \t]*modifier = )(if \(wash == null\) modifier else modifier\.background\(wash, shape\)),",
+                       r"\1(\2).sonoraCard(shape, colors.containerColor),", t)
+        t, m = re.subn(r"(\n[ \t]*colors = )(if \(wash == null\) colors else colors\.copy\(containerColor = Color\.Transparent\)),",
+                       r"\1sonoraCardColors(\2),", t)
+        if n != 2 or m != 2:
+            raise LookupError("anchor not found: SkinCard")
+        return t.replace("\nimport ", f"\nimport {U}sonoraCard\nimport {U}sonoraCardColors\nimport ", 1)
+    soft(ui / "skin/SkinCard.kt", cards)
+
+    def rows(t):
+        t, n = re.subn(r"(\n[ \t]*)(\.settingHighlightGlow\([^\n]*shape = shape\)\n[ \t]*\.clip\(shape\))", rf"\1.then({U}sonoraRowShadow(shape))\1\2", t)
+        t = re.sub(r"\.clip\(IconBadgeShape\)\s*\.background\(container\)", ".sonoraBadge(IconBadgeShape, container)", t)
+        t = sub1(r"gap = if \(LocalIosTheme\.current\) 5\.dp else 2\.dp", f"gap = {U}sonoraGap() ?: if (LocalIosTheme.current) 5.dp else 2.dp", t, "settings gap")
+        if n == 0:
+            raise LookupError("anchor not found: settings rows")
+        return t.replace("\nimport ", f"\nimport {U}sonoraBadge\nimport ", 1)
+    soft(ui / "settings/SettingsCommonComponents.kt", rows)
+
+    def groups(t):
+        t = sub1(r"(val GroupGap @Composable @ReadOnlyComposable get\(\) = )", rf"\1{U}sonoraGap() ?: ", t, "group gap")
+        t = sub1(r"(\n\): Shape = )(if \(LocalIosTheme\.current)", rf"\1if ({U}sonoraSeparate()) SkinCornerShape(outerRadius) else \2", t, "group shape")
+        t = re.sub(r"\.clip\(GroupIconBadgeShape\)\s*\.background\(container\)", ".sonoraBadge(GroupIconBadgeShape, container)", t)
+        return t.replace("\nimport ", f"\nimport {U}sonoraBadge\nimport ", 1)
+    soft(ui / "common/ExpressiveGroup.kt", groups)
+
+    # Home's sections, its chips and covers, the Skins page's rows.
+    def section(t):
+        m = re.search(r"\ninternal fun HomeContainerSection\(.*?\n\}\n", t, re.S)
+        if not m:
+            raise LookupError("anchor not found: Home sections")
+        body = sub1(r"\n    Surface\(", f"\n    {U}SonoraSurface(", m.group(0), "Home section surface")
+        body = sub1(r"\.padding\(bottom = 3\.dp\)", f".padding(bottom = {U}sonoraGap() ?: 3.dp)", body, "Home section gap")
+        body = sub1(r"\n        shape = shape,", f"\n        shape = if ({U}sonoraSeparate()) SkinCornerShape(24.dp) else shape,", body, "Home section shape")
+        return t[:m.start()] + body + t[m.end():]
+    soft(ui / "feed/FeedShelves.kt", section)
+    soft(ui / "feed/FeedTiles.kt", lambda t: sub1(
+        r"(internal fun PinnedChipsBar\((?:[^\n]*\n)+?    )Surface\(", rf'\1{U}SonoraSurface(look = "chips", ', t, "Home chips"))
+    soft(ui / "feed/cards/CardPrimitives.kt", lambda t: sub1(
+        r"(internal fun CardArtwork\((?:[^\n]*\n)+?    )Surface\(", rf'\1{U}SonoraSurface(look = "cover", ', t, "covers"))
+    soft(ui / "skin/MarketplaceScreen.kt", lambda t: sub1(
+        r"(internal fun MarketSegment\((?:[^\n]*\n)+?    )Surface\(", rf"\1{U}SonoraSurface(", t, "Skins page rows"))
+
+    # The page header: its own look and ink.
+    def header(t):
+        m = re.search(r"\nfun ExpressiveHeader\(\n(.*?)\n\) \{\n", t, re.S)
+        if not m:
+            raise LookupError("anchor not found: page header")
+        names = re.findall(r"^    (\w+): ", m.group(1), re.M)
+        wrap = ("\nfun ExpressiveHeader(\n" + m.group(1) + "\n) = " + U + "SonoraHeaderInk {\n    ExpressiveHeaderBar(" +
+                ", ".join(f"{n} = {n}" for n in names) + ")\n}\n\n@Composable\nprivate fun ExpressiveHeaderBar(\n" + m.group(1) + "\n) {\n")
+        t = t[:m.start()] + wrap + t[m.end():]
+        t = sub1(r"(\n([ \t]*)Surface\(\n[ \t]*shape = if \(isTransparent\) RectangleShape else HeaderShape,\n[ \t]*color = )resolvedContainerColor,",
+                 rf'\n\2val sonoraHeader = {U}sonoraLook("header").takeUnless {{ isCustomColor }}\1if (sonoraHeader != null) Color.Transparent else resolvedContainerColor,', t, "header surface")
+        t = sub1(r"shadowElevation = if \(useGlass \|\|", "shadowElevation = if (sonoraHeader != null || useGlass ||", t, "header shadow")
+        t = sub1(r"(\n([ \t]*)\.clip\(if \(isTransparent\) RectangleShape else HeaderShape\))",
+                 rf"\n\2.then(if (sonoraHeader != null) {U}sonoraHeaderBar(sonoraHeader, HeaderShape, resolvedContainerColor) else Modifier)\1", t, "header look")
+        return t
+    soft(ui / "common/ExpressiveHeader.kt", header)
+
+    # Bars: tabs and mini player.
+    soft(ui / "shell/SkinNavBar.kt", lambda t: sub1(
+        r"(private fun Modifier\.navSurface\([^\n]*\{\n([ \t]*)val scheme = MaterialTheme\.colorScheme\n)",
+        rf'\1\2{U}sonoraBar(skin, "nav", shape, spec.background?.toColor() ?: scheme.surfaceContainer)?.let {{ return this.then(it).clip(shape) }}\n', t, "tab bar"))
+    soft(ui / "skin/SkinMiniPlayer.kt", lambda t: sub1(
+        r"(\n[ \t]*)Modifier\.clip\(shape\)\.background\(fill\)(\n)",
+        rf'\1{U}sonoraBar(skin, "mini", shape, fill)?.clip(shape) ?: Modifier.clip(shape).background(fill)\2', t, "mini player"))
+
+    # Sonora's own pictures and gradients are made to be read on; only a stranger's are dimmed.
+    soft(ui / "skin/SkinAppBackground.kt", lambda t: sub1(
+        r"(\n[ \t]*)(maxOf\(bg\.dim, readableDim\()", r'\1if (skin.id.startsWith("sonora-")) bg.dim else \2', t, "background dim"))
+
+    # Now Playing: `look` on any part, and taps that give instead of flashing a square.
+    ok = (soft(src / "data/skin/Skin.kt", lambda t: sub1(
+              r"(\n([ \t]*)val toggle: String\? = null,\n)", r"\1\2/** One of a Sonora theme's looks. */\n\2val look: String? = null,\n", t, "element look"))
+          and soft(src / "data/skin/SkinParser.kt", lambda t: sub1(
+              r'(\n([ \t]*)toggle = toggle\(o\.string\("action"\)\),\n)', r'\1\2look = o.string("look")?.take(32),\n', t, "element look read")))
+    if ok:
+        soft(ui / "skin/SkinFreePage.kt", lambda t: sub1(
+            r"\.then\(if \(onTap != null\) (Modifier\.clickable\(role = Role\.Button, onClickLabel = label, onClick = onTap\)) else Modifier\)",
+            rf".then(if (onTap == null) Modifier else if (element.look != null) {U}sonoraTap(label, onTap) else \1)", t, "player taps"))
+
+        def blocks(t):
+            t = sub1(r"(\n([ \t]*))if \(fill != null\) surface = surface\.background\(fill, shape\)",
+                     rf"\1val sonora = {U}sonoraPart(page.skin, element.look, shape, element.color?.toColor())\1if (sonora != null) surface = surface.then(sonora)"
+                     rf"\1else if (fill != null) surface = surface.background(fill, shape)", t, "player surfaces")
+            t = sub1(r"Box\(Modifier\.size\(maxOf\(size, 48\.dp\)\), contentAlignment",
+                     f"Box(Modifier.size(maxOf(size, 48.dp)).then({U}sonoraButton(page.skin, element.look, element.corner)), contentAlignment", t, "player buttons")
+            return sub1(r"(tint = [^\n]*\n[ \t]*modifier = Modifier\.size\(size \* )0\.6f\)", rf"\1{U}sonoraIconShare(page.skin, element.look))", t, "player icons")
+        soft(ui / "skin/SkinBlockViews.kt", blocks)
+
+    # Material's buttons and chips, everywhere.
+    names = ("Button", "FilledTonalButton", "OutlinedButton", "FilledTonalIconButton", "FilterChip")
+    for f in src.rglob("*.kt"):
+        if f.name == "SonoraControls.kt":
+            continue
+        text = f.read_bytes().decode("utf-8")
+        star = re.search(r"\nimport androidx\.compose\.material3\.\*\r?\n", text)
+        new = text
+        for n in names:
+            new = re.sub(rf"(\nimport )androidx\.compose\.material3\.{n}(\r?\n)", rf"\1{U}{n}\2", new)
+            new = re.sub(rf"(?<![\w.])androidx\.compose\.material3\.{n}\(", f"{U}{n}(", new)
+            if star and re.search(rf"(?<![\w.]){n}\(", new):
+                new = new.replace(star.group(0), star.group(0).replace("androidx.compose.material3.*", U + n) + star.group(0)[1:], 1)
+        if new != text:
+            f.write_bytes(new.encode("utf-8"))
+
+
 def main(root, rev, flavor="wave"):
     root = Path(root)
     app = root / "app"
@@ -419,6 +544,8 @@ def main(root, rev, flavor="wave"):
     b = edit(src / "ui/player/AudioControlsSheet.kt", sheet, required=False)
     if not (a or b):
         sys.exit("apply.py: no entry point for Sonora Sound could be added")
+
+    themes(app, src)
 
     # 3. Upstream's CI needs LastWave's secrets and would also block pushing this tree.
     shutil.rmtree(root / ".github/workflows", ignore_errors=True)

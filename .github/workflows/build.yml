@@ -10,7 +10,7 @@
 #   sonora-wave-src     the full merged source of the latest build, to read
 #
 # `sonora-wave-next` is for trying a change first: same build, no release, so
-# the app never offers it (results on sonora-wave-next-builds / -src).
+# the app never offers it (results on sonora-wave-next-builds / -src; Sonora+ only, to be quicker).
 #
 # Signed with the Sonora key this repo already holds (bundle/source.zip on
 # main), so every build installs over the last. No copy of it is committed.
@@ -81,7 +81,7 @@ jobs:
           cache-dependency-path: work/gradle/libs.versions.toml
 
       - name: Build
-        if: steps.v.outputs.skip != '1'
+        if: steps.v.outputs.skip != '1' && github.ref_name != 'sonora-wave-next'
         working-directory: work
         env:
           RELEASE_STORE_FILE: ${{ runner.temp }}/key/keystore/sonora.jks

@@ -1,0 +1,320 @@
+{
+ "format": 1,
+ "id": "sonora-flat",
+ "name": "Flat",
+ "author": "Sonora",
+ "version": "1.0",
+ "description": "Solid colours, simple shapes",
+ "preview": "preview.webp",
+ "theme": {
+  "colors": {
+   "background": "#FFF4E8",
+   "surface": "#FFF4E8",
+   "container": "#FFE4CF",
+   "ink": "#22305F",
+   "muted": "#5E6489",
+   "accent": "#E4573D",
+   "onAccent": "#FFFFFF",
+   "line": "#F0C4A6",
+   "error": "#B3261E"
+  },
+  "cornerScale": 0.9,
+  "glass": false,
+  "coverTint": false,
+  "font": "fonts/outfit.ttf"
+ },
+ "sonora": {
+  "gap": 6,
+  "separate": true,
+  "header": {
+   "fill": "#22305F",
+   "ink": "#FFF4E8"
+  },
+  "icon": {
+   "fill": "#FFC9B3",
+   "ink": "#22305F"
+  },
+  "badge": {
+   "fill": "#FFC9B3",
+   "corner": 23
+  },
+  "button": {
+   "fill": "#E4573D",
+   "sink": 0
+  },
+  "tonal": {
+   "fill": "#2F7F86",
+   "ink": "#FFFFFF"
+  },
+  "chip": {
+   "fill": "#FFE4CF",
+   "corner": 18
+  },
+  "chip-on": {
+   "fill": "#22305F",
+   "ink": "#FFF4E8",
+   "corner": 18
+  },
+  "go": {
+   "fill": "#E4573D"
+  }
+ },
+ "player": {
+  "background": {
+   "type": "image",
+   "image": "img/scene.webp",
+   "color": "#22305F"
+  },
+  "foreground": "#FFF4E8",
+  "accent": "#FFB9A6",
+  "artwork": {
+   "shape": "circle",
+   "size": 0.56
+  },
+  "elements": [
+   {
+    "type": "row",
+    "children": [
+     {
+      "type": "button",
+      "action": "collapse",
+      "size": 48,
+      "look": "plain"
+     },
+     {
+      "type": "button",
+      "action": "menu",
+      "size": 48,
+      "look": "plain"
+     }
+    ],
+    "width": 0.94,
+    "arrange": "between",
+    "x": 0.5,
+    "y": 0.035
+   },
+   {
+    "type": "artwork",
+    "x": 0.5,
+    "y": 0.283,
+    "width": 0.545,
+    "maxWidth": 420
+   },
+   {
+    "type": "column",
+    "children": [
+     {
+      "type": "row",
+      "children": [
+       {
+        "type": "column",
+        "children": [
+         {
+          "type": "text",
+          "text": "{title}",
+          "textSize": 25,
+          "align": "start",
+          "width": 1,
+          "font": "fonts/outfit-bold.ttf"
+         },
+         {
+          "type": "text",
+          "text": "{artist}",
+          "textSize": 16,
+          "align": "start",
+          "width": 1,
+          "color": "#C5CCE8"
+         }
+        ],
+        "gap": 2,
+        "weight": 1,
+        "align": "start"
+       },
+       {
+        "type": "button",
+        "action": "like",
+        "size": 48,
+        "look": "plain"
+       }
+      ],
+      "width": 1,
+      "arrange": "between",
+      "gap": 8
+     },
+     {
+      "type": "column",
+      "children": [
+       {
+        "type": "progress",
+        "style": "knob",
+        "seek": true,
+        "thickness": 6,
+        "width": 1,
+        "color": "#FFB9A6",
+        "track": "#46548A"
+       },
+       {
+        "type": "row",
+        "children": [
+         {
+          "type": "text",
+          "text": "{time}",
+          "textSize": 12,
+          "align": "start",
+          "color": "#C5CCE8"
+         },
+         {
+          "type": "text",
+          "text": "-{left}",
+          "textSize": 12,
+          "align": "start",
+          "color": "#C5CCE8"
+         }
+        ],
+        "width": 1,
+        "arrange": "between"
+       }
+      ],
+      "width": 1
+     },
+     {
+      "type": "row",
+      "children": [
+       {
+        "type": "button",
+        "action": "shuffle",
+        "size": 48,
+        "look": "plain"
+       },
+       {
+        "type": "button",
+        "action": "previous",
+        "size": 60,
+        "look": "plain"
+       },
+       {
+        "type": "button",
+        "action": "play",
+        "size": 80,
+        "look": "go",
+        "color": "#FFFFFF"
+       },
+       {
+        "type": "button",
+        "action": "next",
+        "size": 60,
+        "look": "plain"
+       },
+       {
+        "type": "button",
+        "action": "repeat",
+        "size": 48,
+        "look": "plain"
+       }
+      ],
+      "width": 1,
+      "arrange": "between"
+     },
+     {
+      "type": "row",
+      "children": [
+       {
+        "type": "button",
+        "action": "lyrics",
+        "size": 48,
+        "look": "plain"
+       },
+       {
+        "type": "button",
+        "action": "speed",
+        "size": 48,
+        "look": "plain"
+       },
+       {
+        "type": "button",
+        "action": "best_part",
+        "size": 44,
+        "look": "plain",
+        "when": "bestpart"
+       },
+       {
+        "type": "stack",
+        "children": [
+         {
+          "type": "stack",
+          "children": [
+           {
+            "type": "text",
+            "text": "{quality}",
+            "textSize": 11,
+            "align": "center",
+            "color": "#22305F"
+           }
+          ],
+          "padding": 7,
+          "corner": 12,
+          "color": "#FFB9A6"
+         }
+        ],
+        "minHeight": 40,
+        "action": "quality",
+        "when": "quality",
+        "look": "plain"
+       },
+       {
+        "type": "button",
+        "action": "queue",
+        "size": 48,
+        "look": "plain"
+       }
+      ],
+      "width": 1,
+      "arrange": "between"
+     }
+    ],
+    "x": 0.5,
+    "y": 0.775,
+    "width": 0.88,
+    "gap": 8
+   }
+  ]
+ },
+ "navBar": {
+  "margin": 0,
+  "height": 64,
+  "corner": 0,
+  "background": "#22305F",
+  "ink": "#A9B3D9",
+  "active": "#22305F",
+  "indicator": "pill",
+  "indicatorColor": "#FFB9A6",
+  "labels": "never",
+  "iconSize": 26
+ },
+ "miniPlayer": {
+  "background": "#2F7F86",
+  "foreground": "#FFFFFF",
+  "corner": 18,
+  "height": 64,
+  "artworkShape": "circle"
+ },
+ "sheet": {
+  "dim": 0.45,
+  "corner": 25.2,
+  "surface": "#FFEBDA",
+  "ink": "#22305F",
+  "accent": "#E4573D"
+ },
+ "menu": {
+  "corner": 14.4,
+  "surface": "#FFEBDA",
+  "ink": "#22305F",
+  "accent": "#E4573D"
+ },
+ "dialog": {
+  "corner": 23.400000000000002,
+  "surface": "#FFEBDA",
+  "ink": "#22305F",
+  "accent": "#E4573D"
+ }
+}
